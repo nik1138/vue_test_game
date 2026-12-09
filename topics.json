@@ -1,17 +1,248 @@
 [
   {
-    "slug": "fundamentals",
-    "label": "Fundamentals",
-    "group": "Core"
+    "slug": "components",
+    "label": "Components",
+    "group": "Core",
+    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html"
   },
   {
-    "slug": "async",
-    "label": "Async Patterns",
-    "group": "Core"
+    "slug": "templates",
+    "label": "Templates",
+    "group": "Core",
+    "docUrl": "https://vuejs.org/guide/essentials/template-syntax.html"
   },
   {
-    "slug": "tooling",
-    "label": "Tooling",
-    "group": "Ecosystem"
+    "slug": "directives",
+    "label": "Directives",
+    "group": "Core",
+    "docUrl": "https://vuejs.org/api/built-in-directives.html"
+  },
+  {
+    "slug": "reactivity",
+    "label": "Reactivity",
+    "group": "Core",
+    "docUrl": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html"
+  },
+  {
+    "slug": "ref",
+    "label": "ref",
+    "group": "Core",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html"
+  },
+  {
+    "slug": "reactive",
+    "label": "reactive",
+    "group": "Core",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html"
+  },
+  {
+    "slug": "computed",
+    "label": "Computed Properties",
+    "group": "Core",
+    "docUrl": "https://vuejs.org/guide/essentials/computed.html"
+  },
+  {
+    "slug": "watchers",
+    "label": "Watchers",
+    "group": "Core",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html"
+  },
+  {
+    "slug": "lifecycle",
+    "label": "Lifecycle Hooks",
+    "group": "Core",
+    "docUrl": "https://vuejs.org/guide/essentials/lifecycle.html"
+  },
+  {
+    "slug": "props",
+    "label": "Props",
+    "group": "Core",
+    "docUrl": "https://vuejs.org/guide/components/props.html"
+  },
+  {
+    "slug": "emits",
+    "label": "Emits",
+    "group": "Core",
+    "docUrl": "https://vuejs.org/guide/components/events.html"
+  },
+  {
+    "slug": "slots",
+    "label": "Slots",
+    "group": "Core",
+    "docUrl": "https://vuejs.org/guide/components/slots.html"
+  },
+  {
+    "slug": "provide-inject",
+    "label": "Provide / Inject",
+    "group": "Core",
+    "docUrl": "https://vuejs.org/guide/components/provide-inject.html"
+  },
+  {
+    "slug": "composables",
+    "label": "Composables",
+    "group": "Core",
+    "docUrl": "https://vuejs.org/guide/reusability/composables.html"
+  },
+  {
+    "slug": "v-model",
+    "label": "v-model",
+    "group": "Core",
+    "docUrl": "https://vuejs.org/guide/components/v-model.html"
+  },
+  {
+    "slug": "v-if",
+    "label": "v-if",
+    "group": "Core",
+    "docUrl": "https://vuejs.org/guide/essentials/conditional.html"
+  },
+  {
+    "slug": "v-for",
+    "label": "v-for",
+    "group": "Core",
+    "docUrl": "https://vuejs.org/guide/essentials/list.html"
+  },
+  {
+    "slug": "event-handling",
+    "label": "Event Handling",
+    "group": "Core",
+    "docUrl": "https://vuejs.org/guide/essentials/event-handling.html"
+  },
+  {
+    "slug": "class-style-binding",
+    "label": "Class and Style Binding",
+    "group": "Core",
+    "docUrl": "https://vuejs.org/guide/essentials/class-and-style.html"
+  },
+  {
+    "slug": "forms",
+    "label": "Forms",
+    "group": "Core",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html"
+  },
+  {
+    "slug": "teleport",
+    "label": "Teleport",
+    "group": "Advanced",
+    "docUrl": "https://vuejs.org/guide/built-ins/teleport.html"
+  },
+  {
+    "slug": "suspense",
+    "label": "Suspense",
+    "group": "Advanced",
+    "docUrl": "https://vuejs.org/guide/built-ins/suspense.html"
+  },
+  {
+    "slug": "keep-alive",
+    "label": "KeepAlive",
+    "group": "Advanced",
+    "docUrl": "https://vuejs.org/guide/built-ins/keep-alive.html"
+  },
+  {
+    "slug": "transitions",
+    "label": "Transitions",
+    "group": "Advanced",
+    "docUrl": "https://vuejs.org/guide/built-ins/transition.html"
+  },
+  {
+    "slug": "custom-directives",
+    "label": "Custom Directives",
+    "group": "Advanced",
+    "docUrl": "https://vuejs.org/guide/reusability/custom-directives.html"
+  },
+  {
+    "slug": "mixins",
+    "label": "Mixins",
+    "group": "Advanced",
+    "docUrl": "https://vuejs.org/api/options-composition.html"
+  },
+  {
+    "slug": "options-api",
+    "label": "Options API",
+    "group": "Advanced",
+    "docUrl": "https://vuejs.org/guide/introduction.html"
+  },
+  {
+    "slug": "composition-api",
+    "label": "Composition API",
+    "group": "Advanced",
+    "docUrl": "https://vuejs.org/guide/introduction.html"
+  },
+  {
+    "slug": "sfc",
+    "label": "Single-File Components",
+    "group": "Advanced",
+    "docUrl": "https://vuejs.org/guide/scaling-up/sfc.html"
+  },
+  {
+    "slug": "toRefs",
+    "label": "toRefs",
+    "group": "Advanced",
+    "docUrl": "https://vuejs.org/api/reactivity-utilities.html"
+  },
+  {
+    "slug": "readonly",
+    "label": "readonly",
+    "group": "Advanced",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html"
+  },
+  {
+    "slug": "watchEffect",
+    "label": "watchEffect",
+    "group": "Advanced",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html"
+  },
+  {
+    "slug": "nextTick",
+    "label": "nextTick",
+    "group": "Advanced",
+    "docUrl": "https://vuejs.org/api/general.html"
+  },
+  {
+    "slug": "vue-router",
+    "label": "Vue Router",
+    "group": "Ecosystem",
+    "docUrl": "https://router.vuejs.org/guide/"
+  },
+  {
+    "slug": "pinia",
+    "label": "Pinia",
+    "group": "Ecosystem",
+    "docUrl": "https://pinia.vuejs.org/introduction.html"
+  },
+  {
+    "slug": "devtools",
+    "label": "Vue Devtools",
+    "group": "Ecosystem",
+    "docUrl": "https://devtools.vuejs.org/guide/installation"
+  },
+  {
+    "slug": "testing",
+    "label": "Testing",
+    "group": "Ecosystem",
+    "docUrl": "https://vuejs.org/guide/scaling-up/testing.html"
+  },
+  {
+    "slug": "ssr",
+    "label": "Server-Side Rendering",
+    "group": "Ecosystem",
+    "docUrl": "https://vuejs.org/guide/scaling-up/ssr.html"
+  },
+  {
+    "slug": "nuxt",
+    "label": "Nuxt",
+    "group": "Ecosystem",
+    "docUrl": "https://nuxt.com/docs/getting-started/introduction"
+  },
+  {
+    "slug": "vite",
+    "label": "Vite",
+    "group": "Ecosystem",
+    "docUrl": "https://vuejs.org/guide/scaling-up/tooling.html"
+  },
+  {
+    "slug": "performance",
+    "label": "Performance",
+    "group": "Ecosystem",
+    "docUrl": "https://vuejs.org/guide/best-practices/performance.html"
   }
 ]
