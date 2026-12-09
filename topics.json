@@ -3,246 +3,492 @@
     "slug": "components",
     "label": "Components",
     "group": "Core",
-    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html"
+    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html",
+    "labels": {
+      "en": "Components",
+      "fr": "Composants",
+      "ru": "Компоненты",
+      "zh": "组件"
+    }
   },
   {
     "slug": "templates",
     "label": "Templates",
     "group": "Core",
-    "docUrl": "https://vuejs.org/guide/essentials/template-syntax.html"
+    "docUrl": "https://vuejs.org/guide/essentials/template-syntax.html",
+    "labels": {
+      "en": "Templates",
+      "fr": "Modèles",
+      "ru": "Шаблоны",
+      "zh": "模板"
+    }
   },
   {
     "slug": "directives",
     "label": "Directives",
     "group": "Core",
-    "docUrl": "https://vuejs.org/api/built-in-directives.html"
+    "docUrl": "https://vuejs.org/api/built-in-directives.html",
+    "labels": {
+      "en": "Directives",
+      "fr": "Directives",
+      "ru": "Директивы",
+      "zh": "指令"
+    }
   },
   {
     "slug": "reactivity",
     "label": "Reactivity",
     "group": "Core",
-    "docUrl": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html"
+    "docUrl": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html",
+    "labels": {
+      "en": "Reactivity",
+      "fr": "Réactivité",
+      "ru": "Реактивность",
+      "zh": "响应性"
+    }
   },
   {
     "slug": "ref",
     "label": "ref",
     "group": "Core",
-    "docUrl": "https://vuejs.org/api/reactivity-core.html"
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "labels": {
+      "en": "ref",
+      "fr": "ref",
+      "ru": "ref",
+      "zh": "ref"
+    }
   },
   {
     "slug": "reactive",
     "label": "reactive",
     "group": "Core",
-    "docUrl": "https://vuejs.org/api/reactivity-core.html"
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "labels": {
+      "en": "reactive",
+      "fr": "réactif",
+      "ru": "reactive",
+      "zh": "reactive"
+    }
   },
   {
     "slug": "computed",
     "label": "Computed Properties",
     "group": "Core",
-    "docUrl": "https://vuejs.org/guide/essentials/computed.html"
+    "docUrl": "https://vuejs.org/guide/essentials/computed.html",
+    "labels": {
+      "en": "Computed Properties",
+      "fr": "Propriétés calculées",
+      "ru": "Вычисляемые свойства",
+      "zh": "计算属性"
+    }
   },
   {
     "slug": "watchers",
     "label": "Watchers",
     "group": "Core",
-    "docUrl": "https://vuejs.org/guide/essentials/watchers.html"
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "labels": {
+      "en": "Watchers",
+      "fr": "Watchers",
+      "ru": "Наблюдатели",
+      "zh": "监听器"
+    }
   },
   {
     "slug": "lifecycle",
     "label": "Lifecycle Hooks",
     "group": "Core",
-    "docUrl": "https://vuejs.org/guide/essentials/lifecycle.html"
+    "docUrl": "https://vuejs.org/guide/essentials/lifecycle.html",
+    "labels": {
+      "en": "Lifecycle Hooks",
+      "fr": "Hooks de cycle de vie",
+      "ru": "Хуки жизненного цикла",
+      "zh": "生命周期 Hooks"
+    }
   },
   {
     "slug": "props",
     "label": "Props",
     "group": "Core",
-    "docUrl": "https://vuejs.org/guide/components/props.html"
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "labels": {
+      "en": "Props",
+      "fr": "Props",
+      "ru": "Пропсы",
+      "zh": "Props"
+    }
   },
   {
     "slug": "emits",
     "label": "Emits",
     "group": "Core",
-    "docUrl": "https://vuejs.org/guide/components/events.html"
+    "docUrl": "https://vuejs.org/guide/components/events.html",
+    "labels": {
+      "en": "Emits",
+      "fr": "Emits",
+      "ru": "События",
+      "zh": "事件触发"
+    }
   },
   {
     "slug": "slots",
     "label": "Slots",
     "group": "Core",
-    "docUrl": "https://vuejs.org/guide/components/slots.html"
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "labels": {
+      "en": "Slots",
+      "fr": "Slots",
+      "ru": "Слоты",
+      "zh": "插槽"
+    }
   },
   {
     "slug": "provide-inject",
     "label": "Provide / Inject",
     "group": "Core",
-    "docUrl": "https://vuejs.org/guide/components/provide-inject.html"
+    "docUrl": "https://vuejs.org/guide/components/provide-inject.html",
+    "labels": {
+      "en": "Provide / Inject",
+      "fr": "Provide / Inject",
+      "ru": "Provide / Inject",
+      "zh": "提供/注入"
+    }
   },
   {
     "slug": "composables",
     "label": "Composables",
     "group": "Core",
-    "docUrl": "https://vuejs.org/guide/reusability/composables.html"
+    "docUrl": "https://vuejs.org/guide/reusability/composables.html",
+    "labels": {
+      "en": "Composables",
+      "fr": "Composables",
+      "ru": "Компонуемые функции",
+      "zh": "组合式函数"
+    }
   },
   {
     "slug": "v-model",
     "label": "v-model",
     "group": "Core",
-    "docUrl": "https://vuejs.org/guide/components/v-model.html"
+    "docUrl": "https://vuejs.org/guide/components/v-model.html",
+    "labels": {
+      "en": "v-model",
+      "fr": "v-model",
+      "ru": "v-model",
+      "zh": "v-model"
+    }
   },
   {
     "slug": "v-if",
     "label": "v-if",
     "group": "Core",
-    "docUrl": "https://vuejs.org/guide/essentials/conditional.html"
+    "docUrl": "https://vuejs.org/guide/essentials/conditional.html",
+    "labels": {
+      "en": "v-if",
+      "fr": "v-if",
+      "ru": "v-if",
+      "zh": "v-if"
+    }
   },
   {
     "slug": "v-for",
     "label": "v-for",
     "group": "Core",
-    "docUrl": "https://vuejs.org/guide/essentials/list.html"
+    "docUrl": "https://vuejs.org/guide/essentials/list.html",
+    "labels": {
+      "en": "v-for",
+      "fr": "v-for",
+      "ru": "v-for",
+      "zh": "v-for"
+    }
   },
   {
     "slug": "event-handling",
     "label": "Event Handling",
     "group": "Core",
-    "docUrl": "https://vuejs.org/guide/essentials/event-handling.html"
+    "docUrl": "https://vuejs.org/guide/essentials/event-handling.html",
+    "labels": {
+      "en": "Event Handling",
+      "fr": "Gestion des événements",
+      "ru": "Обработка событий",
+      "zh": "事件处理"
+    }
   },
   {
     "slug": "class-style-binding",
     "label": "Class and Style Binding",
     "group": "Core",
-    "docUrl": "https://vuejs.org/guide/essentials/class-and-style.html"
+    "docUrl": "https://vuejs.org/guide/essentials/class-and-style.html",
+    "labels": {
+      "en": "Class and Style Binding",
+      "fr": "Liaison de classe et de style",
+      "ru": "Привязка классов и стилей",
+      "zh": "类与样式绑定"
+    }
   },
   {
     "slug": "forms",
     "label": "Forms",
     "group": "Core",
-    "docUrl": "https://vuejs.org/guide/essentials/forms.html"
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "labels": {
+      "en": "Forms",
+      "fr": "Formulaires",
+      "ru": "Формы",
+      "zh": "表单"
+    }
   },
   {
     "slug": "teleport",
     "label": "Teleport",
     "group": "Advanced",
-    "docUrl": "https://vuejs.org/guide/built-ins/teleport.html"
+    "docUrl": "https://vuejs.org/guide/built-ins/teleport.html",
+    "labels": {
+      "en": "Teleport",
+      "fr": "Teleport",
+      "ru": "Телепорт",
+      "zh": "Teleport"
+    }
   },
   {
     "slug": "suspense",
     "label": "Suspense",
     "group": "Advanced",
-    "docUrl": "https://vuejs.org/guide/built-ins/suspense.html"
+    "docUrl": "https://vuejs.org/guide/built-ins/suspense.html",
+    "labels": {
+      "en": "Suspense",
+      "fr": "Suspense",
+      "ru": "Suspense",
+      "zh": "Suspense"
+    }
   },
   {
     "slug": "keep-alive",
     "label": "KeepAlive",
     "group": "Advanced",
-    "docUrl": "https://vuejs.org/guide/built-ins/keep-alive.html"
+    "docUrl": "https://vuejs.org/guide/built-ins/keep-alive.html",
+    "labels": {
+      "en": "KeepAlive",
+      "fr": "KeepAlive",
+      "ru": "KeepAlive",
+      "zh": "KeepAlive"
+    }
   },
   {
     "slug": "transitions",
     "label": "Transitions",
     "group": "Advanced",
-    "docUrl": "https://vuejs.org/guide/built-ins/transition.html"
+    "docUrl": "https://vuejs.org/guide/built-ins/transition.html",
+    "labels": {
+      "en": "Transitions",
+      "fr": "Transitions",
+      "ru": "Переходы",
+      "zh": "过渡"
+    }
   },
   {
     "slug": "custom-directives",
     "label": "Custom Directives",
     "group": "Advanced",
-    "docUrl": "https://vuejs.org/guide/reusability/custom-directives.html"
+    "docUrl": "https://vuejs.org/guide/reusability/custom-directives.html",
+    "labels": {
+      "en": "Custom Directives",
+      "fr": "Directives personnalisées",
+      "ru": "Пользовательские директивы",
+      "zh": "自定义指令"
+    }
   },
   {
     "slug": "mixins",
     "label": "Mixins",
     "group": "Advanced",
-    "docUrl": "https://vuejs.org/api/options-composition.html"
+    "docUrl": "https://vuejs.org/api/options-composition.html",
+    "labels": {
+      "en": "Mixins",
+      "fr": "Mixins",
+      "ru": "Миксины",
+      "zh": "混入"
+    }
   },
   {
     "slug": "options-api",
     "label": "Options API",
     "group": "Advanced",
-    "docUrl": "https://vuejs.org/guide/introduction.html"
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "labels": {
+      "en": "Options API",
+      "fr": "Options API",
+      "ru": "Options API",
+      "zh": "选项式 API"
+    }
   },
   {
     "slug": "composition-api",
     "label": "Composition API",
     "group": "Advanced",
-    "docUrl": "https://vuejs.org/guide/introduction.html"
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "labels": {
+      "en": "Composition API",
+      "fr": "Composition API",
+      "ru": "Composition API",
+      "zh": "组合式 API"
+    }
   },
   {
     "slug": "sfc",
     "label": "Single-File Components",
     "group": "Advanced",
-    "docUrl": "https://vuejs.org/guide/scaling-up/sfc.html"
+    "docUrl": "https://vuejs.org/guide/scaling-up/sfc.html",
+    "labels": {
+      "en": "Single-File Components",
+      "fr": "Composants monofichier",
+      "ru": "Однофайловые компоненты",
+      "zh": "单文件组件"
+    }
   },
   {
     "slug": "toRefs",
     "label": "toRefs",
     "group": "Advanced",
-    "docUrl": "https://vuejs.org/api/reactivity-utilities.html"
+    "docUrl": "https://vuejs.org/api/reactivity-utilities.html",
+    "labels": {
+      "en": "toRefs",
+      "fr": "toRefs",
+      "ru": "toRefs",
+      "zh": "toRefs"
+    }
   },
   {
     "slug": "readonly",
     "label": "readonly",
     "group": "Advanced",
-    "docUrl": "https://vuejs.org/api/reactivity-core.html"
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "labels": {
+      "en": "readonly",
+      "fr": "readonly",
+      "ru": "readonly",
+      "zh": "readonly"
+    }
   },
   {
     "slug": "watchEffect",
     "label": "watchEffect",
     "group": "Advanced",
-    "docUrl": "https://vuejs.org/api/reactivity-core.html"
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "labels": {
+      "en": "watchEffect",
+      "fr": "watchEffect",
+      "ru": "watchEffect",
+      "zh": "watchEffect"
+    }
   },
   {
     "slug": "nextTick",
     "label": "nextTick",
     "group": "Advanced",
-    "docUrl": "https://vuejs.org/api/general.html"
+    "docUrl": "https://vuejs.org/api/general.html",
+    "labels": {
+      "en": "nextTick",
+      "fr": "nextTick",
+      "ru": "nextTick",
+      "zh": "nextTick"
+    }
   },
   {
     "slug": "vue-router",
     "label": "Vue Router",
     "group": "Ecosystem",
-    "docUrl": "https://router.vuejs.org/guide/"
+    "docUrl": "https://router.vuejs.org/guide/",
+    "labels": {
+      "en": "Vue Router",
+      "fr": "Vue Router",
+      "ru": "Vue Router",
+      "zh": "Vue Router"
+    }
   },
   {
     "slug": "pinia",
     "label": "Pinia",
     "group": "Ecosystem",
-    "docUrl": "https://pinia.vuejs.org/introduction.html"
+    "docUrl": "https://pinia.vuejs.org/introduction.html",
+    "labels": {
+      "en": "Pinia",
+      "fr": "Pinia",
+      "ru": "Pinia",
+      "zh": "Pinia"
+    }
   },
   {
     "slug": "devtools",
     "label": "Vue Devtools",
     "group": "Ecosystem",
-    "docUrl": "https://devtools.vuejs.org/guide/installation"
+    "docUrl": "https://devtools.vuejs.org/guide/installation",
+    "labels": {
+      "en": "Vue Devtools",
+      "fr": "Vue Devtools",
+      "ru": "Vue Devtools",
+      "zh": "Vue Devtools"
+    }
   },
   {
     "slug": "testing",
     "label": "Testing",
     "group": "Ecosystem",
-    "docUrl": "https://vuejs.org/guide/scaling-up/testing.html"
+    "docUrl": "https://vuejs.org/guide/scaling-up/testing.html",
+    "labels": {
+      "en": "Testing",
+      "fr": "Tests",
+      "ru": "Тестирование",
+      "zh": "测试"
+    }
   },
   {
     "slug": "ssr",
     "label": "Server-Side Rendering",
     "group": "Ecosystem",
-    "docUrl": "https://vuejs.org/guide/scaling-up/ssr.html"
+    "docUrl": "https://vuejs.org/guide/scaling-up/ssr.html",
+    "labels": {
+      "en": "Server-Side Rendering",
+      "fr": "Rendu côté serveur",
+      "ru": "Рендеринг на стороне сервера",
+      "zh": "服务器端渲染"
+    }
   },
   {
     "slug": "nuxt",
     "label": "Nuxt",
     "group": "Ecosystem",
-    "docUrl": "https://nuxt.com/docs/getting-started/introduction"
+    "docUrl": "https://nuxt.com/docs/getting-started/introduction",
+    "labels": {
+      "en": "Nuxt",
+      "fr": "Nuxt",
+      "ru": "Nuxt",
+      "zh": "Nuxt"
+    }
   },
   {
     "slug": "vite",
     "label": "Vite",
     "group": "Ecosystem",
-    "docUrl": "https://vuejs.org/guide/scaling-up/tooling.html"
+    "docUrl": "https://vuejs.org/guide/scaling-up/tooling.html",
+    "labels": {
+      "en": "Vite",
+      "fr": "Vite",
+      "ru": "Vite",
+      "zh": "Vite"
+    }
   },
   {
     "slug": "performance",
     "label": "Performance",
     "group": "Ecosystem",
-    "docUrl": "https://vuejs.org/guide/best-practices/performance.html"
+    "docUrl": "https://vuejs.org/guide/best-practices/performance.html",
+    "labels": {
+      "en": "Performance",
+      "fr": "Performance",
+      "ru": "Производительность",
+      "zh": "性能"
+    }
   }
 ]
