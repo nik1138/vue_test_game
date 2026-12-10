@@ -3980,7 +3980,7 @@ export const questions = [
     "type": "theoretical",
     "question": "KeepAlive 对被包裹的动态组件做了什么？",
     "options": [
-      "阻止组件永不更新",
+      "阻止组件更新",
       "将组件转换为静态字符串",
       "缓存非活动组件实例，而不是销毁它们",
       "同时渲染所有缓存的组件"
@@ -4693,7 +4693,7 @@ export const questions = [
       "\"key\""
     ],
     "correctIndex": 2,
-    "explanation": "inject 读取同一组件树中 provide 提供的的值。模板显示提供的数字 7。",
+    "explanation": "inject 读取同一组件树中 provide 提供的值。模板显示提供的数字 7。",
     "docUrl": "https://vuejs.org/guide/components/provide-inject.html",
     "topics": [
       "provide-inject",

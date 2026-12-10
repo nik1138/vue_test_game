@@ -290,7 +290,7 @@ export const questions = [
       "Он требуется только для статических списков"
     ],
     "correctIndex": 1,
-    "explanation": "Уникальный стабильный ключ даёт Vue подсказку о идентичности узла. Это улучшает согласование при переупорядочивании, вставке или удалении элементов списка.",
+    "explanation": "Уникальный стабильный ключ даёт Vue подсказку об идентичности узла. Это улучшает согласование при переупорядочивании, вставке или удалении элементов списка.",
     "docUrl": "https://vuejs.org/guide/essentials/list.html",
     "topics": [
       "v-for",
@@ -572,7 +572,7 @@ export const questions = [
     "question": "Для чего в первую очередь используется nextTick?",
     "options": [
       "Для задержки создания компонента до загрузки страницы",
-      "Для ожидания завершения Vue отложенных обновлений DOM после изменения состояния",
+      "Для ожидания завершения отложенных обновлений DOM со стороны Vue после изменения состояния",
       "Для создания медленного реактивного эффекта",
       "Для превращения свойств (props) в локальное состояние"
     ],
@@ -820,7 +820,7 @@ export const questions = [
     "options": [
       "Внутри колбэков setTimeout",
       "После размонтирования компонента",
-      "Во время синхронного setup или другого активного эффекта-области",
+      "Во время синхронного setup или другой активной области эффектов",
       "Только внутри геттеров computed"
     ],
     "correctIndex": 2,
@@ -1270,7 +1270,7 @@ export const questions = [
       "NaN"
     ],
     "correctIndex": 2,
-    "explanation": "toRefs сохраняет связь деструктуриowanego значения с исходным свойством. Запись n.value обновляет state.n до 1.",
+    "explanation": "toRefs сохраняет связь деструктурированного значения с исходным свойством. Запись n.value обновляет state.n до 1.",
     "docUrl": "https://vuejs.org/api/reactivity-utilities.html",
     "topics": [
       "toRefs",
@@ -2739,7 +2739,7 @@ export const questions = [
       "некорректно"
     ],
     "correctIndex": 1,
-    "explanation": "Массивный синтаксис стилей объединяет объекты слева направо. Более позднее значение blue перезаписывает red для свойства color.",
+    "explanation": "Синтаксис массива для стилей объединяет объекты слева направо. Более позднее значение blue перезаписывает red для свойства color.",
     "docUrl": "https://vuejs.org/guide/essentials/class-and-style.html",
     "topics": [
       "class-style-binding"
@@ -3176,7 +3176,7 @@ export const questions = [
       "нет ни одного"
     ],
     "correctIndex": 2,
-    "explanation": "Массивный синтаксис объединяет строку и объект. Применяются и строка base, и истинный ключ объекта active.",
+    "explanation": "Синтаксис массива объединяет строку и объект. Применяются и строка base, и истинный ключ объекта active.",
     "docUrl": "https://vuejs.org/guide/essentials/class-and-style.html",
     "topics": [
       "class-style-binding"
@@ -4623,7 +4623,7 @@ export const questions = [
       "Некорректный стиль"
     ],
     "correctIndex": 2,
-    "explanation": "Массивный синтаксис стилей объединяет объекты по порядку, поэтому более позднее значение blue перезаписывает red.",
+    "explanation": "Синтаксис массива для стилей объединяет объекты по порядку, поэтому более позднее значение blue перезаписывает red.",
     "docUrl": "https://vuejs.org/guide/essentials/class-and-style.html",
     "topics": [
       "class-style-binding"
