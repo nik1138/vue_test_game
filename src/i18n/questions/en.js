@@ -1,4 +1,5 @@
-// Vue questions (en), from the standalone question bank.
+// Text sourced verbatim from this bank's question chunks.
+// type, topics and docUrl metadata are identical across locales.
 export const questions = [
   {
     "id": 1,
@@ -684,7 +685,7 @@ export const questions = [
     ],
     "correctIndex": 0,
     "explanation": "Nuxt generates routes from the pages directory structure. Nested folders and special filenames express nested and dynamic routes.",
-    "docUrl": "https://nuxt.com/docs/getting-started/introduction",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
     "topics": [
       "nuxt",
       "vue-router"
@@ -886,7 +887,7 @@ export const questions = [
   {
     "id": 51,
     "type": "practical",
-    "question": "What is rendered?\n<script setup>\nimport { ref } from \"vue\"\nconst count = ref(0)\ncount.value++\n</script>\n<template>{{ count }}</template>",
+    "question": "What is rendered?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst count = ref(0)\ncount.value++\n</script>\n<template>{{ count }}</template>\n```",
     "options": [
       "0",
       "1",
@@ -904,7 +905,7 @@ export const questions = [
   {
     "id": 52,
     "type": "practical",
-    "question": "What is rendered?\n<script setup>\nimport { reactive } from \"vue\"\nconst state = reactive({ n: 1 })\nstate.n += 2\n</script>\n<template>{{ state.n }}</template>",
+    "question": "What is rendered?\n\n```\n<script setup>\nimport { reactive } from \"vue\"\nconst state = reactive({ n: 1 })\nstate.n += 2\n</script>\n<template>{{ state.n }}</template>\n```",
     "options": [
       "1",
       "2",
@@ -922,7 +923,7 @@ export const questions = [
   {
     "id": 53,
     "type": "practical",
-    "question": "What is rendered?\n<script setup>\nimport { ref, computed } from \"vue\"\nconst n = ref(2)\nconst double = computed(() => n.value * 2)\nn.value = 3\n</script>\n<template>{{ double }}</template>",
+    "question": "What is rendered?\n\n```\n<script setup>\nimport { ref, computed } from \"vue\"\nconst n = ref(2)\nconst double = computed(() => n.value * 2)\nn.value = 3\n</script>\n<template>{{ double }}</template>\n```",
     "options": [
       "2",
       "4",
@@ -940,7 +941,7 @@ export const questions = [
   {
     "id": 54,
     "type": "practical",
-    "question": "What is logged?\n<script setup>\nimport { ref, watch } from \"vue\"\nconst n = ref(0)\nwatch(n, (value) => console.log(value))\nn.value = 1\n</script>",
+    "question": "What is logged?\n\n```\n<script setup>\nimport { ref, watch } from \"vue\"\nconst n = ref(0)\nwatch(n, (value) => console.log(value))\nn.value = 1\n</script>\n```",
     "options": [
       "1",
       "0",
@@ -958,7 +959,7 @@ export const questions = [
   {
     "id": 55,
     "type": "practical",
-    "question": "During the initial render, what is logged?\n<script setup>\nimport { onMounted, onUpdated } from \"vue\"\nonMounted(() => console.log(\"mounted\"))\nonUpdated(() => console.log(\"updated\"))\n</script>\n<template><div /></template>",
+    "question": "During the initial render, what is logged?\n\n```\n<script setup>\nimport { onMounted, onUpdated } from \"vue\"\nonMounted(() => console.log(\"mounted\"))\nonUpdated(() => console.log(\"updated\"))\n</script>\n<template><div /></template>\n```",
     "options": [
       "updated only",
       "both mounted and updated",
@@ -975,7 +976,7 @@ export const questions = [
   {
     "id": 56,
     "type": "practical",
-    "question": "Given this Child used as <Child title=\"Hello\" />, what is rendered?\n<script setup>\nconst props = defineProps({ title: String })\n</script>\n<template>{{ props.title }}</template>",
+    "question": "Given this Child used as <Child title=\"Hello\" />, what is rendered?\n\n```\n<script setup>\nconst props = defineProps({ title: String })\n</script>\n<template>{{ props.title }}</template>\n```",
     "options": [
       "undefined",
       "Hello",
@@ -993,7 +994,7 @@ export const questions = [
   {
     "id": 57,
     "type": "practical",
-    "question": "What does the parent listener receive?\n<script setup>\nconst emit = defineEmits([\"inc\"])\nemit(\"inc\", 2)\n</script>\n<template />",
+    "question": "What does the parent listener receive?\n\n```\n<script setup>\nconst emit = defineEmits([\"inc\"])\nemit(\"inc\", 2)\n</script>\n<template />\n```",
     "options": [
       "No payload",
       "An event object only",
@@ -1011,7 +1012,7 @@ export const questions = [
   {
     "id": 58,
     "type": "practical",
-    "question": "A parent renders <Child>Hello</Child>. What does this Child render?\n<script setup>\n</script>\n<template><slot>Default</slot></template>",
+    "question": "A parent renders <Child>Hello</Child>. What does this Child render?\n\n```\n<script setup>\n</script>\n<template><slot>Default</slot></template>\n```",
     "options": [
       "Hello",
       "Default",
@@ -1029,7 +1030,7 @@ export const questions = [
   {
     "id": 59,
     "type": "practical",
-    "question": "What does inject(\"theme\", \"light\") return in a descendant?\n<script setup>\nimport { provide } from \"vue\"\nprovide(\"theme\", \"dark\")\n</script>",
+    "question": "What does inject(\"theme\", \"light\") return in a descendant?\n\n```\n<script setup>\nimport { provide } from \"vue\"\nprovide(\"theme\", \"dark\")\n</script>\n```",
     "options": [
       "light",
       "undefined",
@@ -1046,7 +1047,7 @@ export const questions = [
   {
     "id": 60,
     "type": "practical",
-    "question": "After inc(), what is n.value?\n<script setup>\nimport { ref } from \"vue\"\nfunction useCounter() {\n  const n = ref(0)\n  return { n, inc: () => n.value++ }\n}\nconst { n, inc } = useCounter()\ninc()\n</script>",
+    "question": "After inc(), what is n.value?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nfunction useCounter() {\n  const n = ref(0)\n  return { n, inc: () => n.value++ }\n}\nconst { n, inc } = useCounter()\ninc()\n</script>\n```",
     "options": [
       "0",
       "1",
@@ -1064,7 +1065,7 @@ export const questions = [
   {
     "id": 61,
     "type": "practical",
-    "question": "Which element remains in the DOM?\n<script setup>\nimport { ref } from \"vue\"\nconst show = ref(false)\n</script>\n<template>\n  <div v-if=\"show\">A</div>\n  <div v-show=\"show\">B</div>\n</template>",
+    "question": "Which element remains in the DOM?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst show = ref(false)\n</script>\n<template>\n  <div v-if=\"show\">A</div>\n  <div v-show=\"show\">B</div>\n</template>\n```",
     "options": [
       "Both A and B",
       "Neither element",
@@ -1082,7 +1083,7 @@ export const questions = [
   {
     "id": 62,
     "type": "practical",
-    "question": "What is rendered?\n<script setup>\nimport { ref } from \"vue\"\nconst items = ref([\"a\", \"b\"])\n</script>\n<template><span v-for=\"(item, i) in items\" :key=\"i\">{{ i }}:{{ item }}</span></template>",
+    "question": "What is rendered?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst items = ref([\"a\", \"b\"])\n</script>\n<template><span v-for=\"(item, i) in items\" :key=\"i\">{{ i }}:{{ item }}</span></template>\n```",
     "options": [
       "a:0b:1",
       "1:a2:b",
@@ -1100,7 +1101,7 @@ export const questions = [
   {
     "id": 63,
     "type": "practical",
-    "question": "What is rendered after one click?\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><button @click=\"n += 1\">{{ n }}</button></template>",
+    "question": "What is rendered after one click?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><button @click=\"n += 1\">{{ n }}</button></template>\n```",
     "options": [
       "1",
       "0",
@@ -1118,7 +1119,7 @@ export const questions = [
   {
     "id": 64,
     "type": "practical",
-    "question": "What class attribute is rendered?\n<script setup>\nimport { ref } from \"vue\"\nconst active = ref(true)\n</script>\n<template><div :class=\"{ active, hidden: false }\">X</div></template>",
+    "question": "What class attribute is rendered?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst active = ref(true)\n</script>\n<template><div :class=\"{ active, hidden: false }\">X</div></template>\n```",
     "options": [
       "class=\"hidden\"",
       "class=\"active\"",
@@ -1136,7 +1137,7 @@ export const questions = [
   {
     "id": 65,
     "type": "practical",
-    "question": "After the user types yo into the input, what does the paragraph render?\n<script setup>\nimport { ref } from \"vue\"\nconst text = ref(\"hi\")\n</script>\n<template><input v-model=\"text\"><p>{{ text }}</p></template>",
+    "question": "After the user types yo into the input, what does the paragraph render?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst text = ref(\"hi\")\n</script>\n<template><input v-model=\"text\"><p>{{ text }}</p></template>\n```",
     "options": [
       "hi",
       "undefined",
@@ -1154,7 +1155,7 @@ export const questions = [
   {
     "id": 66,
     "type": "practical",
-    "question": "Where is the paragraph DOM node inserted?\n<script setup>\n</script>\n<template><Teleport to=\"body\"><p>Moved</p></Teleport></template>",
+    "question": "Where is the paragraph DOM node inserted?\n\n```\n<script setup>\n</script>\n<template><Teleport to=\"body\"><p>Moved</p></Teleport></template>\n```",
     "options": [
       "Inside the component original location only",
       "Into the document head",
@@ -1172,7 +1173,7 @@ export const questions = [
   {
     "id": 67,
     "type": "practical",
-    "question": "When view changes to another component, what happens to the old component?\n<script setup>\nimport { ref } from \"vue\"\nconst view = ref(\"Alpha\")\n</script>\n<template><KeepAlive><component :is=\"view\" /></KeepAlive></template>",
+    "question": "When view changes to another component, what happens to the old component?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst view = ref(\"Alpha\")\n</script>\n<template><KeepAlive><component :is=\"view\" /></KeepAlive></template>\n```",
     "options": [
       "It is deactivated and cached",
       "It is permanently destroyed",
@@ -1190,7 +1191,7 @@ export const questions = [
   {
     "id": 68,
     "type": "practical",
-    "question": "When show changes from false to true, which classes are added at the start?\n<script setup>\nimport { ref } from \"vue\"\nconst show = ref(false)\n</script>\n<template><Transition><div v-if=\"show\">Hi</div></Transition></template>",
+    "question": "When show changes from false to true, which classes are added at the start?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst show = ref(false)\n</script>\n<template><Transition><div v-if=\"show\">Hi</div></Transition></template>\n```",
     "options": [
       "leave-from and leave-active",
       "No classes are added",
@@ -1208,7 +1209,7 @@ export const questions = [
   {
     "id": 69,
     "type": "practical",
-    "question": "What does the paragraph render?\n<script setup>\nconst vReady = { mounted(el) { el.textContent = \"ready\" } }\n</script>\n<template><p v-ready>wait</p></template>",
+    "question": "What does the paragraph render?\n\n```\n<script setup>\nconst vReady = { mounted(el) { el.textContent = \"ready\" } }\n</script>\n<template><p v-ready>wait</p></template>\n```",
     "options": [
       "wait",
       "ready",
@@ -1226,7 +1227,7 @@ export const questions = [
   {
     "id": 70,
     "type": "practical",
-    "question": "What is logged?\n<script setup>\nimport { nextTick, ref } from \"vue\"\nconst el = ref(null)\nconst msg = ref(\"a\")\nmsg.value = \"b\"\nawait nextTick()\nconsole.log(el.value.textContent)\n</script>\n<template><p ref=\"el\">{{ msg }}</p></template>",
+    "question": "What is logged?\n\n```\n<script setup>\nimport { nextTick, ref } from \"vue\"\nconst el = ref(null)\nconst msg = ref(\"a\")\nmsg.value = \"b\"\nawait nextTick()\nconsole.log(el.value.textContent)\n</script>\n<template><p ref=\"el\">{{ msg }}</p></template>\n```",
     "options": [
       "a",
       "undefined",
@@ -1244,7 +1245,7 @@ export const questions = [
   {
     "id": 71,
     "type": "practical",
-    "question": "What is state.n after n++?\n<script setup>\nimport { reactive } from \"vue\"\nconst state = reactive({ n: 0 })\nconst { n } = state\nn++\n</script>",
+    "question": "What is state.n after n++?\n\n```\n<script setup>\nimport { reactive } from \"vue\"\nconst state = reactive({ n: 0 })\nconst { n } = state\nn++\n</script>\n```",
     "options": [
       "0",
       "1",
@@ -1262,7 +1263,7 @@ export const questions = [
   {
     "id": 72,
     "type": "practical",
-    "question": "What is state.n after the increment?\n<script setup>\nimport { reactive, toRefs } from \"vue\"\nconst state = reactive({ n: 0 })\nconst { n } = toRefs(state)\nn.value++\n</script>",
+    "question": "What is state.n after the increment?\n\n```\n<script setup>\nimport { reactive, toRefs } from \"vue\"\nconst state = reactive({ n: 0 })\nconst { n } = toRefs(state)\nn.value++\n</script>\n```",
     "options": [
       "0",
       "undefined",
@@ -1280,7 +1281,7 @@ export const questions = [
   {
     "id": 73,
     "type": "practical",
-    "question": "What is original.n after the attempted mutation?\n<script setup>\nimport { reactive, readonly } from \"vue\"\nconst original = reactive({ n: 1 })\nconst ro = readonly(original)\nro.n = 2\n</script>",
+    "question": "What is original.n after the attempted mutation?\n\n```\n<script setup>\nimport { reactive, readonly } from \"vue\"\nconst original = reactive({ n: 1 })\nconst ro = readonly(original)\nro.n = 2\n</script>\n```",
     "options": [
       "1",
       "2",
@@ -1298,7 +1299,7 @@ export const questions = [
   {
     "id": 74,
     "type": "practical",
-    "question": "What is logged?\n<script setup>\nimport { ref, watchEffect } from \"vue\"\nconst n = ref(1)\nwatchEffect(() => console.log(n.value))\nn.value = 2\n</script>",
+    "question": "What is logged?\n\n```\n<script setup>\nimport { ref, watchEffect } from \"vue\"\nconst n = ref(1)\nwatchEffect(() => console.log(n.value))\nn.value = 2\n</script>\n```",
     "options": [
       "2 only",
       "1 then 2",
@@ -1316,7 +1317,7 @@ export const questions = [
   {
     "id": 75,
     "type": "practical",
-    "question": "What is the complete console output?\n<script setup>\nimport { ref, computed } from \"vue\"\nconst n = ref(1)\nconst doubled = computed(() => n.value * 2)\nconsole.log(doubled.value, doubled.value)\nn.value = 2\nconsole.log(doubled.value)\n</script>",
+    "question": "What is the complete console output?\n\n```\n<script setup>\nimport { ref, computed } from \"vue\"\nconst n = ref(1)\nconst doubled = computed(() => n.value * 2)\nconsole.log(doubled.value, doubled.value)\nn.value = 2\nconsole.log(doubled.value)\n</script>\n```",
     "options": [
       "2 2 4",
       "2 4 4",
@@ -1334,7 +1335,7 @@ export const questions = [
   {
     "id": 76,
     "type": "practical",
-    "question": "What is the final rendered value?\n<script>\nexport default {\n  data() { return { count: 0 } },\n  mounted() { this.count++ }\n}\n</script>\n<template>{{ count }}</template>",
+    "question": "What is the final rendered value?\n\n```\n<script>\nexport default {\n  data() { return { count: 0 } },\n  mounted() { this.count++ }\n}\n</script>\n<template>{{ count }}</template>\n```",
     "options": [
       "0",
       "undefined",
@@ -1352,7 +1353,7 @@ export const questions = [
   {
     "id": 77,
     "type": "practical",
-    "question": "A parent renders this Child with no title prop. What happens in development?\n<script setup>\ndefineProps({ title: { type: String, required: true } })\n</script>\n<template>{{ title }}</template>",
+    "question": "A parent renders this Child with no title prop. What happens in development?\n\n```\n<script setup>\ndefineProps({ title: { type: String, required: true } })\n</script>\n<template>{{ title }}</template>\n```",
     "options": [
       "Vue fills title with an empty string",
       "A development warning reports the missing required prop",
@@ -1370,7 +1371,7 @@ export const questions = [
   {
     "id": 78,
     "type": "practical",
-    "question": "What happens in development?\n<script setup>\nconst emit = defineEmits({ save: (payload) => typeof payload === \"string\" })\nemit(\"save\", 42)\n</script>\n<template />",
+    "question": "What happens in development?\n\n```\n<script setup>\nconst emit = defineEmits({ save: (payload) => typeof payload === \"string\" })\nemit(\"save\", 42)\n</script>\n<template />\n```",
     "options": [
       "Vue casts 42 to a string",
       "A development validator warning is triggered",
@@ -1387,7 +1388,7 @@ export const questions = [
   {
     "id": 79,
     "type": "practical",
-    "question": "What value is injected?\n<script setup>\nimport { inject } from \"vue\"\nconst value = inject(\"missing\", \"fallback\")\nconsole.log(value)\n</script>",
+    "question": "What value is injected?\n\n```\n<script setup>\nimport { inject } from \"vue\"\nconst value = inject(\"missing\", \"fallback\")\nconsole.log(value)\n</script>\n```",
     "options": [
       "fallback",
       "undefined",
@@ -1404,7 +1405,7 @@ export const questions = [
   {
     "id": 80,
     "type": "practical",
-    "question": "What is shown while Async is resolving?\n<script setup>\nimport Async from \"./Async.vue\"\n</script>\n<template>\n  <Suspense>\n    <template #default><Async /></template>\n    <template #fallback><p>Loading</p></template>\n  </Suspense>\n</template>",
+    "question": "What is shown while Async is resolving?\n\n```\n<script setup>\nimport Async from \"./Async.vue\"\n</script>\n<template>\n  <Suspense>\n    <template #default><Async /></template>\n    <template #fallback><p>Loading</p></template>\n  </Suspense>\n</template>\n```",
     "options": [
       "Nothing",
       "An error message",
@@ -1421,7 +1422,7 @@ export const questions = [
   {
     "id": 81,
     "type": "practical",
-    "question": "Which event does this child emit when the input changes?\n<script setup>\nconst props = defineProps([\"modelValue\"])\nconst emit = defineEmits([\"update:modelValue\"])\nfunction onInput(e) { emit(\"update:modelValue\", e.target.value) }\n</script>\n<template><input :value=\"props.modelValue\" @input=\"onInput\"></template>",
+    "question": "Which event does this child emit when the input changes?\n\n```\n<script setup>\nconst props = defineProps([\"modelValue\"])\nconst emit = defineEmits([\"update:modelValue\"])\nfunction onInput(e) { emit(\"update:modelValue\", e.target.value) }\n</script>\n<template><input :value=\"props.modelValue\" @input=\"onInput\"></template>\n```",
     "options": [
       "input",
       "change",
@@ -1440,7 +1441,7 @@ export const questions = [
   {
     "id": 82,
     "type": "practical",
-    "question": "For the current route /about, what is rendered?\n<script setup>\nimport { useRoute } from \"vue-router\"\nconst route = useRoute()\n</script>\n<template>{{ route.path }}</template>",
+    "question": "For the current route /about, what is rendered?\n\n```\n<script setup>\nimport { useRoute } from \"vue-router\"\nconst route = useRoute()\n</script>\n<template>{{ route.path }}</template>\n```",
     "options": [
       "about",
       "undefined",
@@ -1458,7 +1459,7 @@ export const questions = [
   {
     "id": 83,
     "type": "practical",
-    "question": "What does the double getter return when count is 1?\n<script>\nimport { defineStore } from \"pinia\"\nexport const useCounterStore = defineStore(\"counter\", {\n  state: () => ({ count: 1 }),\n  getters: { double: (state) => state.count * 2 }\n})\n</script>",
+    "question": "What does the double getter return when count is 1?\n\n```\n<script>\nimport { defineStore } from \"pinia\"\nexport const useCounterStore = defineStore(\"counter\", {\n  state: () => ({ count: 1 }),\n  getters: { double: (state) => state.count * 2 }\n})\n</script>\n```",
     "options": [
       "2",
       "1",
@@ -1476,7 +1477,7 @@ export const questions = [
   {
     "id": 84,
     "type": "practical",
-    "question": "In a Vue Test Utils test, what does wrapper.text() return?\n<script>\nimport { mount } from \"@vue/test-utils\"\nconst wrapper = mount({ template: \"<p>Hello</p>\" })\n</script>",
+    "question": "In a Vue Test Utils test, what does wrapper.text() return?\n\n```\n<script>\nimport { mount } from \"@vue/test-utils\"\nconst wrapper = mount({ template: \"<p>Hello</p>\" })\n</script>\n```",
     "options": [
       "<p>Hello</p>",
       "undefined",
@@ -1494,7 +1495,7 @@ export const questions = [
   {
     "id": 85,
     "type": "practical",
-    "question": "What string is assigned to html?\n<script>\nimport { createSSRApp } from \"vue\"\nimport { renderToString } from \"vue/server-renderer\"\nconst app = createSSRApp({ data: () => ({ msg: \"hi\" }), template: \"<p>{{ msg }}</p>\" })\nconst html = await renderToString(app)\n</script>",
+    "question": "What string is assigned to html?\n\n```\n<script>\nimport { createSSRApp } from \"vue\"\nimport { renderToString } from \"vue/server-renderer\"\nconst app = createSSRApp({ data: () => ({ msg: \"hi\" }), template: \"<p>{{ msg }}</p>\" })\nconst html = await renderToString(app)\n</script>\n```",
     "options": [
       "<p>{{ msg }}</p>",
       "<p>hi</p>",
@@ -1512,7 +1513,7 @@ export const questions = [
   {
     "id": 86,
     "type": "practical",
-    "question": "Given this file at pages/about.vue, which Nuxt route is generated?\n<template><h1>About</h1></template>",
+    "question": "Given this file at pages/about.vue, which Nuxt route is generated?\n\n```\n<template><h1>About</h1></template>\n```",
     "options": [
       "/pages/about",
       "/page/about",
@@ -1521,7 +1522,7 @@ export const questions = [
     ],
     "correctIndex": 3,
     "explanation": "Nuxt file-based routing maps pages/about.vue to the /about route. The file path below pages determines the URL path.",
-    "docUrl": "https://nuxt.com/docs/getting-started/introduction",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
     "topics": [
       "nuxt",
       "vue-router"
@@ -1530,7 +1531,7 @@ export const questions = [
   {
     "id": 87,
     "type": "practical",
-    "question": "During Vite dev server execution, what is logged?\n<script>\nconsole.log(import.meta.env.MODE)\n</script>",
+    "question": "During Vite dev server execution, what is logged?\n\n```\n<script>\nconsole.log(import.meta.env.MODE)\n</script>\n```",
     "options": [
       "development",
       "production",
@@ -1547,7 +1548,7 @@ export const questions = [
   {
     "id": 88,
     "type": "practical",
-    "question": "Does this mutation trigger a shallowRef re-render?\n<script setup>\nimport { shallowRef } from \"vue\"\nconst state = shallowRef({ n: 1 })\nstate.value.n = 2\n</script>\n<template>{{ state.n }}</template>",
+    "question": "Does this mutation trigger a shallowRef re-render?\n\n```\n<script setup>\nimport { shallowRef } from \"vue\"\nconst state = shallowRef({ n: 1 })\nstate.value.n = 2\n</script>\n<template>{{ state.n }}</template>\n```",
     "options": [
       "Yes, always",
       "Yes, because nested properties are reactive",
@@ -1565,7 +1566,7 @@ export const questions = [
   {
     "id": 89,
     "type": "practical",
-    "question": "What count is rendered?\n<script>\nconst mixin = { data: () => ({ count: 1 }) }\nexport default {\n  mixins: [mixin],\n  data: () => ({ count: 2 }),\n  template: \"{{ count }}\"\n}\n</script>",
+    "question": "What count is rendered?\n\n```\n<script>\nconst mixin = { data: () => ({ count: 1 }) }\nexport default {\n  mixins: [mixin],\n  data: () => ({ count: 2 }),\n  template: \"{{ count }}\"\n}\n</script>\n```",
     "options": [
       "1",
       "2",
@@ -1583,7 +1584,7 @@ export const questions = [
   {
     "id": 90,
     "type": "practical",
-    "question": "What is rendered?\n<script setup>\nconst greet = (name) => \"Hello \" + name\n</script>\n<template>{{ greet(\"Vue\") }}</template>",
+    "question": "What is rendered?\n\n```\n<script setup>\nconst greet = (name) => \"Hello \" + name\n</script>\n<template>{{ greet(\"Vue\") }}</template>\n```",
     "options": [
       "Hello",
       "Vue",
@@ -1601,7 +1602,7 @@ export const questions = [
   {
     "id": 91,
     "type": "practical",
-    "question": "What does the click handler do?\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><button @click.stop.prevent=\"n++\">Go</button></template>",
+    "question": "What does the click handler do?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><button @click.stop.prevent=\"n++\">Go</button></template>\n```",
     "options": [
       "Stops propagation and prevents default",
       "Only prevents default",
@@ -1619,7 +1620,7 @@ export const questions = [
   {
     "id": 92,
     "type": "practical",
-    "question": "Which attributes are rendered on the div?\n<script setup>\nconst attrs = { id: \"box\", title: \"Tip\" }\n</script>\n<template><div v-bind=\"attrs\">X</div></template>",
+    "question": "Which attributes are rendered on the div?\n\n```\n<script setup>\nconst attrs = { id: \"box\", title: \"Tip\" }\n</script>\n<template><div v-bind=\"attrs\">X</div></template>\n```",
     "options": [
       "Only id=\"box\"",
       "id=\"box\" and title=\"Tip\"",
@@ -1637,7 +1638,7 @@ export const questions = [
   {
     "id": 93,
     "type": "practical",
-    "question": "Which paragraph is rendered?\n<script setup>\nimport { ref } from \"vue\"\nconst score = ref(60)\n</script>\n<template>\n  <p v-if=\"score >= 90\">A</p>\n  <p v-else-if=\"score >= 60\">B</p>\n  <p v-else>C</p>\n</template>",
+    "question": "Which paragraph is rendered?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst score = ref(60)\n</script>\n<template>\n  <p v-if=\"score >= 90\">A</p>\n  <p v-else-if=\"score >= 60\">B</p>\n  <p v-else>C</p>\n</template>\n```",
     "options": [
       "A",
       "C",
@@ -1655,7 +1656,7 @@ export const questions = [
   {
     "id": 94,
     "type": "practical",
-    "question": "What is rendered?\n<script setup>\nimport { ref } from \"vue\"\nconst nums = ref([3, 1, 2])\n</script>\n<template><span v-for=\"n in [...nums].sort((a, b) => a - b)\">{{ n }}</span></template>",
+    "question": "What is rendered?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst nums = ref([3, 1, 2])\n</script>\n<template><span v-for=\"n in [...nums].sort((a, b) => a - b)\">{{ n }}</span></template>\n```",
     "options": [
       "123",
       "312",
@@ -1673,7 +1674,7 @@ export const questions = [
   {
     "id": 95,
     "type": "practical",
-    "question": "What is logged?\n<script setup>\nimport { reactive, watch } from \"vue\"\nconst state = reactive({ nested: { n: 1 } })\nwatch(state, () => console.log(\"changed\"), { deep: true })\nstate.nested.n = 2\n</script>",
+    "question": "What is logged?\n\n```\n<script setup>\nimport { reactive, watch } from \"vue\"\nconst state = reactive({ nested: { n: 1 } })\nwatch(state, () => console.log(\"changed\"), { deep: true })\nstate.nested.n = 2\n</script>\n```",
     "options": [
       "changed",
       "undefined",
@@ -1691,7 +1692,7 @@ export const questions = [
   {
     "id": 96,
     "type": "practical",
-    "question": "When is clearInterval called?\n<script setup>\nimport { onMounted, onUnmounted } from \"vue\"\nlet id\nonMounted(() => { id = setInterval(() => {}, 1000) })\nonUnmounted(() => clearInterval(id))\n</script>",
+    "question": "When is clearInterval called?\n\n```\n<script setup>\nimport { onMounted, onUnmounted } from \"vue\"\nlet id\nonMounted(() => { id = setInterval(() => {}, 1000) })\nonUnmounted(() => clearInterval(id))\n</script>\n```",
     "options": [
       "Before mounting",
       "When the component is unmounted",
@@ -1708,7 +1709,7 @@ export const questions = [
   {
     "id": 97,
     "type": "practical",
-    "question": "What is rendered if a descendant injects this same ref?\n<script setup>\nimport { provide, ref } from \"vue\"\nconst count = ref(0)\nprovide(\"count\", count)\ncount.value++\n</script>\n<template>{{ count }}</template>",
+    "question": "What is rendered if a descendant injects this same ref?\n\n```\n<script setup>\nimport { provide, ref } from \"vue\"\nconst count = ref(0)\nprovide(\"count\", count)\ncount.value++\n</script>\n<template>{{ count }}</template>\n```",
     "options": [
       "0",
       "1",
@@ -1726,7 +1727,7 @@ export const questions = [
   {
     "id": 98,
     "type": "practical",
-    "question": "What is rendered?\n<script setup>\nimport { reactive, ref } from \"vue\"\nconst state = reactive({ n: ref(1) })\nstate.n++\n</script>\n<template>{{ state.n }}</template>",
+    "question": "What is rendered?\n\n```\n<script setup>\nimport { reactive, ref } from \"vue\"\nconst state = reactive({ n: ref(1) })\nstate.n++\n</script>\n<template>{{ state.n }}</template>\n```",
     "options": [
       "1",
       "undefined",
@@ -1744,7 +1745,7 @@ export const questions = [
   {
     "id": 99,
     "type": "practical",
-    "question": "Which component name appears in Vue Devtools?\n<script setup>\ndefineOptions({ name: \"UserCard\" })\n</script>\n<template><article /></template>",
+    "question": "Which component name appears in Vue Devtools?\n\n```\n<script setup>\ndefineOptions({ name: \"UserCard\" })\n</script>\n<template><article /></template>\n```",
     "options": [
       "ScriptSetup",
       "Article",
@@ -1762,7 +1763,7 @@ export const questions = [
   {
     "id": 100,
     "type": "practical",
-    "question": "What does the paragraph render after one click?\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template>\n  <p v-once>{{ n }}</p>\n  <button @click=\"n++\">+</button>\n</template>",
+    "question": "What does the paragraph render after one click?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template>\n  <p v-once>{{ n }}</p>\n  <button @click=\"n++\">+</button>\n</template>\n```",
     "options": [
       "0",
       "1",
@@ -2619,7 +2620,7 @@ export const questions = [
     ],
     "correctIndex": 0,
     "explanation": "Nuxt builds on Vue with file-based routing, server-side rendering, and convention-based project structure.",
-    "docUrl": "https://nuxt.com/docs/getting-started/introduction",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
     "topics": [
       "nuxt"
     ]
@@ -2645,7 +2646,7 @@ export const questions = [
   {
     "id": 151,
     "type": "practical",
-    "question": "What is rendered?\n<script setup>\nimport { ref } from \"vue\"\nconst show = ref(false)\n</script>\n<template><p v-if=\"show\">Visible</p><p v-else>Hidden</p></template>",
+    "question": "What is rendered?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst show = ref(false)\n</script>\n<template><p v-if=\"show\">Visible</p><p v-else>Hidden</p></template>\n```",
     "options": [
       "Visible",
       "Hidden",
@@ -2662,7 +2663,7 @@ export const questions = [
   {
     "id": 152,
     "type": "practical",
-    "question": "What is rendered?\n<script setup>\nconst items = [\"a\", \"b\"]\n</script>\n<template><span v-for=\"(item, i) in items\" :key=\"i\">{{ i }}{{ item }}</span></template>",
+    "question": "What is rendered?\n\n```\n<script setup>\nconst items = [\"a\", \"b\"]\n</script>\n<template><span v-for=\"(item, i) in items\" :key=\"i\">{{ i }}{{ item }}</span></template>\n```",
     "options": [
       "0a1b",
       "1a2b",
@@ -2679,7 +2680,7 @@ export const questions = [
   {
     "id": 153,
     "type": "practical",
-    "question": "After the user types hi into the input, what is rendered?\n<script setup>\nimport { ref } from \"vue\"\nconst text = ref(\"\")\n</script>\n<template><input v-model=\"text\"><p>{{ text }}</p></template>",
+    "question": "After the user types hi into the input, what is rendered?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst text = ref(\"\")\n</script>\n<template><input v-model=\"text\"><p>{{ text }}</p></template>\n```",
     "options": [
       "[object Object]",
       "undefined",
@@ -2697,7 +2698,7 @@ export const questions = [
   {
     "id": 154,
     "type": "practical",
-    "question": "What is rendered after one click?\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><button @click=\"n++\">{{ n }}</button></template>",
+    "question": "What is rendered after one click?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><button @click=\"n++\">{{ n }}</button></template>\n```",
     "options": [
       "0",
       "2",
@@ -2714,7 +2715,7 @@ export const questions = [
   {
     "id": 155,
     "type": "practical",
-    "question": "Which class is on the div?\n<script setup>\nconst active = true\nconst error = false\n</script>\n<template><div :class=\"{ active, error }\">x</div></template>",
+    "question": "Which class is on the div?\n\n```\n<script setup>\nconst active = true\nconst error = false\n</script>\n<template><div :class=\"{ active, error }\">x</div></template>\n```",
     "options": [
       "active",
       "error",
@@ -2731,7 +2732,7 @@ export const questions = [
   {
     "id": 156,
     "type": "practical",
-    "question": "What is the inline style?\n<script setup>\nconst a = { color: \"red\" }\nconst b = { color: \"blue\" }\n</script>\n<template><div :style=\"[a, b]\">x</div></template>",
+    "question": "What is the inline style?\n\n```\n<script setup>\nconst a = { color: \"red\" }\nconst b = { color: \"blue\" }\n</script>\n<template><div :style=\"[a, b]\">x</div></template>\n```",
     "options": [
       "color: red",
       "color: blue",
@@ -2748,7 +2749,7 @@ export const questions = [
   {
     "id": 157,
     "type": "practical",
-    "question": "With checkboxes A and C checked, what is held by picked?\n<script setup>\nimport { ref } from \"vue\"\nconst picked = ref([])\n</script>\n<template><input type=\"checkbox\" value=\"A\" v-model=\"picked\"><input type=\"checkbox\" value=\"C\" v-model=\"picked\"></template>",
+    "question": "With checkboxes A and C checked, what is held by picked?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst picked = ref([])\n</script>\n<template><input type=\"checkbox\" value=\"A\" v-model=\"picked\"><input type=\"checkbox\" value=\"C\" v-model=\"picked\"></template>\n```",
     "options": [
       "true",
       "\"A\"",
@@ -2766,7 +2767,7 @@ export const questions = [
   {
     "id": 158,
     "type": "practical",
-    "question": "Where does the span appear in the DOM?\n<script setup>\n</script>\n<template><Teleport to=\"body\"><span>Hi</span></Teleport></template>",
+    "question": "Where does the span appear in the DOM?\n\n```\n<script setup>\n</script>\n<template><Teleport to=\"body\"><span>Hi</span></Teleport></template>\n```",
     "options": [
       "inside the component root",
       "nowhere until clicked",
@@ -2783,7 +2784,7 @@ export const questions = [
   {
     "id": 159,
     "type": "practical",
-    "question": "What is shown while the async child resolves?\n<script setup>\nimport { defineAsyncComponent } from \"vue\"\nconst Async = defineAsyncComponent(() => import(\"./A.vue\"))\n</script>\n<template><Suspense><Async /><template #fallback><p>Loading</p></template></Suspense></template>",
+    "question": "What is shown while the async child resolves?\n\n```\n<script setup>\nimport { defineAsyncComponent } from \"vue\"\nconst Async = defineAsyncComponent(() => import(\"./A.vue\"))\n</script>\n<template><Suspense><Async /><template #fallback><p>Loading</p></template></Suspense></template>\n```",
     "options": [
       "Async content",
       "Loading",
@@ -2800,7 +2801,7 @@ export const questions = [
   {
     "id": 160,
     "type": "practical",
-    "question": "When show becomes false, what is logged?\n<script setup>\nimport { ref, onDeactivated, onUnmounted } from \"vue\"\nconst show = ref(true)\nonDeactivated(() => console.log(\"deactivated\"))\nonUnmounted(() => console.log(\"unmounted\"))\n</script>\n<template><KeepAlive><Child v-if=\"show\" /></KeepAlive></template>",
+    "question": "When show becomes false, what is logged?\n\n```\n<script setup>\nimport { ref, onDeactivated, onUnmounted } from \"vue\"\nconst show = ref(true)\nonDeactivated(() => console.log(\"deactivated\"))\nonUnmounted(() => console.log(\"unmounted\"))\n</script>\n<template><KeepAlive><Child v-if=\"show\" /></KeepAlive></template>\n```",
     "options": [
       "deactivated",
       "unmounted",
@@ -2818,7 +2819,7 @@ export const questions = [
   {
     "id": 161,
     "type": "practical",
-    "question": "During a leave transition, which class is applied for the full leave duration?\n<script setup>\nimport { ref } from \"vue\"\nconst show = ref(true)\n</script>\n<template><Transition><p v-if=\"show\">Bye</p></Transition></template>",
+    "question": "During a leave transition, which class is applied for the full leave duration?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst show = ref(true)\n</script>\n<template><Transition><p v-if=\"show\">Bye</p></Transition></template>\n```",
     "options": [
       "v-leave-from",
       "v-enter-active",
@@ -2835,7 +2836,7 @@ export const questions = [
   {
     "id": 162,
     "type": "practical",
-    "question": "What does the directive log on mount?\n<script setup>\nconst vFocus = { mounted: (el) => console.log(el.tagName) }\n</script>\n<template><input v-focus /></template>",
+    "question": "What does the directive log on mount?\n\n```\n<script setup>\nconst vFocus = { mounted: (el) => console.log(el.tagName) }\n</script>\n<template><input v-focus /></template>\n```",
     "options": [
       "DIV",
       "undefined",
@@ -2852,7 +2853,7 @@ export const questions = [
   {
     "id": 163,
     "type": "practical",
-    "question": "What is rendered after one click?\n<script>\nexport default {\n  data() { return { n: 1 } },\n  methods: { add() { this.n++ } }\n}\n</script>\n<template><button @click=\"add\">{{ n }}</button></template>",
+    "question": "What is rendered after one click?\n\n```\n<script>\nexport default {\n  data() { return { n: 1 } },\n  methods: { add() { this.n++ } }\n}\n</script>\n<template><button @click=\"add\">{{ n }}</button></template>\n```",
     "options": [
       "1",
       "2",
@@ -2870,7 +2871,7 @@ export const questions = [
   {
     "id": 164,
     "type": "practical",
-    "question": "What is rendered?\n<script>\nconst mixin = { data() { return { x: 1 } } }\nexport default {\n  mixins: [mixin],\n  data() { return { x: 2 } }\n}\n</script>\n<template>{{ x }}</template>",
+    "question": "What is rendered?\n\n```\n<script>\nconst mixin = { data() { return { x: 1 } } }\nexport default {\n  mixins: [mixin],\n  data() { return { x: 2 } }\n}\n</script>\n<template>{{ x }}</template>\n```",
     "options": [
       "2",
       "1",
@@ -2888,7 +2889,7 @@ export const questions = [
   {
     "id": 165,
     "type": "practical",
-    "question": "What is rendered after one click?\n<script setup>\nimport { ref } from \"vue\"\nconst count = ref(1)\nfunction add() { count.value++ }\n</script>\n<template><button @click=\"add\">{{ count }}</button></template>",
+    "question": "What is rendered after one click?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst count = ref(1)\nfunction add() { count.value++ }\n</script>\n<template><button @click=\"add\">{{ count }}</button></template>\n```",
     "options": [
       "1",
       "0",
@@ -2906,7 +2907,7 @@ export const questions = [
   {
     "id": 166,
     "type": "practical",
-    "question": "What is rendered?\n<script setup>\nimport { ref, computed } from \"vue\"\nconst n = ref(3)\nconst double = computed(() => n.value * 2)\n</script>\n<template>{{ double }}</template>",
+    "question": "What is rendered?\n\n```\n<script setup>\nimport { ref, computed } from \"vue\"\nconst n = ref(3)\nconst double = computed(() => n.value * 2)\n</script>\n<template>{{ double }}</template>\n```",
     "options": [
       "3",
       "6",
@@ -2923,7 +2924,7 @@ export const questions = [
   {
     "id": 167,
     "type": "practical",
-    "question": "How many times does the callback log?\n<script setup>\nimport { ref, watch } from \"vue\"\nconst n = ref(0)\nwatch(n, (v) => console.log(v))\nn.value = 1\nn.value = 2\n</script>",
+    "question": "How many times does the callback log?\n\n```\n<script setup>\nimport { ref, watch } from \"vue\"\nconst n = ref(0)\nwatch(n, (v) => console.log(v))\nn.value = 1\nn.value = 2\n</script>\n```",
     "options": [
       "Once, with 0",
       "Once, with 2",
@@ -2940,7 +2941,7 @@ export const questions = [
   {
     "id": 168,
     "type": "practical",
-    "question": "Given <Child title=\"Hi\" />, what is rendered?\n<script setup>\nconst props = defineProps({ title: String })\n</script>\n<template>{{ props.title }}</template>",
+    "question": "Given <Child title=\"Hi\" />, what is rendered?\n\n```\n<script setup>\nconst props = defineProps({ title: String })\n</script>\n<template>{{ props.title }}</template>\n```",
     "options": [
       "Hi",
       "title",
@@ -2958,7 +2959,7 @@ export const questions = [
   {
     "id": 169,
     "type": "practical",
-    "question": "What does the parent listener receive?\n<script setup>\nconst emit = defineEmits([\"save\"])\nemit(\"save\", 7)\n</script>\n<template />",
+    "question": "What does the parent listener receive?\n\n```\n<script setup>\nconst emit = defineEmits([\"save\"])\nemit(\"save\", 7)\n</script>\n<template />\n```",
     "options": [
       "Nothing",
       "An event object",
@@ -2976,7 +2977,7 @@ export const questions = [
   {
     "id": 170,
     "type": "practical",
-    "question": "With no slot content supplied by the parent, what does the child render?\n<script setup>\n</script>\n<template><slot>Default</slot></template>",
+    "question": "With no slot content supplied by the parent, what does the child render?\n\n```\n<script setup>\n</script>\n<template><slot>Default</slot></template>\n```",
     "options": [
       "slot",
       "Default",
@@ -2993,7 +2994,7 @@ export const questions = [
   {
     "id": 171,
     "type": "practical",
-    "question": "What is rendered by Child?\n<script>\nimport { provide, inject, h } from \"vue\"\nconst Child = { setup() { return () => h(\"p\", inject(\"msg\")) } }\nexport default { setup() { provide(\"msg\", \"hi\"); return () => h(Child) } }\n</script>",
+    "question": "What is rendered by Child?\n\n```\n<script>\nimport { provide, inject, h } from \"vue\"\nconst Child = { setup() { return () => h(\"p\", inject(\"msg\")) } }\nexport default { setup() { provide(\"msg\", \"hi\"); return () => h(Child) } }\n</script>\n```",
     "options": [
       "msg",
       "undefined",
@@ -3010,7 +3011,7 @@ export const questions = [
   {
     "id": 172,
     "type": "practical",
-    "question": "What is rendered?\n<script setup>\nimport { ref } from \"vue\"\nfunction useCount() { return ref(5) }\nconst n = useCount()\n</script>\n<template>{{ n }}</template>",
+    "question": "What is rendered?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nfunction useCount() { return ref(5) }\nconst n = useCount()\n</script>\n<template>{{ n }}</template>\n```",
     "options": [
       "5",
       "0",
@@ -3028,7 +3029,7 @@ export const questions = [
   {
     "id": 173,
     "type": "practical",
-    "question": "After the destructure and increment, what is rendered?\n<script setup>\nimport { reactive, toRefs } from \"vue\"\nconst state = reactive({ n: 1 })\nconst { n } = toRefs(state)\nn.value++\n</script>\n<template>{{ n }} / {{ state.n }}</template>",
+    "question": "After the destructure and increment, what is rendered?\n\n```\n<script setup>\nimport { reactive, toRefs } from \"vue\"\nconst state = reactive({ n: 1 })\nconst { n } = toRefs(state)\nn.value++\n</script>\n<template>{{ n }} / {{ state.n }}</template>\n```",
     "options": [
       "1 / 1",
       "2 / 1",
@@ -3046,7 +3047,7 @@ export const questions = [
   {
     "id": 174,
     "type": "practical",
-    "question": "What happens when state.n is assigned 2?\n<script setup>\nimport { reactive, readonly } from \"vue\"\nconst original = reactive({ n: 1 })\nconst state = readonly(original)\nstate.n = 2\n</script>\n<template>{{ state.n }}</template>",
+    "question": "What happens when state.n is assigned 2?\n\n```\n<script setup>\nimport { reactive, readonly } from \"vue\"\nconst original = reactive({ n: 1 })\nconst state = readonly(original)\nstate.n = 2\n</script>\n<template>{{ state.n }}</template>\n```",
     "options": [
       "2",
       "1 with a Vue warning",
@@ -3064,7 +3065,7 @@ export const questions = [
   {
     "id": 175,
     "type": "practical",
-    "question": "What is logged initially?\n<script setup>\nimport { ref, watchEffect } from \"vue\"\nconst n = ref(2)\nwatchEffect(() => console.log(n.value))\n</script>",
+    "question": "What is logged initially?\n\n```\n<script setup>\nimport { ref, watchEffect } from \"vue\"\nconst n = ref(2)\nwatchEffect(() => console.log(n.value))\n</script>\n```",
     "options": [
       "undefined",
       "Nothing until n changes",
@@ -3081,7 +3082,7 @@ export const questions = [
   {
     "id": 176,
     "type": "practical",
-    "question": "What is logged?\n<script setup>\nimport { ref, nextTick } from \"vue\"\nconst n = ref(0)\nn.value = 1\nconsole.log(n.value)\nnextTick(() => console.log(\"tick\"))\n</script>",
+    "question": "What is logged?\n\n```\n<script setup>\nimport { ref, nextTick } from \"vue\"\nconst n = ref(0)\nn.value = 1\nconsole.log(n.value)\nnextTick(() => console.log(\"tick\"))\n</script>\n```",
     "options": [
       "1 then tick",
       "tick then 1",
@@ -3098,7 +3099,7 @@ export const questions = [
   {
     "id": 177,
     "type": "practical",
-    "question": "What inline style is rendered?\n<script setup>\nconst ok = false\n</script>\n<template><p v-show=\"ok\">x</p></template>",
+    "question": "What inline style is rendered?\n\n```\n<script setup>\nconst ok = false\n</script>\n<template><p v-show=\"ok\">x</p></template>\n```",
     "options": [
       "visibility: hidden",
       "no style",
@@ -3116,7 +3117,7 @@ export const questions = [
   {
     "id": 178,
     "type": "practical",
-    "question": "What is rendered after the array is reversed?\n<script setup>\nimport { ref } from \"vue\"\nconst items = ref([\"a\", \"b\"])\nitems.value.reverse()\n</script>\n<template><span v-for=\"item in items\" :key=\"item\">{{ item }}</span></template>",
+    "question": "What is rendered after the array is reversed?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst items = ref([\"a\", \"b\"])\nitems.value.reverse()\n</script>\n<template><span v-for=\"item in items\" :key=\"item\">{{ item }}</span></template>\n```",
     "options": [
       "ab",
       "ba",
@@ -3133,7 +3134,7 @@ export const questions = [
   {
     "id": 179,
     "type": "practical",
-    "question": "What is the value of n after typing 3?\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><input v-model.number=\"n\"></template>",
+    "question": "What is the value of n after typing 3?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><input v-model.number=\"n\"></template>\n```",
     "options": [
       "\"3\" (string)",
       "NaN",
@@ -3151,7 +3152,7 @@ export const questions = [
   {
     "id": 180,
     "type": "practical",
-    "question": "What happens on click?\n<script setup>\nfunction go() { console.log(\"go\") }\n</script>\n<template><a href=\"/x\" @click.prevent=\"go\">Go</a></template>",
+    "question": "What happens on click?\n\n```\n<script setup>\nfunction go() { console.log(\"go\") }\n</script>\n<template><a href=\"/x\" @click.prevent=\"go\">Go</a></template>\n```",
     "options": [
       "Navigation is prevented and go logs",
       "Navigation occurs and go logs",
@@ -3168,7 +3169,7 @@ export const questions = [
   {
     "id": 181,
     "type": "practical",
-    "question": "Which classes are applied?\n<script setup>\nconst a = \"base\"\nconst b = { active: true }\n</script>\n<template><div :class=\"[a, b]\">x</div></template>",
+    "question": "Which classes are applied?\n\n```\n<script setup>\nconst a = \"base\"\nconst b = { active: true }\n</script>\n<template><div :class=\"[a, b]\">x</div></template>\n```",
     "options": [
       "base",
       "active",
@@ -3185,7 +3186,7 @@ export const questions = [
   {
     "id": 182,
     "type": "practical",
-    "question": "Where does the span render when disabled is true?\n<script setup>\nconst disabled = true\n</script>\n<template><Teleport to=\"body\" :disabled=\"disabled\"><span>Hi</span></Teleport></template>",
+    "question": "Where does the span render when disabled is true?\n\n```\n<script setup>\nconst disabled = true\n</script>\n<template><Teleport to=\"body\" :disabled=\"disabled\"><span>Hi</span></Teleport></template>\n```",
     "options": [
       "In body",
       "At the Teleport original location",
@@ -3202,7 +3203,7 @@ export const questions = [
   {
     "id": 183,
     "type": "practical",
-    "question": "After the async component resolves, what is shown?\n<script setup>\nimport { defineAsyncComponent } from \"vue\"\nconst Async = defineAsyncComponent(() => import(\"./Page.vue\"))\n</script>\n<template><Suspense><Async /><template #fallback><p>Loading</p></template></Suspense></template>",
+    "question": "After the async component resolves, what is shown?\n\n```\n<script setup>\nimport { defineAsyncComponent } from \"vue\"\nconst Async = defineAsyncComponent(() => import(\"./Page.vue\"))\n</script>\n<template><Suspense><Async /><template #fallback><p>Loading</p></template></Suspense></template>\n```",
     "options": [
       "Loading",
       "An error",
@@ -3219,7 +3220,7 @@ export const questions = [
   {
     "id": 184,
     "type": "practical",
-    "question": "Which child is cached?\n<script setup>\nimport { defineComponent } from \"vue\"\nconst Alpha = { name: \"Alpha\", template: \"<p>A</p>\" }\nconst Beta = { name: \"Beta\", template: \"<p>B</p>\" }\n</script>\n<template><KeepAlive include=\"Alpha\"><component :is=\"Alpha\" /><component :is=\"Beta\" /></KeepAlive></template>",
+    "question": "Which child is cached?\n\n```\n<script setup>\nimport { defineComponent } from \"vue\"\nconst Alpha = { name: \"Alpha\", template: \"<p>A</p>\" }\nconst Beta = { name: \"Beta\", template: \"<p>B</p>\" }\n</script>\n<template><KeepAlive include=\"Alpha\"><component :is=\"Alpha\" /><component :is=\"Beta\" /></KeepAlive></template>\n```",
     "options": [
       "Alpha only",
       "Beta only",
@@ -3237,7 +3238,7 @@ export const questions = [
   {
     "id": 185,
     "type": "practical",
-    "question": "Which elements receive list transition classes?\n<script setup>\nconst items = [\"a\", \"b\"]\n</script>\n<template><TransitionGroup tag=\"ul\" name=\"list\"><li v-for=\"i in items\" :key=\"i\">{{ i }}</li></TransitionGroup></template>",
+    "question": "Which elements receive list transition classes?\n\n```\n<script setup>\nconst items = [\"a\", \"b\"]\n</script>\n<template><TransitionGroup tag=\"ul\" name=\"list\"><li v-for=\"i in items\" :key=\"i\">{{ i }}</li></TransitionGroup></template>\n```",
     "options": [
       "ul",
       "body",
@@ -3255,7 +3256,7 @@ export const questions = [
   {
     "id": 186,
     "type": "practical",
-    "question": "After n becomes 1, what does the directive log?\n<script setup>\nimport { ref } from \"vue\"\nconst vLog = { updated: (el, binding) => console.log(binding.value) }\nconst n = ref(0)\n</script>\n<template><p v-log=\"n\">{{ n }}</p></template>",
+    "question": "After n becomes 1, what does the directive log?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst vLog = { updated: (el, binding) => console.log(binding.value) }\nconst n = ref(0)\n</script>\n<template><p v-log=\"n\">{{ n }}</p></template>\n```",
     "options": [
       "0",
       "1",
@@ -3272,7 +3273,7 @@ export const questions = [
   {
     "id": 187,
     "type": "practical",
-    "question": "Which method runs?\n<script>\nconst mixin = { methods: { greet() { return \"mixin\" } } }\nexport default {\n  mixins: [mixin],\n  methods: { greet() { return \"component\" } }\n}\n</script>\n<template>{{ greet() }}</template>",
+    "question": "Which method runs?\n\n```\n<script>\nconst mixin = { methods: { greet() { return \"mixin\" } } }\nexport default {\n  mixins: [mixin],\n  methods: { greet() { return \"component\" } }\n}\n</script>\n<template>{{ greet() }}</template>\n```",
     "options": [
       "mixin",
       "Both concatenated",
@@ -3290,7 +3291,7 @@ export const questions = [
   {
     "id": 188,
     "type": "practical",
-    "question": "What is rendered?\n<script>\nexport default {\n  data() { return { n: 2 } },\n  computed: { double() { return this.n * 2 } }\n}\n</script>\n<template>{{ double }}</template>",
+    "question": "What is rendered?\n\n```\n<script>\nexport default {\n  data() { return { n: 2 } },\n  computed: { double() { return this.n * 2 } }\n}\n</script>\n<template>{{ double }}</template>\n```",
     "options": [
       "4",
       "2",
@@ -3308,7 +3309,7 @@ export const questions = [
   {
     "id": 189,
     "type": "practical",
-    "question": "What is logged?\n<script setup>\nimport { ref, watch } from \"vue\"\nconst a = ref(1)\nwatch(a, (v) => console.log(v), { immediate: true })\n</script>",
+    "question": "What is logged?\n\n```\n<script setup>\nimport { ref, watch } from \"vue\"\nconst a = ref(1)\nwatch(a, (v) => console.log(v), { immediate: true })\n</script>\n```",
     "options": [
       "Nothing",
       "2",
@@ -3326,7 +3327,7 @@ export const questions = [
   {
     "id": 190,
     "type": "practical",
-    "question": "What is rendered?\n<script setup>\nconst score = 0\n</script>\n<template><p v-if=\"score > 0\">Pass</p><p v-else>Fail</p></template>",
+    "question": "What is rendered?\n\n```\n<script setup>\nconst score = 0\n</script>\n<template><p v-if=\"score > 0\">Pass</p><p v-else>Fail</p></template>\n```",
     "options": [
       "Pass",
       "Fail",
@@ -3343,7 +3344,7 @@ export const questions = [
   {
     "id": 191,
     "type": "practical",
-    "question": "What is rendered?\n<script setup>\nconst obj = { a: 1 }\n</script>\n<template><span v-for=\"(v, k) in obj\">{{ k }}={{ v }}</span></template>",
+    "question": "What is rendered?\n\n```\n<script setup>\nconst obj = { a: 1 }\n</script>\n<template><span v-for=\"(v, k) in obj\">{{ k }}={{ v }}</span></template>\n```",
     "options": [
       "1=a",
       "a",
@@ -3360,7 +3361,7 @@ export const questions = [
   {
     "id": 192,
     "type": "practical",
-    "question": "When does text update in this template?\n<script setup>\nimport { ref } from \"vue\"\nconst text = ref(\"\")\n</script>\n<template><input v-model.lazy=\"text\"><p>{{ text }}</p></template>",
+    "question": "When does text update in this template?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst text = ref(\"\")\n</script>\n<template><input v-model.lazy=\"text\"><p>{{ text }}</p></template>\n```",
     "options": [
       "On change or blur",
       "Every keystroke",
@@ -3378,7 +3379,7 @@ export const questions = [
   {
     "id": 193,
     "type": "practical",
-    "question": "What is rendered after clicking?\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><button @click=\"(e) => n++\">{{ n }}</button></template>",
+    "question": "What is rendered after clicking?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><button @click=\"(e) => n++\">{{ n }}</button></template>\n```",
     "options": [
       "0",
       "undefined",
@@ -3395,7 +3396,7 @@ export const questions = [
   {
     "id": 194,
     "type": "practical",
-    "question": "What is the inline style?\n<script setup>\nconst size = 10\n</script>\n<template><div :style=\"{ fontSize: size + 'px' }\">x</div></template>",
+    "question": "What is the inline style?\n\n```\n<script setup>\nconst size = 10\n</script>\n<template><div :style=\"{ fontSize: size + 'px' }\">x</div></template>\n```",
     "options": [
       "font-size: 10",
       "font-size: 10px",
@@ -3412,7 +3413,7 @@ export const questions = [
   {
     "id": 195,
     "type": "practical",
-    "question": "Which directive removes its element from the DOM?\n<script setup>\nconst ok = false\n</script>\n<template><p v-if=\"ok\">A</p><p v-show=\"ok\">B</p></template>",
+    "question": "Which directive removes its element from the DOM?\n\n```\n<script setup>\nconst ok = false\n</script>\n<template><p v-if=\"ok\">A</p><p v-show=\"ok\">B</p></template>\n```",
     "options": [
       "v-show only",
       "both",
@@ -3429,7 +3430,7 @@ export const questions = [
   {
     "id": 196,
     "type": "practical",
-    "question": "When view changes, what happens to the previous component?\n<script setup>\nimport { ref } from \"vue\"\nconst view = ref(\"A\")\n</script>\n<template><KeepAlive><component :is=\"view\" /></KeepAlive></template>",
+    "question": "When view changes, what happens to the previous component?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst view = ref(\"A\")\n</script>\n<template><KeepAlive><component :is=\"view\" /></KeepAlive></template>\n```",
     "options": [
       "Instances are cached and reused",
       "Instances are destroyed on switch",
@@ -3447,7 +3448,7 @@ export const questions = [
   {
     "id": 197,
     "type": "practical",
-    "question": "Which class is used for the initial reveal with appear?\n<script setup>\nconst show = true\n</script>\n<template><Transition appear><p v-if=\"show\">Hi</p></Transition></template>",
+    "question": "Which class is used for the initial reveal with appear?\n\n```\n<script setup>\nconst show = true\n</script>\n<template><Transition appear><p v-if=\"show\">Hi</p></Transition></template>\n```",
     "options": [
       "v-appear-from",
       "v-show-from",
@@ -3464,7 +3465,7 @@ export const questions = [
   {
     "id": 198,
     "type": "practical",
-    "question": "What is logged on mount?\n<script setup>\nconst vColor = { mounted: (el, binding) => console.log(binding.arg) }\n</script>\n<template><p v-color:red>x</p></template>",
+    "question": "What is logged on mount?\n\n```\n<script setup>\nconst vColor = { mounted: (el, binding) => console.log(binding.arg) }\n</script>\n<template><p v-color:red>x</p></template>\n```",
     "options": [
       "color",
       "red",
@@ -3481,7 +3482,7 @@ export const questions = [
   {
     "id": 199,
     "type": "practical",
-    "question": "Which hooks log during mount?\n<script setup>\nimport { onMounted, onBeforeMount } from \"vue\"\nonBeforeMount(() => console.log(\"before\"))\nonMounted(() => console.log(\"mounted\"))\n</script>",
+    "question": "Which hooks log during mount?\n\n```\n<script setup>\nimport { onMounted, onBeforeMount } from \"vue\"\nonBeforeMount(() => console.log(\"before\"))\nonMounted(() => console.log(\"mounted\"))\n</script>\n```",
     "options": [
       "before only",
       "mounted only",
@@ -3499,7 +3500,7 @@ export const questions = [
   {
     "id": 200,
     "type": "practical",
-    "question": "Which hook logs first?\n<script>\nconst mixin = { mounted() { console.log(\"mixin\") } }\nexport default {\n  mixins: [mixin],\n  mounted() { console.log(\"component\") }\n}\n</script>",
+    "question": "Which hook logs first?\n\n```\n<script>\nconst mixin = { mounted() { console.log(\"mixin\") } }\nexport default {\n  mixins: [mixin],\n  mounted() { console.log(\"component\") }\n}\n</script>\n```",
     "options": [
       "mixin",
       "component",
@@ -4233,7 +4234,7 @@ export const questions = [
     ],
     "correctIndex": 3,
     "explanation": "Nuxt uses file-based routing: pages/about.vue corresponds to /about. Nested folders and bracketed filenames create nested and dynamic routes.",
-    "docUrl": "https://nuxt.com/docs/getting-started/introduction",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
     "topics": [
       "nuxt",
       "vue-router"
@@ -4404,7 +4405,7 @@ export const questions = [
   {
     "id": 251,
     "type": "practical",
-    "question": "What is rendered?\n<script setup>\nimport { ref } from \"vue\"\nconst count = ref(3)\n</script>\n<template><p>{{ count }}</p></template>",
+    "question": "What is rendered?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst count = ref(3)\n</script>\n<template><p>{{ count }}</p></template>\n```",
     "options": [
       "count",
       "[object Object]",
@@ -4422,7 +4423,7 @@ export const questions = [
   {
     "id": 252,
     "type": "practical",
-    "question": "What is shown after one button click?\n<script setup>\nimport { reactive } from \"vue\"\nconst state = reactive({ n: 1 })\n</script>\n<template><div><button @click=\"state.n++\">+</button><p>{{ state.n }}</p></div></template>",
+    "question": "What is shown after one button click?\n\n```\n<script setup>\nimport { reactive } from \"vue\"\nconst state = reactive({ n: 1 })\n</script>\n<template><div><button @click=\"state.n++\">+</button><p>{{ state.n }}</p></div></template>\n```",
     "options": [
       "2",
       "1",
@@ -4440,7 +4441,7 @@ export const questions = [
   {
     "id": 253,
     "type": "practical",
-    "question": "What is rendered?\n<script setup>\nimport { ref, computed } from \"vue\"\nconst first = ref(\"A\")\nconst last = ref(\"B\")\nconst full = computed(() => first.value + last.value)\n</script>\n<template><p>{{ full }}</p></template>",
+    "question": "What is rendered?\n\n```\n<script setup>\nimport { ref, computed } from \"vue\"\nconst first = ref(\"A\")\nconst last = ref(\"B\")\nconst full = computed(() => first.value + last.value)\n</script>\n<template><p>{{ full }}</p></template>\n```",
     "options": [
       "A",
       "B",
@@ -4457,7 +4458,7 @@ export const questions = [
   {
     "id": 254,
     "type": "practical",
-    "question": "What is logged after n is reassigned?\n<script setup>\nimport { ref, watchEffect } from \"vue\"\nconst n = ref(1)\nwatchEffect(() => console.log(n.value))\nn.value = 2\n</script>\n<template><p>x</p></template>",
+    "question": "What is logged after n is reassigned?\n\n```\n<script setup>\nimport { ref, watchEffect } from \"vue\"\nconst n = ref(1)\nwatchEffect(() => console.log(n.value))\nn.value = 2\n</script>\n<template><p>x</p></template>\n```",
     "options": [
       "2 only",
       "1 then 2",
@@ -4475,7 +4476,7 @@ export const questions = [
   {
     "id": 255,
     "type": "practical",
-    "question": "What is rendered after state.x changes?\n<script setup>\nimport { reactive, toRefs } from \"vue\"\nconst state = reactive({ x: 1 })\nconst { x } = toRefs(state)\nstate.x = 5\n</script>\n<template><p>{{ x }}</p></template>",
+    "question": "What is rendered after state.x changes?\n\n```\n<script setup>\nimport { reactive, toRefs } from \"vue\"\nconst state = reactive({ x: 1 })\nconst { x } = toRefs(state)\nstate.x = 5\n</script>\n<template><p>{{ x }}</p></template>\n```",
     "options": [
       "1",
       "undefined",
@@ -4493,7 +4494,7 @@ export const questions = [
   {
     "id": 256,
     "type": "practical",
-    "question": "What value remains in this readonly object?\n<script setup>\nimport { readonly } from \"vue\"\nconst r = readonly({ n: 1 })\nr.n = 2\n</script>\n<template><p>{{ r.n }}</p></template>",
+    "question": "What value remains in this readonly object?\n\n```\n<script setup>\nimport { readonly } from \"vue\"\nconst r = readonly({ n: 1 })\nr.n = 2\n</script>\n<template><p>{{ r.n }}</p></template>\n```",
     "options": [
       "1",
       "2",
@@ -4511,7 +4512,7 @@ export const questions = [
   {
     "id": 257,
     "type": "practical",
-    "question": "What is logged after the button click?\n<script setup>\nimport { ref, nextTick } from \"vue\"\nconst n = ref(0)\nasync function go() { n.value = 1; await nextTick(); console.log(document.querySelector(\"p\").textContent) }\n</script>\n<template><div><button @click=\"go\">go</button><p>{{ n }}</p></div></template>",
+    "question": "What is logged after the button click?\n\n```\n<script setup>\nimport { ref, nextTick } from \"vue\"\nconst n = ref(0)\nasync function go() { n.value = 1; await nextTick(); console.log(document.querySelector(\"p\").textContent) }\n</script>\n<template><div><button @click=\"go\">go</button><p>{{ n }}</p></div></template>\n```",
     "options": [
       "0",
       "undefined",
@@ -4528,7 +4529,7 @@ export const questions = [
   {
     "id": 258,
     "type": "practical",
-    "question": "What is rendered?\n<script setup>\nimport { ref } from \"vue\"\nconst show = ref(true)\n</script>\n<template><p v-if=\"show\">Yes</p><p v-else>No</p></template>",
+    "question": "What is rendered?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst show = ref(true)\n</script>\n<template><p v-if=\"show\">Yes</p><p v-else>No</p></template>\n```",
     "options": [
       "No",
       "Yes",
@@ -4545,7 +4546,7 @@ export const questions = [
   {
     "id": 259,
     "type": "practical",
-    "question": "What text is rendered?\n<script setup>\nconst list = [\"a\", \"b\"]\n</script>\n<template><span v-for=\"(v, i) in list\" :key=\"i\">{{ i }}:{{ v }} </span></template>",
+    "question": "What text is rendered?\n\n```\n<script setup>\nconst list = [\"a\", \"b\"]\n</script>\n<template><span v-for=\"(v, i) in list\" :key=\"i\">{{ i }}:{{ v }} </span></template>\n```",
     "options": [
       "1:a 2:b",
       "a b",
@@ -4562,7 +4563,7 @@ export const questions = [
   {
     "id": 260,
     "type": "practical",
-    "question": "What is rendered after two clicks?\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><button @click.once=\"n++\">{{ n }}</button></template>",
+    "question": "What is rendered after two clicks?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><button @click.once=\"n++\">{{ n }}</button></template>\n```",
     "options": [
       "1",
       "2",
@@ -4580,7 +4581,7 @@ export const questions = [
   {
     "id": 261,
     "type": "practical",
-    "question": "What is rendered?\n<script setup>\nimport { ref } from \"vue\"\nconst text = ref(\"hi\")\n</script>\n<template><input v-model=\"text\"><p>{{ text }}</p></template>",
+    "question": "What is rendered?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst text = ref(\"hi\")\n</script>\n<template><input v-model=\"text\"><p>{{ text }}</p></template>\n```",
     "options": [
       "\"\"",
       "undefined",
@@ -4598,7 +4599,7 @@ export const questions = [
   {
     "id": 262,
     "type": "practical",
-    "question": "Which class is applied to the div?\n<script setup>\nconst ok = true\n</script>\n<template><div :class=\"{ on: ok, off: !ok }\">x</div></template>",
+    "question": "Which class is applied to the div?\n\n```\n<script setup>\nconst ok = true\n</script>\n<template><div :class=\"{ on: ok, off: !ok }\">x</div></template>\n```",
     "options": [
       "off",
       "on",
@@ -4615,7 +4616,7 @@ export const questions = [
   {
     "id": 263,
     "type": "practical",
-    "question": "What is the inline color?\n<script setup>\nconst a = { color: \"red\" }\nconst b = { color: \"blue\" }\n</script>\n<template><div :style=\"[a, b]\">x</div></template>",
+    "question": "What is the inline color?\n\n```\n<script setup>\nconst a = { color: \"red\" }\nconst b = { color: \"blue\" }\n</script>\n<template><div :style=\"[a, b]\">x</div></template>\n```",
     "options": [
       "red",
       "No color",
@@ -4632,7 +4633,7 @@ export const questions = [
   {
     "id": 264,
     "type": "practical",
-    "question": "What does Child render when used as <Child msg=\"Hi\" />?\n<script setup>\ndefineProps({ msg: String })\n</script>\n<template><p>{{ msg }}</p></template>",
+    "question": "What does Child render when used as <Child msg=\"Hi\" />?\n\n```\n<script setup>\ndefineProps({ msg: String })\n</script>\n<template><p>{{ msg }}</p></template>\n```",
     "options": [
       "Hi",
       "msg",
@@ -4650,7 +4651,7 @@ export const questions = [
   {
     "id": 265,
     "type": "practical",
-    "question": "What is the payload of the inc event after one click?\n<script setup>\nconst emit = defineEmits([\"inc\"])\n</script>\n<template><button @click=\"emit('inc', 2)\">Go</button></template>",
+    "question": "What is the payload of the inc event after one click?\n\n```\n<script setup>\nconst emit = defineEmits([\"inc\"])\n</script>\n<template><button @click=\"emit('inc', 2)\">Go</button></template>\n```",
     "options": [
       "undefined",
       "\"inc\"",
@@ -4668,7 +4669,7 @@ export const questions = [
   {
     "id": 266,
     "type": "practical",
-    "question": "What is rendered when no slot content is provided?\n<template><p><slot>Default</slot></p></template>",
+    "question": "What is rendered when no slot content is provided?\n\n```\n<template><p><slot>Default</slot></p></template>\n```",
     "options": [
       "Nothing",
       "Default",
@@ -4685,7 +4686,7 @@ export const questions = [
   {
     "id": 267,
     "type": "practical",
-    "question": "What is rendered?\n<script setup>\nimport { provide, inject } from \"vue\"\nprovide(\"key\", 7)\nconst v = inject(\"key\")\n</script>\n<template><p>{{ v }}</p></template>",
+    "question": "What is rendered?\n\n```\n<script setup>\nimport { provide, inject } from \"vue\"\nprovide(\"key\", 7)\nconst v = inject(\"key\")\n</script>\n<template><p>{{ v }}</p></template>\n```",
     "options": [
       "undefined",
       "null",
@@ -4703,7 +4704,7 @@ export const questions = [
   {
     "id": 268,
     "type": "practical",
-    "question": "What happens to Child state when toggled off and on?\n<script setup>\nimport { ref } from \"vue\"\nconst on = ref(true)\n</script>\n<template><KeepAlive><Child v-if=\"on\" /></KeepAlive><button @click=\"on = !on\">toggle</button></template>",
+    "question": "What happens to Child state when toggled off and on?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst on = ref(true)\n</script>\n<template><KeepAlive><Child v-if=\"on\" /></KeepAlive><button @click=\"on = !on\">toggle</button></template>\n```",
     "options": [
       "State is preserved",
       "State is reset",
@@ -4721,7 +4722,7 @@ export const questions = [
   {
     "id": 269,
     "type": "practical",
-    "question": "Where is the paragraph inserted?\n<script setup>\nimport { ref } from \"vue\"\nconst open = ref(true)\n</script>\n<template><Teleport to=\"body\"><p v-if=\"open\">Modal</p></Teleport></template>",
+    "question": "Where is the paragraph inserted?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst open = ref(true)\n</script>\n<template><Teleport to=\"body\"><p v-if=\"open\">Modal</p></Teleport></template>\n```",
     "options": [
       "Inside the component root",
       "Nowhere",
@@ -4738,7 +4739,7 @@ export const questions = [
   {
     "id": 270,
     "type": "practical",
-    "question": "What happens when show becomes false?\n<script setup>\nimport { ref } from \"vue\"\nconst show = ref(true)\n</script>\n<template><Transition><p v-if=\"show\">Hi</p></Transition></template>",
+    "question": "What happens when show becomes false?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst show = ref(true)\n</script>\n<template><Transition><p v-if=\"show\">Hi</p></Transition></template>\n```",
     "options": [
       "Removed immediately",
       "Leave classes are applied then the element is removed",
@@ -4755,7 +4756,7 @@ export const questions = [
   {
     "id": 271,
     "type": "practical",
-    "question": "What happens on mount?\n<script setup>\nconst vFocus = { mounted: el => el.focus() }\n</script>\n<template><input v-focus></template>",
+    "question": "What happens on mount?\n\n```\n<script setup>\nconst vFocus = { mounted: el => el.focus() }\n</script>\n<template><input v-focus></template>\n```",
     "options": [
       "Nothing happens",
       "An error is thrown",
@@ -4773,7 +4774,7 @@ export const questions = [
   {
     "id": 272,
     "type": "practical",
-    "question": "What is logged?\n<script setup>\nimport { onMounted } from \"vue\"\nonMounted(() => console.log('ready'))\n</script>\n<template><p>x</p></template>",
+    "question": "What is logged?\n\n```\n<script setup>\nimport { onMounted } from \"vue\"\nonMounted(() => console.log('ready'))\n</script>\n<template><p>x</p></template>\n```",
     "options": [
       "ready",
       "mounted",
@@ -4790,7 +4791,7 @@ export const questions = [
   {
     "id": 273,
     "type": "practical",
-    "question": "Which paragraphs does this style affect?\n<template><p>inside</p></template>\n<style scoped>\np { color: red }\n</style>",
+    "question": "Which paragraphs does this style affect?\n\n```\n<template><p>inside</p></template>\n<style scoped>\np { color: red }\n</style>\n```",
     "options": [
       "All paragraphs in the document",
       "No paragraphs",
@@ -4808,7 +4809,7 @@ export const questions = [
   {
     "id": 274,
     "type": "practical",
-    "question": "What is rendered for the route /users/42?\n<script setup>\nimport { useRoute } from \"vue-router\"\nconst route = useRoute()\n</script>\n<template><p>{{ route.params.id }}</p></template>",
+    "question": "What is rendered for the route /users/42?\n\n```\n<script setup>\nimport { useRoute } from \"vue-router\"\nconst route = useRoute()\n</script>\n<template><p>{{ route.params.id }}</p></template>\n```",
     "options": [
       "undefined",
       "42",
@@ -4825,7 +4826,7 @@ export const questions = [
   {
     "id": 275,
     "type": "practical",
-    "question": "What is displayed after one click if store.n starts at 0?\n<script setup>\nimport { useCounter } from \"./stores/counter\"\nconst store = useCounter()\n</script>\n<template><button @click=\"store.inc()\">{{ store.n }}</button></template>",
+    "question": "What is displayed after one click if store.n starts at 0?\n\n```\n<script setup>\nimport { useCounter } from \"./stores/counter\"\nconst store = useCounter()\n</script>\n<template><button @click=\"store.inc()\">{{ store.n }}</button></template>\n```",
     "options": [
       "0",
       "undefined",
@@ -4843,7 +4844,7 @@ export const questions = [
   {
     "id": 276,
     "type": "practical",
-    "question": "What does this test check?\nimport { mount } from \"@vue/test-utils\"\ntest(\"click\", async () => {\n  const w = mount(Counter)\n  await w.get(\"button\").trigger(\"click\")\n  expect(w.text()).toBe(\"1\")\n})",
+    "question": "What does this test check?\n\n```\nimport { mount } from \"@vue/test-utils\"\ntest(\"click\", async () => {\n  const w = mount(Counter)\n  await w.get(\"button\").trigger(\"click\")\n  expect(w.text()).toBe(\"1\")\n})\n```",
     "options": [
       "The rendered text after a click is 1",
       "The button is disabled",
@@ -4860,7 +4861,7 @@ export const questions = [
   {
     "id": 277,
     "type": "practical",
-    "question": "What does renderToString return here?\nimport { createSSRApp } from \"vue\"\nimport { renderToString } from \"vue/server-renderer\"\nconst html = await renderToString(createSSRApp(App))",
+    "question": "What does renderToString return here?\n\n```\nimport { createSSRApp } from \"vue\"\nimport { renderToString } from \"vue/server-renderer\"\nconst html = await renderToString(createSSRApp(App))\n```",
     "options": [
       "A DOM node",
       "A Promise of undefined",
@@ -4877,7 +4878,7 @@ export const questions = [
   {
     "id": 278,
     "type": "practical",
-    "question": "Which URL does this Nuxt page handle?\n<!-- pages/about.vue -->\n<template><p>About</p></template>",
+    "question": "Which URL does this Nuxt page handle?\n<!-- pages/about.vue -->\n\n```\n<template><p>About</p></template>\n```",
     "options": [
       "/pages/about",
       "/about",
@@ -4886,7 +4887,7 @@ export const questions = [
     ],
     "correctIndex": 1,
     "explanation": "Nuxt file-based routing maps pages/about.vue to the /about path by convention.",
-    "docUrl": "https://nuxt.com/docs/getting-started/introduction",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
     "topics": [
       "nuxt",
       "vue-router"
@@ -4895,7 +4896,7 @@ export const questions = [
   {
     "id": 279,
     "type": "practical",
-    "question": "What does Vite do when this SFC changes during development?\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><p>{{ n }}</p></template>",
+    "question": "What does Vite do when this SFC changes during development?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><p>{{ n }}</p></template>\n```",
     "options": [
       "It always forces a full page reload",
       "It compiles only for production",
@@ -4913,7 +4914,7 @@ export const questions = [
   {
     "id": 280,
     "type": "practical",
-    "question": "What is shown in the paragraph after one click?\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><div><p v-once>{{ n }}</p><button @click=\"n++\">+</button></div></template>",
+    "question": "What is shown in the paragraph after one click?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><div><p v-once>{{ n }}</p><button @click=\"n++\">+</button></div></template>\n```",
     "options": [
       "0",
       "1",
@@ -4931,7 +4932,7 @@ export const questions = [
   {
     "id": 281,
     "type": "practical",
-    "question": "What is rendered after the assignment?\n<script setup>\nimport { ref, computed } from \"vue\"\nconst n = ref(1)\nconst d = computed({ get: () => n.value * 2, set: v => n.value = v / 2 })\nd.value = 8\n</script>\n<template><p>{{ n }}</p></template>",
+    "question": "What is rendered after the assignment?\n\n```\n<script setup>\nimport { ref, computed } from \"vue\"\nconst n = ref(1)\nconst d = computed({ get: () => n.value * 2, set: v => n.value = v / 2 })\nd.value = 8\n</script>\n<template><p>{{ n }}</p></template>\n```",
     "options": [
       "8",
       "2",
@@ -4949,7 +4950,7 @@ export const questions = [
   {
     "id": 282,
     "type": "practical",
-    "question": "What value is logged?\n<script setup>\nimport { reactive, watch } from \"vue\"\nconst s = reactive({ a: { b: 1 } })\nwatch(() => s.a, v => console.log(v.b), { deep: true })\ns.a.b = 2\n</script>\n<template><p>x</p></template>",
+    "question": "What value is logged?\n\n```\n<script setup>\nimport { reactive, watch } from \"vue\"\nconst s = reactive({ a: { b: 1 } })\nwatch(() => s.a, v => console.log(v.b), { deep: true })\ns.a.b = 2\n</script>\n<template><p>x</p></template>\n```",
     "options": [
       "1",
       "2",
@@ -4967,7 +4968,7 @@ export const questions = [
   {
     "id": 283,
     "type": "practical",
-    "question": "What is logged?\n<script setup>\nimport { reactive, toRaw } from \"vue\"\nconst s = reactive({ n: 1 })\nconsole.log(toRaw(s).n)\n</script>\n<template><p>x</p></template>",
+    "question": "What is logged?\n\n```\n<script setup>\nimport { reactive, toRaw } from \"vue\"\nconst s = reactive({ n: 1 })\nconsole.log(toRaw(s).n)\n</script>\n<template><p>x</p></template>\n```",
     "options": [
       "undefined",
       "A Proxy",
@@ -4985,7 +4986,7 @@ export const questions = [
   {
     "id": 284,
     "type": "practical",
-    "question": "What is rendered?\n<script setup>\nimport { shallowRef } from \"vue\"\nconst s = shallowRef({ n: 1 })\ns.value.n = 2\n</script>\n<template><p>{{ s.n }}</p></template>",
+    "question": "What is rendered?\n\n```\n<script setup>\nimport { shallowRef } from \"vue\"\nconst s = shallowRef({ n: 1 })\ns.value.n = 2\n</script>\n<template><p>{{ s.n }}</p></template>\n```",
     "options": [
       "2",
       "1",
@@ -5003,7 +5004,7 @@ export const questions = [
   {
     "id": 285,
     "type": "practical",
-    "question": "What is rendered?\n<script setup>\nimport { reactive, markRaw } from \"vue\"\nconst s = reactive({ obj: markRaw({ n: 1 }) })\n</script>\n<template><p>{{ s.obj.n }}</p></template>",
+    "question": "What is rendered?\n\n```\n<script setup>\nimport { reactive, markRaw } from \"vue\"\nconst s = reactive({ obj: markRaw({ n: 1 }) })\n</script>\n<template><p>{{ s.obj.n }}</p></template>\n```",
     "options": [
       "undefined",
       "[object Object]",
@@ -5021,7 +5022,7 @@ export const questions = [
   {
     "id": 286,
     "type": "practical",
-    "question": "What can a parent template ref access?\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(5)\ndefineExpose({ n })\n</script>\n<template><p>{{ n }}</p></template>",
+    "question": "What can a parent template ref access?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(5)\ndefineExpose({ n })\n</script>\n<template><p>{{ n }}</p></template>\n```",
     "options": [
       "Nothing",
       "n",
@@ -5039,7 +5040,7 @@ export const questions = [
   {
     "id": 287,
     "type": "practical",
-    "question": "What is rendered?\n<script setup>\nconst view = \"Foo\"\n</script>\n<template><component :is=\"view\" /></template>",
+    "question": "What is rendered?\n\n```\n<script setup>\nconst view = \"Foo\"\n</script>\n<template><component :is=\"view\" /></template>\n```",
     "options": [
       "Nothing",
       "A plain div",
@@ -5057,7 +5058,7 @@ export const questions = [
   {
     "id": 288,
     "type": "practical",
-    "question": "After typing 5, what is typeof n?\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><input v-model.number=\"n\"><p>{{ typeof n }}</p></template>",
+    "question": "After typing 5, what is typeof n?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><input v-model.number=\"n\"><p>{{ typeof n }}</p></template>\n```",
     "options": [
       "number",
       "string",
@@ -5075,7 +5076,7 @@ export const questions = [
   {
     "id": 289,
     "type": "practical",
-    "question": "What is in the DOM?\n<script setup>\nimport { ref } from \"vue\"\nconst show = ref(false)\n</script>\n<template><p v-show=\"show\">X</p></template>",
+    "question": "What is in the DOM?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst show = ref(false)\n</script>\n<template><p v-show=\"show\">X</p></template>\n```",
     "options": [
       "No p element",
       "A p with display: block",
@@ -5093,7 +5094,7 @@ export const questions = [
   {
     "id": 290,
     "type": "practical",
-    "question": "What is rendered with no async dependencies?\n<script setup>\nconst x = 1\n</script>\n<template><Suspense><template #default><p>{{ x }}</p></template><template #fallback><p>Loading</p></template></Suspense></template>",
+    "question": "What is rendered with no async dependencies?\n\n```\n<script setup>\nconst x = 1\n</script>\n<template><Suspense><template #default><p>{{ x }}</p></template><template #fallback><p>Loading</p></template></Suspense></template>\n```",
     "options": [
       "Loading",
       "1",
@@ -5110,7 +5111,7 @@ export const questions = [
   {
     "id": 291,
     "type": "practical",
-    "question": "When is the message logged?\n<script setup>\nimport { onUnmounted } from \"vue\"\nonUnmounted(() => console.log('bye'))\n</script>\n<template><p>x</p></template>",
+    "question": "When is the message logged?\n\n```\n<script setup>\nimport { onUnmounted } from \"vue\"\nonUnmounted(() => console.log('bye'))\n</script>\n<template><p>x</p></template>\n```",
     "options": [
       "During setup",
       "On every render",
@@ -5127,7 +5128,7 @@ export const questions = [
   {
     "id": 292,
     "type": "practical",
-    "question": "What is logged in order?\n<script setup>\nimport { ref, watchEffect } from \"vue\"\nconst n = ref(0)\nwatchEffect(onCleanup => { onCleanup(() => console.log('clean')); console.log(n.value) })\nn.value = 1\n</script>\n<template><p>x</p></template>",
+    "question": "What is logged in order?\n\n```\n<script setup>\nimport { ref, watchEffect } from \"vue\"\nconst n = ref(0)\nwatchEffect(onCleanup => { onCleanup(() => console.log('clean')); console.log(n.value) })\nn.value = 1\n</script>\n<template><p>x</p></template>\n```",
     "options": [
       "0, clean, 1",
       "0, 1",
@@ -5144,7 +5145,7 @@ export const questions = [
   {
     "id": 293,
     "type": "practical",
-    "question": "What state is shown in Vue Devtools?\n<script setup>\nimport { ref } from \"vue\"\nconst count = ref(2)\n</script>\n<template><p>{{ count }}</p></template>",
+    "question": "What state is shown in Vue Devtools?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst count = ref(2)\n</script>\n<template><p>{{ count }}</p></template>\n```",
     "options": [
       "count: undefined",
       "No state shown",
@@ -5162,7 +5163,7 @@ export const questions = [
   {
     "id": 294,
     "type": "practical",
-    "question": "What does store.double return?\nimport { defineStore } from \"pinia\"\nexport const useCounter = defineStore(\"c\", {\n  state: () => ({ count: 3 }),\n  getters: { double: s => s.count * 2 }\n})",
+    "question": "What does store.double return?\n\n```\nimport { defineStore } from \"pinia\"\nexport const useCounter = defineStore(\"c\", {\n  state: () => ({ count: 3 }),\n  getters: { double: s => s.count * 2 }\n})\n```",
     "options": [
       "3",
       "6",
@@ -5180,7 +5181,7 @@ export const questions = [
   {
     "id": 295,
     "type": "practical",
-    "question": "What does this script do?\n<script setup>\nimport { useRouter } from \"vue-router\"\nconst router = useRouter()\nrouter.push(\"/about\")\n</script>\n<template><p>ok</p></template>",
+    "question": "What does this script do?\n\n```\n<script setup>\nimport { useRouter } from \"vue-router\"\nconst router = useRouter()\nrouter.push(\"/about\")\n</script>\n<template><p>ok</p></template>\n```",
     "options": [
       "Reloads the page",
       "Throws an error",
@@ -5197,7 +5198,7 @@ export const questions = [
   {
     "id": 296,
     "type": "practical",
-    "question": "What happens during hydration?\n<!-- server HTML: <p>server</p> -->\n<script setup>\nimport { ref } from \"vue\"\nconst msg = ref(\"client\")\n</script>\n<template><p>{{ msg }}</p></template>",
+    "question": "What happens during hydration?\n<!-- server HTML: <p>server</p> -->\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst msg = ref(\"client\")\n</script>\n<template><p>{{ msg }}</p></template>\n```",
     "options": [
       "A hydration mismatch warning and client text renders",
       "Server text stays forever",
@@ -5214,7 +5215,7 @@ export const questions = [
   {
     "id": 297,
     "type": "practical",
-    "question": "What is logged after one click?\n<script setup>\nimport { ref, nextTick } from \"vue\"\nconst list = ref([])\nasync function add() { list.value.push(1); await nextTick(); console.log(document.querySelectorAll(\"li\").length) }\n</script>\n<template><div><button @click=\"add\">+</button><ul><li v-for=\"(x, i) in list\" :key=\"i\">{{ x }}</li></ul></div></template>",
+    "question": "What is logged after one click?\n\n```\n<script setup>\nimport { ref, nextTick } from \"vue\"\nconst list = ref([])\nasync function add() { list.value.push(1); await nextTick(); console.log(document.querySelectorAll(\"li\").length) }\n</script>\n<template><div><button @click=\"add\">+</button><ul><li v-for=\"(x, i) in list\" :key=\"i\">{{ x }}</li></ul></div></template>\n```",
     "options": [
       "0",
       "undefined",
@@ -5232,7 +5233,7 @@ export const questions = [
   {
     "id": 298,
     "type": "practical",
-    "question": "What is rendered?\n<script setup>\nimport { readonly } from \"vue\"\nconst r = readonly({ n: 1 })\nr.n = 9\n</script>\n<template><p>{{ r.n }}</p></template>",
+    "question": "What is rendered?\n\n```\n<script setup>\nimport { readonly } from \"vue\"\nconst r = readonly({ n: 1 })\nr.n = 9\n</script>\n<template><p>{{ r.n }}</p></template>\n```",
     "options": [
       "9",
       "1",
@@ -5249,7 +5250,7 @@ export const questions = [
   {
     "id": 299,
     "type": "practical",
-    "question": "What is rendered?\n<script setup>\nimport { reactive, toRefs } from \"vue\"\nconst state = reactive({ a: 1 })\nconst copy = { ...state }\nconst { a } = toRefs(state)\na.value = 4\n</script>\n<template><p>{{ copy.a }} {{ a }}</p></template>",
+    "question": "What is rendered?\n\n```\n<script setup>\nimport { reactive, toRefs } from \"vue\"\nconst state = reactive({ a: 1 })\nconst copy = { ...state }\nconst { a } = toRefs(state)\na.value = 4\n</script>\n<template><p>{{ copy.a }} {{ a }}</p></template>\n```",
     "options": [
       "4 4",
       "1 1",
@@ -5267,7 +5268,7 @@ export const questions = [
   {
     "id": 300,
     "type": "practical",
-    "question": "Which mutation does shallowReactive track here?\n<script setup>\nimport { shallowReactive } from \"vue\"\nconst s = shallowReactive({ nested: { n: 1 } })\n</script>\n<template><p>{{ s.nested.n }}</p></template>",
+    "question": "Which mutation does shallowReactive track here?\n\n```\n<script setup>\nimport { shallowReactive } from \"vue\"\nconst s = shallowReactive({ nested: { n: 1 } })\n</script>\n<template><p>{{ s.nested.n }}</p></template>\n```",
     "options": [
       "Only top-level property replacements",
       "Deep nested mutations",
@@ -5280,6 +5281,3609 @@ export const questions = [
     "topics": [
       "performance",
       "reactivity"
+    ]
+  },
+  {
+    "id": 301,
+    "type": "theoretical",
+    "question": "What happens to a class attribute that is not declared as a prop on a single-root child component?",
+    "options": [
+      "It falls through to the child root element and merges with any class already there",
+      "It is discarded unless the child declares it in defineProps",
+      "It is rendered as a sibling text node after the component",
+      "It becomes part of the component name in Devtools"
+    ],
+    "correctIndex": 0,
+    "explanation": "Undeclared attributes are fallthrough attributes. Vue applies them to the root element, merging class and style values with those already present.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "components",
+      "props"
+    ]
+  },
+  {
+    "id": 302,
+    "type": "theoretical",
+    "question": "Which template output inserts raw HTML instead of rendering the value as escaped text?",
+    "options": [
+      "{{ html }} interpolation",
+      "v-html directive",
+      "v-text directive",
+      ":title attribute binding"
+    ],
+    "correctIndex": 1,
+    "explanation": "Mustache interpolation and v-text render values as text, so markup is escaped. v-html sets innerHTML, which is why untrusted input with v-html is an XSS risk.",
+    "docUrl": "https://vuejs.org/guide/essentials/template-syntax.html",
+    "topics": [
+      "templates",
+      "directives"
+    ]
+  },
+  {
+    "id": 303,
+    "type": "theoretical",
+    "question": "What does <p v-pre>{{ raw }}</p> render?",
+    "options": [
+      "It hides the paragraph until the app mounts",
+      "It renders the expression once and freezes it",
+      "It skips compilation and displays the literal mustache text",
+      "It escapes the text so it shows as an HTML entity"
+    ],
+    "correctIndex": 2,
+    "explanation": "v-pre skips compilation of the element and its children. The browser therefore displays the mustaches as literal text rather than evaluating them.",
+    "docUrl": "https://vuejs.org/api/built-in-directives.html",
+    "topics": [
+      "directives",
+      "templates"
+    ]
+  },
+  {
+    "id": 304,
+    "type": "theoretical",
+    "question": "Which action re-runs a reactive effect that read state.count through a reactive() proxy?",
+    "options": [
+      "Reading a different property of the same object",
+      "Reassigning the local variable that holds the proxy",
+      "Calling JSON.stringify on the proxy",
+      "Mutating state.count to a new value"
+    ],
+    "correctIndex": 3,
+    "explanation": "Reading a property inside an effect records that property as a dependency. Writing a new value to the same property through the proxy then triggers the effect.",
+    "docUrl": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html",
+    "topics": [
+      "reactivity",
+      "reactive"
+    ]
+  },
+  {
+    "id": 305,
+    "type": "theoretical",
+    "question": "When ref() holds an object such as ref({ nested: { n: 1 } }), how reactive is the object?",
+    "options": [
+      "Its object value is converted to a reactive proxy, so .value.nested.n stays reactive",
+      "Only the .value replacement itself is tracked, never its properties",
+      "It becomes impossible to mutate through .value",
+      "It is frozen unless passed through reactive() again"
+    ],
+    "correctIndex": 0,
+    "explanation": "ref() deeply converts object values, giving shallowRef the contrast. Nested mutations through .value are tracked, while shallowRef would only track replacing .value.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "ref",
+      "reactive"
+    ]
+  },
+  {
+    "id": 306,
+    "type": "theoretical",
+    "question": "What does calling reactive(obj) twice with the same object return?",
+    "options": [
+      "A new independent proxy each time",
+      "The same cached proxy for that target object",
+      "An error in development mode",
+      "A shallow copy of the object properties"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vue caches proxies per target, so repeated reactive() calls return the same proxy. Two references therefore observe and trigger the same reactive state.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "reactive",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 307,
+    "type": "theoretical",
+    "question": "To let an assignment like doubled.value = 8 drive a source ref, a computed must be defined with which shape?",
+    "options": [
+      "A getter function only, because setters are inferred",
+      "A plain ref paired with a watchEffect",
+      "An object with get and set functions",
+      "A readonly wrapper around the getter"
+    ],
+    "correctIndex": 2,
+    "explanation": "The function form of computed is read-only. Providing an object with get and set makes it writable, with set deciding how the assigned value updates its sources.",
+    "docUrl": "https://vuejs.org/guide/essentials/computed.html",
+    "topics": [
+      "computed",
+      "ref"
+    ]
+  },
+  {
+    "id": 308,
+    "type": "theoretical",
+    "question": "How does watch(source, cb, { flush: \"sync\" }) differ from the default flush timing?",
+    "options": [
+      "It runs the callback only during server rendering",
+      "It batches all changes until the next tick",
+      "It never runs, because sync watchers are disabled",
+      "It runs the callback immediately on each change, before the DOM update"
+    ],
+    "correctIndex": 3,
+    "explanation": "The default watcher flush is pre, before component updates. flush sync invokes the callback immediately when the source changes, which can run more often.",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "topics": [
+      "watchers",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 309,
+    "type": "theoretical",
+    "question": "When does onBeforeUnmount run in a component lifecycle?",
+    "options": [
+      "Just before the component instance and its DOM are unmounted",
+      "After the component has been fully removed from the DOM",
+      "Only on the server during hydration",
+      "Each time a sibling component is mounted"
+    ],
+    "correctIndex": 0,
+    "explanation": "onBeforeUnmount runs while the component is still present, before teardown. It pairs with onUnmounted, which runs after removal completes.",
+    "docUrl": "https://vuejs.org/guide/essentials/lifecycle.html",
+    "topics": [
+      "lifecycle",
+      "components"
+    ]
+  },
+  {
+    "id": 310,
+    "type": "theoretical",
+    "question": "A child declares maxCount as a Number prop. How is it normally passed as a static attribute in a template?",
+    "options": [
+      "maxcount=\"3\", matching the lowercase prop name exactly",
+      "max-count=\"3\", using kebab-case for a camelCase prop",
+      ":maxCount=\"prop-name\", using the attribute syntax for both",
+      "maxCount:3, using colon syntax in the attribute name"
+    ],
+    "correctIndex": 1,
+    "explanation": "HTML attribute names are case-insensitive, so Vue templates use kebab-case. The compiler maps max-count to the camelCase maxCount prop declaration.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "props",
+      "templates"
+    ]
+  },
+  {
+    "id": 311,
+    "type": "theoretical",
+    "question": "On a component, what does v-model:title=\"page\" compile to by default?",
+    "options": [
+      "A title attribute plus a native title DOM event listener",
+      "A prop named modelValue plus an update:modelValue event",
+      "A prop named title plus an update:title event",
+      "A slot named title plus a submit event"
+    ],
+    "correctIndex": 2,
+    "explanation": "The argument after v-model renames the default contract. v-model:title binds the title prop and listens for update:title, leaving modelValue unused.",
+    "docUrl": "https://vuejs.org/guide/components/v-model.html",
+    "topics": [
+      "v-model",
+      "props",
+      "emits"
+    ]
+  },
+  {
+    "id": 312,
+    "type": "theoretical",
+    "question": "How does a parent supply content for a slot named header?",
+    "options": [
+      "By placing content between the child tags without any template element",
+      "By passing a header prop string to the child",
+      "By writing <Child header=\"...\" /> on the tag",
+      "By writing <template #header>...</template> inside the child tags"
+    ],
+    "correctIndex": 3,
+    "explanation": "Named slots are filled with template elements carrying the #name shorthand. Content placed directly between the tags goes to the default slot instead.",
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "topics": [
+      "slots",
+      "components"
+    ]
+  },
+  {
+    "id": 313,
+    "type": "theoretical",
+    "question": "Where in a component must inject() be called for the injection to resolve reliably?",
+    "options": [
+      "Synchronously during setup(), while the current instance is active",
+      "Inside a setTimeout callback registered in setup",
+      "Inside onMounted, after the first render",
+      "In any event handler defined in the component"
+    ],
+    "correctIndex": 0,
+    "explanation": "provide/inject resolves through the active instance during setup. Calling inject later loses that context, so it must run synchronously in setup.",
+    "docUrl": "https://vuejs.org/guide/components/provide-inject.html",
+    "topics": [
+      "provide-inject",
+      "composition-api"
+    ]
+  },
+  {
+    "id": 314,
+    "type": "theoretical",
+    "question": "A composable accepts a parameter that callers may pass as a ref, a getter, or a plain value. Which helper normalizes it for reading?",
+    "options": [
+      "markRaw(param)",
+      "toValue(param)",
+      "toRaw(param)",
+      "isReactive(param)"
+    ],
+    "correctIndex": 1,
+    "explanation": "toValue unwraps refs, calls getter functions, and returns plain values unchanged. It lets one composable parameter accept any of those forms reactively.",
+    "docUrl": "https://vuejs.org/guide/reusability/composables.html",
+    "topics": [
+      "composables",
+      "ref"
+    ]
+  },
+  {
+    "id": 315,
+    "type": "theoretical",
+    "question": "In Vue 3.4 and later, which <script setup> macro creates a two-way model binding inside a child component?",
+    "options": [
+      "defineProps",
+      "defineEmits",
+      "defineModel",
+      "defineExpose"
+    ],
+    "correctIndex": 2,
+    "explanation": "defineModel returns a ref synced with the parents v-model value. Assigning to it emits the matching update event without hand-written props and emits.",
+    "docUrl": "https://vuejs.org/guide/components/v-model.html",
+    "topics": [
+      "v-model",
+      "composition-api",
+      "sfc"
+    ]
+  },
+  {
+    "id": 316,
+    "type": "theoretical",
+    "question": "In a v-if / v-else-if / v-else chain, what happens when the first condition is truthy?",
+    "options": [
+      "Every branch whose condition is truthy is rendered",
+      "Only the v-else branch is rendered",
+      "Vue throws because sibling conditions are unrelated",
+      "The remaining branches are skipped, even if their conditions are truthy"
+    ],
+    "correctIndex": 3,
+    "explanation": "The chain is evaluated in order and the first truthy branch wins. Later branch conditions are not evaluated for rendering once an earlier branch matches.",
+    "docUrl": "https://vuejs.org/guide/essentials/conditional.html",
+    "topics": [
+      "v-if",
+      "directives"
+    ]
+  },
+  {
+    "id": 317,
+    "type": "theoretical",
+    "question": "What does v-for=\"n in 3\" iterate over?",
+    "options": [
+      "The numbers 1, 2, and 3",
+      "The indices 0, 1, and 2",
+      "Three undefined values",
+      "The characters of the string \"3\""
+    ],
+    "correctIndex": 0,
+    "explanation": "A numeric range in v-for starts at 1. v-for=\"n in 3\" therefore aliases n to 1, then 2, then 3.",
+    "docUrl": "https://vuejs.org/guide/essentials/list.html",
+    "topics": [
+      "v-for",
+      "templates"
+    ]
+  },
+  {
+    "id": 318,
+    "type": "theoretical",
+    "question": "What does the .self event modifier on a click handler change?",
+    "options": [
+      "It prevents the default action without stopping propagation",
+      "It runs the handler only when the event target is the element itself",
+      "It registers the handler on the component instance instead",
+      "It makes the handler run during the capture phase"
+    ],
+    "correctIndex": 1,
+    "explanation": "Without .self, a handler also fires for clicks bubbling from descendants. With .self it is ignored unless event.target is the element the handler is bound to.",
+    "docUrl": "https://vuejs.org/guide/essentials/event-handling.html",
+    "topics": [
+      "event-handling",
+      "directives"
+    ]
+  },
+  {
+    "id": 319,
+    "type": "theoretical",
+    "question": "How does Vue render :style=\"{ fontSize: size + \"px\" }\" with size = 12?",
+    "options": [
+      "It writes a literal fontSize attribute, which browsers ignore",
+      "It converts the value with toString and drops the px suffix",
+      "It sets the camelCase fontSize style property, applied as font-size: 12px in the DOM",
+      "It only works for properties already written in kebab-case"
+    ],
+    "correctIndex": 2,
+    "explanation": "Object style keys may be camelCase; Vue applies them as style properties. fontSize becomes the CSS font-size property with the given value.",
+    "docUrl": "https://vuejs.org/guide/essentials/class-and-style.html",
+    "topics": [
+      "class-style-binding",
+      "templates"
+    ]
+  },
+  {
+    "id": 320,
+    "type": "theoretical",
+    "question": "With <select multiple v-model=\"picked\">, what shape does picked hold?",
+    "options": [
+      "A single string containing all selections joined by commas",
+      "An object mapping each option value to a boolean",
+      "The index of the last selected option",
+      "An array of the selected option values"
+    ],
+    "correctIndex": 3,
+    "explanation": "A multiple select binds an array. Each entry is the value of one selected option, using true-value/false-value rules when those are present.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "forms",
+      "v-model"
+    ]
+  },
+  {
+    "id": 321,
+    "type": "theoretical",
+    "question": "What does the defer prop on Teleport change?",
+    "options": [
+      "It delays resolving the target until after the parent component has mounted",
+      "It hides the teleported content until a timer fires",
+      "It renders the content in place during SSR only",
+      "It creates a second copy of the content at the target"
+    ],
+    "correctIndex": 0,
+    "explanation": "Without defer, Teleport resolves its target during mount. With defer, resolution waits until the surrounding component has mounted, which helps when the target is rendered by that component.",
+    "docUrl": "https://vuejs.org/guide/built-ins/teleport.html",
+    "topics": [
+      "teleport",
+      "components"
+    ]
+  },
+  {
+    "id": 322,
+    "type": "theoretical",
+    "question": "How does a nested Suspense behave inside an outer Suspense default slot?",
+    "options": [
+      "It is ignored until the outer boundary resolves",
+      "It forms its own boundary, showing its own fallback while the outer content is already visible",
+      "It replaces the outer fallback everywhere on the page",
+      "It can only be used on the server"
+    ],
+    "correctIndex": 1,
+    "explanation": "Each Suspense is an independent async boundary. A nested one can show its fallback inside already-revealed outer content without blocking the outer boundary again.",
+    "docUrl": "https://vuejs.org/guide/built-ins/suspense.html",
+    "topics": [
+      "suspense",
+      "components"
+    ]
+  },
+  {
+    "id": 323,
+    "type": "theoretical",
+    "question": "What does the max prop on KeepAlive do when the cache exceeds it?",
+    "options": [
+      "It throws an error and disables caching",
+      "It stops rendering newly activated components",
+      "It evicts the least recently used cached component",
+      "It duplicates the newest component in the cache"
+    ],
+    "correctIndex": 2,
+    "explanation": "max caps how many component instances KeepAlive retains. When the cap is exceeded, the least recently used entry is evicted and will remount fresh next time.",
+    "docUrl": "https://vuejs.org/guide/built-ins/keep-alive.html",
+    "topics": [
+      "keep-alive",
+      "components"
+    ]
+  },
+  {
+    "id": 324,
+    "type": "theoretical",
+    "question": "With <Transition mode=\"in-out\">, how do the old and new elements animate on a swap?",
+    "options": [
+      "Both enter and leave simultaneously, like the default mode",
+      "The old element leaves, then a delay, then the new element enters",
+      "Neither element animates; mode only affects CSS class names",
+      "The new element enters first, and only then does the old element leave"
+    ],
+    "correctIndex": 3,
+    "explanation": "in-out reverses the default order. The incoming element runs its enter transition first, and the outgoing element leaves only after that finishes.",
+    "docUrl": "https://vuejs.org/guide/built-ins/transition.html",
+    "topics": [
+      "transitions",
+      "components"
+    ]
+  },
+  {
+    "id": 325,
+    "type": "theoretical",
+    "question": "In a custom directive used as v-drag.right=\"data\", where can the right modifier be read?",
+    "options": [
+      "binding.modifiers.right inside the directive hooks",
+      "el.modifiers.right on the DOM element",
+      "binding.arg, as the string \"right\"",
+      "The directive name is rewritten to v-drag-right"
+    ],
+    "correctIndex": 0,
+    "explanation": "Modifiers after the dot are collected into binding.modifiers as a name-to-boolean map. An argument after the colon would instead appear as binding.arg.",
+    "docUrl": "https://vuejs.org/guide/reusability/custom-directives.html",
+    "topics": [
+      "custom-directives",
+      "directives"
+    ]
+  },
+  {
+    "id": 326,
+    "type": "theoretical",
+    "question": "What does app.mixin(mixinObject) add to a Vue application?",
+    "options": [
+      "A mixin applied only to the root component instance",
+      "Global mixin options merged into every component using the same merge rules",
+      "A CSS reset injected into every single-file component",
+      "A replacement for the global components registry"
+    ],
+    "correctIndex": 1,
+    "explanation": "A global mixin is merged into every component created by the app. Its hooks and options follow the normal mixin merge strategy, with global hooks running before local ones.",
+    "docUrl": "https://vuejs.org/api/options-composition.html",
+    "topics": [
+      "mixins",
+      "options-api"
+    ]
+  },
+  {
+    "id": 327,
+    "type": "theoretical",
+    "question": "What happened to the filters option when moving from Vue 2 to Vue 3 Options API?",
+    "options": [
+      "It was kept but moved into the data option",
+      "It became the default way to format template values",
+      "It was removed, so formatting should use methods or computed properties",
+      "It only works for pipes inside mustache expressions now"
+    ],
+    "correctIndex": 2,
+    "explanation": "Vue 3 removed filters entirely. The recommended replacements are ordinary methods or computed properties called from the template expression.",
+    "docUrl": "https://vuejs.org/api/options-composition.html",
+    "topics": [
+      "options-api",
+      "templates"
+    ]
+  },
+  {
+    "id": 328,
+    "type": "theoretical",
+    "question": "A setup() function uses top-level await to fetch data. What must its usage provide?",
+    "options": [
+      "A parent with v-model bound to the result",
+      "A KeepAlive wrapper so the promise is cached",
+      "A global mixin that resolves promises automatically",
+      "An ancestor Suspense boundary to handle the pending async setup"
+    ],
+    "correctIndex": 3,
+    "explanation": "An async setup makes the component an async dependency. It must sit inside Suspense, which renders the fallback until the setup promise resolves.",
+    "docUrl": "https://vuejs.org/guide/built-ins/suspense.html",
+    "topics": [
+      "composition-api",
+      "suspense"
+    ]
+  },
+  {
+    "id": 329,
+    "type": "theoretical",
+    "question": "In an SFC with <style module>, how does the template refer to a class named title?",
+    "options": [
+      "Through $style.title, provided by the CSS module class map",
+      "By writing the generated hashed class name by hand",
+      "Through a prop named titleStyle passed by the parent",
+      "Only by repeating the plain class name, as modules are ignored"
+    ],
+    "correctIndex": 0,
+    "explanation": "A style block with the module attribute is processed as a CSS module. Vue exposes the generated class-name map to the template as $style.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/sfc.html",
+    "topics": [
+      "sfc",
+      "class-style-binding"
+    ]
+  },
+  {
+    "id": 330,
+    "type": "theoretical",
+    "question": "What does each property returned by toRefs(reactiveObject) become?",
+    "options": [
+      "A plain snapshot value copied at call time",
+      "A ref that stays linked to the source reactive property",
+      "A readonly proxy of the whole object",
+      "A computed property with no setter"
+    ],
+    "correctIndex": 1,
+    "explanation": "toRefs converts every enumerable property into a ref bound to the source. Reading or writing the ref reads or writes the reactive object property.",
+    "docUrl": "https://vuejs.org/api/reactivity-utilities.html",
+    "topics": [
+      "toRefs",
+      "reactive"
+    ]
+  },
+  {
+    "id": 331,
+    "type": "theoretical",
+    "question": "If const ro = readonly({ nested: { n: 1 } }), what happens on ro.nested.n = 2?",
+    "options": [
+      "Only the root object is protected, so the nested write succeeds silently",
+      "A brand-new writable copy of nested is created",
+      "The nested object is also readonly, so the write is warned about and ignored",
+      "The assignment unwraps nested into a normal reactive object"
+    ],
+    "correctIndex": 2,
+    "explanation": "readonly() is deep by default: nested objects read through the proxy are readonly too. shallowReadonly is the variant that protects only the root level.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "readonly",
+      "reactive"
+    ]
+  },
+  {
+    "id": 332,
+    "type": "theoretical",
+    "question": "How does watchEffect(fn, { flush: \"post\" }) change when the effect runs?",
+    "options": [
+      "Only on the server, during SSR data prefetching",
+      "Before the component renders, like flush \"pre\"",
+      "Once, at application startup, and never again",
+      "After the component DOM updates caused by its tracked changes"
+    ],
+    "correctIndex": 3,
+    "explanation": "The post flush runs effects after DOM updates, which suits effects that must read the updated DOM. The default pre flush runs before the component re-renders.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "watchEffect",
+      "watchers"
+    ]
+  },
+  {
+    "id": 333,
+    "type": "theoretical",
+    "question": "What does calling nextTick() with no callback return?",
+    "options": [
+      "A promise that resolves after the current reactive updates have flushed",
+      "The current DOM node for the root component",
+      "A ref containing the next pending value",
+      "Immediately undefined in all builds of Vue"
+    ],
+    "correctIndex": 0,
+    "explanation": "nextTick returns a promise when no callback is given. Awaiting it resumes after queued jobs and DOM updates for the current tick have completed.",
+    "docUrl": "https://vuejs.org/api/general.html",
+    "topics": [
+      "nextTick",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 334,
+    "type": "theoretical",
+    "question": "Why write a route component as () => import(\"./Settings.vue\") in Vue Router?",
+    "options": [
+      "It registers the component globally on the router",
+      "It lazy-loads that route chunk only when the route is visited",
+      "It makes the component available during SSR without a bundle",
+      "It converts the component into a Pinia store"
+    ],
+    "correctIndex": 1,
+    "explanation": "A dynamic import in the route record defers loading the component code. The browser fetches that chunk on first navigation instead of in the initial bundle.",
+    "docUrl": "https://router.vuejs.org/guide/",
+    "topics": [
+      "vue-router",
+      "components"
+    ]
+  },
+  {
+    "id": 335,
+    "type": "theoretical",
+    "question": "After destructuring a Pinia store in setup, which call keeps state and getters reactive in components?",
+    "options": [
+      "const { count } = store, because destructuring is tracked automatically",
+      "Transferring store with toRefs(store) and ignoring Pinia helpers",
+      "const { count, double } = storeToRefs(store)",
+      "Reading store.$state directly in the template"
+    ],
+    "correctIndex": 2,
+    "explanation": "Plain destructuring drops the stores reactivity. storeToRefs returns refs linked to state and getters, preserving updates after destructuring.",
+    "docUrl": "https://pinia.vuejs.org/introduction.html",
+    "topics": [
+      "pinia",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 336,
+    "type": "theoretical",
+    "question": "Which Vue Devtools capability is specific to development builds?",
+    "options": [
+      "Profiling the production bundle to remove unused code",
+      "Deploying the inspected app to GitHub Pages",
+      "Compiling SFCs into render functions in the browser",
+      "Inspecting the live component tree and editing component state in the panel"
+    ],
+    "correctIndex": 3,
+    "explanation": "Devtools connects to the dev runtime hook. It can show the component tree with props, data, and computed values, and let developers tweak state while debugging.",
+    "docUrl": "https://devtools.vuejs.org/guide/installation",
+    "topics": [
+      "devtools",
+      "components"
+    ]
+  },
+  {
+    "id": 337,
+    "type": "theoretical",
+    "question": "In Vue Test Utils, what does wrapper.find(\"input\").setValue(\"hi\") do on a text input?",
+    "options": [
+      "Sets the input value and dispatches an input event so v-model updates",
+      "Submits the enclosing form and triggers navigation",
+      "Directly assigns to the component data property named hi",
+      "Only changes the DOM node without firing any event"
+    ],
+    "correctIndex": 0,
+    "explanation": "setValue writes the element value and fires the input event for text inputs. A v-model bound value therefore updates just as it would for real typing.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/testing.html",
+    "topics": [
+      "testing",
+      "forms"
+    ]
+  },
+  {
+    "id": 338,
+    "type": "theoretical",
+    "question": "For SSR data fetched on the server, what must the page also transfer to the client?",
+    "options": [
+      "The server source files, so the client compiles the same components",
+      "The fetched state serialized into the HTML, so hydration reuses it instead of refetching",
+      "Only the route query string, because state is rebuilt from URLs",
+      "Nothing, because every fetch is replayed during hydration automatically"
+    ],
+    "correctIndex": 1,
+    "explanation": "SSR apps embed the server-fetched state in the document. The client hydrates with that state rather than fetching the same data again, avoiding a flash or mismatch.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/ssr.html",
+    "topics": [
+      "ssr",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 339,
+    "type": "theoretical",
+    "question": "In Nuxt 3, which file creates the route /users/42?",
+    "options": [
+      "pages/users/42.vue, as a literal numeric page",
+      "pages/users-id.vue, with a dash denoting a parameter",
+      "pages/users/[id].vue, with a bracketed dynamic segment",
+      "server/routes/users.vue, handled as an API endpoint"
+    ],
+    "correctIndex": 2,
+    "explanation": "Nuxt uses bracket syntax for dynamic route segments. pages/users/[id].vue matches /users/42 with id available as a route parameter.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt",
+      "vue-router"
+    ]
+  },
+  {
+    "id": 340,
+    "type": "theoretical",
+    "question": "Which environment variables does Vite expose to client code through import.meta.env?",
+    "options": [
+      "Every variable in the shell environment",
+      "Variables stored in any .env file regardless of name",
+      "Only variables referenced by the router configuration",
+      "Only variables whose names start with VITE_"
+    ],
+    "correctIndex": 3,
+    "explanation": "Vite deliberately exposes only prefixed variables to client code. Prefixes such as VITE_ keep server secrets out of the browser bundle.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/tooling.html",
+    "topics": [
+      "vite",
+      "performance"
+    ]
+  },
+  {
+    "id": 341,
+    "type": "theoretical",
+    "question": "What does v-memo=\"[expr]\" do on a subtree in a template?",
+    "options": [
+      "It skips updating that subtree when the listed dependencies are unchanged",
+      "It memoizes the whole component in the browser cache",
+      "It stores DOM nodes in localStorage between visits",
+      "It converts the subtree into a server-only fragment"
+    ],
+    "correctIndex": 0,
+    "explanation": "v-memo short-circuits re-rendering of its subtree. When the dependency array is unchanged, Vue reuses the previous vnode tree for that block.",
+    "docUrl": "https://vuejs.org/api/built-in-directives.html",
+    "topics": [
+      "performance",
+      "directives"
+    ]
+  },
+  {
+    "id": 342,
+    "type": "theoretical",
+    "question": "A component is registered as UserCard. Which template tag resolves it in an SFC template?",
+    "options": [
+      "Only <UserCard>, because kebab-case never resolves",
+      "<user-card>, by kebab-case to PascalCase resolution, as well as <UserCard>",
+      "Only <usercard>, the lowercased registration name",
+      "Neither; registered names are not usable in templates"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vue resolves component names across PascalCase and kebab-case forms. Registering UserCard makes both <UserCard> and <user-card> usable in templates.",
+    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html",
+    "topics": [
+      "components",
+      "sfc"
+    ]
+  },
+  {
+    "id": 343,
+    "type": "theoretical",
+    "question": "A shallowRef holds an object mutated in place. Which helper forces dependent effects to re-run?",
+    "options": [
+      "nextTick() alone, without any state change",
+      "toRaw(state.value)",
+      "triggerRef(state)",
+      "markRaw(state.value)"
+    ],
+    "correctIndex": 2,
+    "explanation": "shallowRef does not track nested mutations. triggerRef manually notifies effects depending on the ref, which is useful after in-place mutation.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "reactivity",
+      "ref",
+      "performance"
+    ]
+  },
+  {
+    "id": 344,
+    "type": "theoretical",
+    "question": "A prop validator function returns false for a passed value. What happens in a development build?",
+    "options": [
+      "The value is rejected and the prop becomes undefined",
+      "The component fails to mount and the app stops",
+      "Vue silently casts the value to the declared type",
+      "Vue logs a warning, but the value is still passed to the child"
+    ],
+    "correctIndex": 3,
+    "explanation": "Validators are development-time checks. Returning false warns the developer, but Vue does not coerce or block the value.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "props",
+      "devtools"
+    ]
+  },
+  {
+    "id": 345,
+    "type": "theoretical",
+    "question": "What does a parent receive when it writes <template v-slot:item=\"slotProps\"> around slot content?",
+    "options": [
+      "An object of the props the child passes to that scoped slot",
+      "The child component instance itself",
+      "A string containing the fallback slot markup",
+      "The DOM element the slot will render into"
+    ],
+    "correctIndex": 0,
+    "explanation": "Scoped slots are functions of slot props supplied by the child. v-slot:item names the argument the parent content can destructure and use.",
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "topics": [
+      "slots",
+      "props"
+    ]
+  },
+  {
+    "id": 346,
+    "type": "theoretical",
+    "question": "watch(() => state.user.name, cb) tracks which changes trigger cb?",
+    "options": [
+      "Any change anywhere in state, because state is reactive",
+      "Changes to the properties the getter reads, here state.user and state.user.name",
+      "Only wholesale replacement of the state object",
+      "No changes, because getters are not valid watch sources"
+    ],
+    "correctIndex": 1,
+    "explanation": "A getter source tracks whatever it reads during evaluation. Replacing user or changing its name re-runs the getter and can fire the callback.",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "topics": [
+      "watchers",
+      "reactive"
+    ]
+  },
+  {
+    "id": 347,
+    "type": "theoretical",
+    "question": "When does onServerPrefetch run for a component in an SSR app?",
+    "options": [
+      "In the browser, right before hydration mismatches are reported",
+      "After the client app mounts, to warm its cache",
+      "On the server, where async work can finish before the HTML is sent",
+      "Only when a KeepAlive cache is evicted"
+    ],
+    "correctIndex": 2,
+    "explanation": "onServerPrefetch lets a component perform async data fetching during SSR. Rendering waits for these promises, so components can include the awaited data.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/ssr.html",
+    "topics": [
+      "lifecycle",
+      "ssr"
+    ]
+  },
+  {
+    "id": 348,
+    "type": "theoretical",
+    "question": "Which operation on a ref array held in reactive state triggers a re-render of a v-for over it?",
+    "options": [
+      "Mutating a detached plain copy of the array",
+      "Sorting the DOM nodes directly with appendChild",
+      "Reading the array length in the console",
+      "Calling list.push(newItem) on the reactive array"
+    ],
+    "correctIndex": 3,
+    "explanation": "Array mutation methods are intercepted by the reactive proxy. push therefore notifies effects such as the v-for render that read the array.",
+    "docUrl": "https://vuejs.org/guide/essentials/list.html",
+    "topics": [
+      "v-for",
+      "reactive"
+    ]
+  },
+  {
+    "id": 349,
+    "type": "theoretical",
+    "question": "What does the .trim modifier do on a text input with v-model?",
+    "options": [
+      "It trims surrounding whitespace from the bound value on input",
+      "It removes all whitespace inside the value, including word spaces",
+      "It trims the component name in Devtools",
+      "It validates that the value has no leading digits"
+    ],
+    "correctIndex": 0,
+    "explanation": "The .trim modifier strips leading and trailing whitespace when syncing the input. Internal spaces between words are preserved.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "forms",
+      "v-model"
+    ]
+  },
+  {
+    "id": 350,
+    "type": "theoretical",
+    "question": "A checkbox has v-model=\"agree\" true-value=\"yes\" false-value=\"no\". When checked, what does agree hold?",
+    "options": [
+      "The boolean true",
+      "The string \"yes\"",
+      "The checkbox name attribute value",
+      "An array containing \"yes\""
+    ],
+    "correctIndex": 1,
+    "explanation": "true-value and false-value replace the default booleans. Checking the box assigns \"yes\", and unchecking assigns \"no\".",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "v-model",
+      "forms"
+    ]
+  },
+  {
+    "id": 351,
+    "type": "practical",
+    "question": "A parent renders <Child id=\"card\" title=\"Hello\" />, Child declares only a title prop and its root template is <p>Hi</p>. What DOM does the child produce?",
+    "options": [
+      "<p id=\"card\" title=\"Hello\">Hi</p>",
+      "<p title=\"Hello\">Hi</p>",
+      "<p id=\"card\">Hi</p>",
+      "<div id=\"card\"><p>Hi</p></div>"
+    ],
+    "correctIndex": 2,
+    "explanation": "title is consumed as a declared prop and is not rendered as an attribute. The undeclared id falls through to the single root element.",
+    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html",
+    "topics": [
+      "components",
+      "props"
+    ]
+  },
+  {
+    "id": 352,
+    "type": "practical",
+    "question": "What text does this paragraph show?\n\n```\n<script setup>\nconst html = \"<b>Bold</b>\"\n</script>\n<template><p v-text=\"html\">fallback</p></template>\n```",
+    "options": [
+      "Bold, rendered with bold markup",
+      "The fallback text only",
+      "Nothing, because v-text clears the element",
+      "The literal text <b>Bold</b>"
+    ],
+    "correctIndex": 3,
+    "explanation": "v-text assigns textContent, so markup characters are shown literally. The original fallback content is replaced by the value as text.",
+    "docUrl": "https://vuejs.org/guide/essentials/template-syntax.html",
+    "topics": [
+      "templates",
+      "directives"
+    ]
+  },
+  {
+    "id": 353,
+    "type": "practical",
+    "question": "What is rendered?\n\n```\n<script setup>\nconst n = 7\n</script>\n<template><p v-pre>{{ n }}</p></template>\n```",
+    "options": [
+      "{{ n }}",
+      "7",
+      "undefined",
+      "An empty paragraph"
+    ],
+    "correctIndex": 0,
+    "explanation": "v-pre prevents compilation of the element subtree. The mustaches are treated as plain text, so the literal {{ n }} is displayed.",
+    "docUrl": "https://vuejs.org/api/built-in-directives.html",
+    "topics": [
+      "directives",
+      "templates"
+    ]
+  },
+  {
+    "id": 354,
+    "type": "practical",
+    "question": "What is rendered after the assignment?\n\n```\n<script setup>\nimport { reactive, computed } from \"vue\"\nconst state = reactive({ count: 2 })\nconst doubled = computed(() => state.count * 2)\nstate.count = 4\n</script>\n<template><p>{{ doubled }}</p></template>\n```",
+    "options": [
+      "4",
+      "8",
+      "2",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "The computed read state.count, so it depends on that property. Setting count to 4 invalidates it and the next read computes 8.",
+    "docUrl": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html",
+    "topics": [
+      "reactivity",
+      "computed"
+    ]
+  },
+  {
+    "id": 355,
+    "type": "practical",
+    "question": "What is rendered after the replacement?\n\n```\n<script setup>\nimport { shallowRef } from \"vue\"\nconst s = shallowRef({ n: 1 })\ns.value = { n: 9 }\n</script>\n<template><p>{{ s.n }}</p></template>\n```",
+    "options": [
+      "1",
+      "undefined",
+      "9",
+      "An error in the console"
+    ],
+    "correctIndex": 2,
+    "explanation": "shallowRef tracks replacing .value itself. Assigning a new object triggers dependents, and the template unwraps the ref to read n as 9.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "ref",
+      "performance"
+    ]
+  },
+  {
+    "id": 356,
+    "type": "practical",
+    "question": "What is logged?\n\n```\n<script setup>\nimport { reactive } from \"vue\"\nconst target = { n: 1 }\nconst a = reactive(target)\nconst b = reactive(target)\nconsole.log(a === b)\n</script>\n```",
+    "options": [
+      "false, because each call wraps separately",
+      "undefined, because proxies cannot be compared",
+      "true only in development builds",
+      "true, because Vue caches one proxy per target"
+    ],
+    "correctIndex": 3,
+    "explanation": "Vue caches the proxy it creates for a target object. Calling reactive() again on the same target returns the identical cached proxy.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "reactive",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 357,
+    "type": "practical",
+    "question": "What is rendered after the assignment?\n\n```\n<script setup>\nimport { ref, computed } from \"vue\"\nconst n = ref(2)\nconst d = computed({ get: () => n.value * 10, set: (v) => { n.value = v - 1 } })\nd.value = 10\n</script>\n<template><p>{{ n }}</p></template>\n```",
+    "options": [
+      "9",
+      "10",
+      "100",
+      "2"
+    ],
+    "correctIndex": 0,
+    "explanation": "Assigning to a writable computed calls its setter with 10. The setter stores v - 1, so n becomes 9.",
+    "docUrl": "https://vuejs.org/guide/essentials/computed.html",
+    "topics": [
+      "computed",
+      "ref"
+    ]
+  },
+  {
+    "id": 358,
+    "type": "practical",
+    "question": "What is logged?\n\n```\n<script setup>\nimport { reactive, watch } from \"vue\"\nconst s = reactive({ count: 2 })\nwatch(() => s.count, (now, before) => console.log(now, before))\ns.count = 5\n</script>\n```",
+    "options": [
+      "2 5",
+      "5 2",
+      "5 5",
+      "Nothing is logged"
+    ],
+    "correctIndex": 1,
+    "explanation": "The getter source is re-evaluated after count changes. The callback receives the new value 5 and the previous value 2.",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "topics": [
+      "watchers",
+      "reactive"
+    ]
+  },
+  {
+    "id": 359,
+    "type": "practical",
+    "question": "When show is set to false, what is logged in order?\n\n```\n<script setup>\nimport { ref, onBeforeUnmount, onUnmounted } from \"vue\"\nconst show = ref(true)\nonBeforeUnmount(() => console.log(\"before\"))\nonUnmounted(() => console.log(\"unmounted\"))\n</script>\n<template><Child v-if=\"show\" /></template>\n```",
+    "options": [
+      "unmounted, before",
+      "before only",
+      "before, unmounted",
+      "unmounted only"
+    ],
+    "correctIndex": 2,
+    "explanation": "onBeforeUnmount runs while the instance still exists, before teardown. onUnmounted then runs after the component has been removed.",
+    "docUrl": "https://vuejs.org/guide/essentials/lifecycle.html",
+    "topics": [
+      "lifecycle",
+      "v-if"
+    ]
+  },
+  {
+    "id": 360,
+    "type": "practical",
+    "question": "A child receives max-count=\"4\" and declares maxCount as a Number. What does {{ maxCount }} render?",
+    "options": [
+      "\"4\" as an empty render",
+      "undefined, because names do not match",
+      "A prop validation error stops rendering",
+      "\"4\""
+    ],
+    "correctIndex": 3,
+    "explanation": "Static attributes arrive as strings, and kebab-case max-count maps to the camelCase maxCount prop. The template therefore renders 4.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "props",
+      "components"
+    ]
+  },
+  {
+    "id": 361,
+    "type": "practical",
+    "question": "What value does the parent binding title hold after the child emits?\n\n```\n<script setup>\nconst title = defineModel(\"title\")\ntitle.value = \"New\"\n</script>\n<template><p>child</p></template>\n```",
+    "options": [
+      "\"New\", via the update:title event",
+      "\"Old\", because models are read-only",
+      "undefined, because named models use a slot",
+      "true, the default checkbox value"
+    ],
+    "correctIndex": 0,
+    "explanation": "defineModel(\"title\") creates a writable ref for the title prop. Assigning to it emits update:title, so the parent v-model:title binding receives \"New\".",
+    "docUrl": "https://vuejs.org/guide/components/v-model.html",
+    "topics": [
+      "emits",
+      "v-model"
+    ]
+  },
+  {
+    "id": 362,
+    "type": "practical",
+    "question": "A parent writes <Card><template #header><h2>Top</h2></template><p>Body</p></Card>. What does Card render with <slot name=\"header\">H</slot><slot>B</slot>?",
+    "options": [
+      "HBody, because named templates are ignored",
+      "TopBody, with the header template in the named slot",
+      "BodyTop, because default content renders first",
+      "Top only, because named slots replace the default"
+    ],
+    "correctIndex": 1,
+    "explanation": "The #header template fills the slot named header, replacing its fallback H. The direct Body content fills the default slot after it.",
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "topics": [
+      "slots",
+      "components"
+    ]
+  },
+  {
+    "id": 363,
+    "type": "practical",
+    "question": "A parent provides a count ref and a descendant injects it and runs count.value++. The parent initially rendered 0. What does the parent render now?",
+    "options": [
+      "0, because injected refs are copies",
+      "undefined, because provide cannot hold refs",
+      "1, because the same ref object was provided",
+      "2, because provide and increment both apply"
+    ],
+    "correctIndex": 2,
+    "explanation": "provide stores the exact ref object passed in. Mutating its .value in a descendant therefore updates every consumer of that ref, including the parent.",
+    "docUrl": "https://vuejs.org/guide/components/provide-inject.html",
+    "topics": [
+      "provide-inject",
+      "ref"
+    ]
+  },
+  {
+    "id": 364,
+    "type": "practical",
+    "question": "What is rendered after n.value is set to 4?\n\n```\n<script setup>\nimport { ref, computed, toValue } from \"vue\"\nfunction useDouble(source) { return computed(() => toValue(source) * 2) }\nconst n = ref(3)\nconst d = useDouble(n)\nn.value = 4\n</script>\n<template><p>{{ d }}</p></template>\n```",
+    "options": [
+      "3",
+      "6",
+      "4",
+      "8"
+    ],
+    "correctIndex": 3,
+    "explanation": "toValue unwraps the passed ref inside the computed getter. The computed therefore depends on n and recomputes to 8 after the assignment.",
+    "docUrl": "https://vuejs.org/guide/reusability/composables.html",
+    "topics": [
+      "composables",
+      "computed"
+    ]
+  },
+  {
+    "id": 365,
+    "type": "practical",
+    "question": "Parent renders <Counter v-model=\"total\" /> with total starting at 1, and the child increments its defineModel value once on click. What does the parent render after the click?",
+    "options": [
+      "2",
+      "1",
+      "0",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "defineModel refs are synced with the parent binding. Incrementing the child model emits update:modelValue, so total becomes 2 in the parent.",
+    "docUrl": "https://vuejs.org/guide/components/v-model.html",
+    "topics": [
+      "v-model",
+      "emits"
+    ]
+  },
+  {
+    "id": 366,
+    "type": "practical",
+    "question": "What is rendered?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst score = ref(85)\n</script>\n<template><p v-if=\"score >= 90\">Gold</p><p v-else-if=\"score >= 70\">Silver</p><p v-else>Bronze</p></template>\n```",
+    "options": [
+      "Gold",
+      "Silver",
+      "Bronze",
+      "Gold and Silver"
+    ],
+    "correctIndex": 1,
+    "explanation": "The first condition is false and the v-else-if condition is true. Only the Silver branch is rendered.",
+    "docUrl": "https://vuejs.org/guide/essentials/conditional.html",
+    "topics": [
+      "v-if",
+      "directives"
+    ]
+  },
+  {
+    "id": 367,
+    "type": "practical",
+    "question": "What text is rendered?\n\n```\n<script setup>\n</script>\n<template><span v-for=\"n in 3\" :key=\"n\">{{ n }}</span></template>\n```",
+    "options": [
+      "012",
+      "333",
+      "123",
+      "An error, ranges need an array"
+    ],
+    "correctIndex": 2,
+    "explanation": "Numeric ranges in v-for start at 1. Iterating 3 yields aliases 1, 2, and 3, rendered in order.",
+    "docUrl": "https://vuejs.org/guide/essentials/list.html",
+    "topics": [
+      "v-for",
+      "templates"
+    ]
+  },
+  {
+    "id": 368,
+    "type": "practical",
+    "question": "After clicking the inner span, what is rendered?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><div @click.self=\"n++\"><span>inner</span></div><p>{{ n }}</p></template>\n```",
+    "options": [
+      "1",
+      "2",
+      "undefined",
+      "0"
+    ],
+    "correctIndex": 3,
+    "explanation": "The .self modifier ignores events whose target is a descendant. Clicking the span bubbles through the div but does not run its handler.",
+    "docUrl": "https://vuejs.org/guide/essentials/event-handling.html",
+    "topics": [
+      "event-handling",
+      "directives"
+    ]
+  },
+  {
+    "id": 369,
+    "type": "practical",
+    "question": "What inline style is rendered?\n\n```\n<script setup>\nconst size = \"14px\"\n</script>\n<template><div :style=\"{ fontSize: size }\">x</div></template>\n```",
+    "options": [
+      "font-size: 14px",
+      "fontSize: 14px as an attribute",
+      "font-size: size",
+      "No style, strings are invalid values"
+    ],
+    "correctIndex": 0,
+    "explanation": "CamelCase style keys are applied as CSS properties. fontSize therefore renders as the font-size inline style with the 14px value.",
+    "docUrl": "https://vuejs.org/guide/essentials/class-and-style.html",
+    "topics": [
+      "class-style-binding",
+      "templates"
+    ]
+  },
+  {
+    "id": 370,
+    "type": "practical",
+    "question": "What does picked hold before any user interaction?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst picked = ref([\"b\"])\n</script>\n<template><select multiple v-model=\"picked\"><option value=\"a\">A</option><option value=\"b\">B</option></select></template>\n```",
+    "options": [
+      "\"b\", a single string",
+      "[\"b\"], an array of selected values",
+      "2, the index of the option",
+      "true, the default checkbox value"
+    ],
+    "correctIndex": 1,
+    "explanation": "A multiple select always binds an array of selected option values. The initial array [\"b\"] selects the option with value b.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "forms",
+      "v-model"
+    ]
+  },
+  {
+    "id": 371,
+    "type": "practical",
+    "question": "Two Teleports both target body, one containing First and the other Second, in that template order. In what order do they appear at the end of body?",
+    "options": [
+      "Second, then First",
+      "Interleaved with their logical parents",
+      "First, then Second",
+      "Only the second teleport is kept"
+    ],
+    "correctIndex": 2,
+    "explanation": "Teleported nodes are appended to the target in the order the Teleport components render. Multiple teleports to one target therefore keep template order.",
+    "docUrl": "https://vuejs.org/guide/built-ins/teleport.html",
+    "topics": [
+      "teleport",
+      "components"
+    ]
+  },
+  {
+    "id": 372,
+    "type": "practical",
+    "question": "Outer content has resolved, but a nested inner Suspense async child is still pending. What is shown?",
+    "options": [
+      "The outer fallback replaces the whole page",
+      "Outer content plus the inner Suspense fallback where the child sits",
+      "A blank page until the inner child resolves",
+      "The inner child rendered without its data"
+    ],
+    "correctIndex": 1,
+    "explanation": "The nested boundary is independent of the outer one. Outer content stays visible while the inner fallback occupies the pending childs place.",
+    "docUrl": "https://vuejs.org/guide/built-ins/suspense.html",
+    "topics": [
+      "suspense",
+      "components"
+    ]
+  },
+  {
+    "id": 373,
+    "type": "practical",
+    "question": "With <KeepAlive :max=\"1\">, TabA increments a local counter to 5, the user switches to TabB, then back to TabA. What counter does TabA show?",
+    "options": [
+      "0, because caching TabB evicted TabA under max=1",
+      "5, because KeepAlive caches forever",
+      "NaN, because local state is lost globally",
+      "undefined, because TabA is unregistered"
+    ],
+    "correctIndex": 0,
+    "explanation": "max=1 retains only the most recent cached component. Caching TabB evicts TabA, so returning to TabA mounts a fresh instance with its initial counter.",
+    "docUrl": "https://vuejs.org/guide/built-ins/keep-alive.html",
+    "topics": [
+      "keep-alive",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 374,
+    "type": "practical",
+    "question": "With <Transition mode=\"in-out\"> swapping elements via v-if, which transition runs first?",
+    "options": [
+      "The old element leaves, then the new one enters",
+      "Both transitions are skipped",
+      "The old element enters again before leaving",
+      "The new element enters, then the old element leaves"
+    ],
+    "correctIndex": 3,
+    "explanation": "in-out delays the leave until the enter finishes. The incoming element therefore animates in before the outgoing element starts leaving.",
+    "docUrl": "https://vuejs.org/guide/built-ins/transition.html",
+    "topics": [
+      "transitions",
+      "v-if"
+    ]
+  },
+  {
+    "id": 375,
+    "type": "practical",
+    "question": "What is logged on mount?\n\n```\n<script setup>\nconst vMark = { mounted: (el, binding) => console.log(String(binding.modifiers.right)) }\n</script>\n<template><p v-mark.right>x</p></template>\n```",
+    "options": [
+      "\"right\"",
+      "undefined",
+      "true",
+      "\"x\""
+    ],
+    "correctIndex": 2,
+    "explanation": "Modifiers are collected as boolean flags on binding.modifiers. The .right modifier is present, so modifiers.right is true.",
+    "docUrl": "https://vuejs.org/guide/reusability/custom-directives.html",
+    "topics": [
+      "custom-directives",
+      "directives"
+    ]
+  },
+  {
+    "id": 376,
+    "type": "practical",
+    "question": "What is rendered when two mixins both define data x?\n\n```\n<script>\nconst a = { data: () => ({ x: 10 }) }\nconst b = { data: () => ({ x: 20 }) }\nexport default { mixins: [a, b], template: \"{{ x }}\" }\n</script>\n```",
+    "options": [
+      "10",
+      "undefined",
+      "30",
+      "20"
+    ],
+    "correctIndex": 3,
+    "explanation": "Mixin data options are merged in order, with later mixins overriding earlier ones for the same key. The second mixin therefore provides x as 20.",
+    "docUrl": "https://vuejs.org/api/options-composition.html",
+    "topics": [
+      "mixins",
+      "options-api"
+    ]
+  },
+  {
+    "id": 377,
+    "type": "practical",
+    "question": "What is rendered after mount?\n\n```\n<script>\nexport default {\n  data() { return { n: 0 } },\n  methods: { add() { this.n++ } },\n  mounted() { const add = this.add; add() }\n}\n</script>\n<template>{{ n }}</template>\n```",
+    "options": [
+      "1",
+      "0",
+      "undefined",
+      "An error about this being undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "Options API methods are bound to the component instance. Detaching the method into a variable keeps this working, so add() increments n to 1.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "options-api",
+      "components"
+    ]
+  },
+  {
+    "id": 378,
+    "type": "practical",
+    "question": "What is shown while the async setup is pending?\n\n```\n<script setup>\nconst user = await fetch(\"/api/user\").then((r) => r.json())\n</script>\n<template><p>{{ user.name }}</p></template>\n```",
+    "options": [
+      "The user name from partial JSON",
+      "The Suspense fallback defined by an ancestor boundary",
+      "An empty paragraph",
+      "The fetch call itself rendered as text"
+    ],
+    "correctIndex": 1,
+    "explanation": "Top-level await makes setup asynchronous, so the component is a Suspense dependency. Ancestors show their fallback until the setup promise resolves.",
+    "docUrl": "https://vuejs.org/guide/built-ins/suspense.html",
+    "topics": [
+      "composition-api",
+      "suspense"
+    ]
+  },
+  {
+    "id": 379,
+    "type": "practical",
+    "question": "An SFC has <style module>.title { color: red; }</style> and the template uses :class=\"$style.title\". What class does the element get?",
+    "options": [
+      "Always the literal class \"title\"",
+      "The class \"module-title\" exactly",
+      "A generated scoped class name mapped from title",
+      "No class, because modules only work in plain script"
+    ],
+    "correctIndex": 2,
+    "explanation": "CSS modules hash class names to avoid collisions. $style.title looks up the generated name for the title class defined in the module.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/sfc.html",
+    "topics": [
+      "sfc",
+      "class-style-binding"
+    ]
+  },
+  {
+    "id": 380,
+    "type": "practical",
+    "question": "What is rendered?\n\n```\n<script setup>\nimport { reactive, toRefs } from \"vue\"\nconst state = reactive({ n: 1 })\nconst { n } = toRefs(state)\nn.value = 6\n</script>\n<template><p>{{ state.n }}</p></template>\n```",
+    "options": [
+      "1",
+      "undefined",
+      "A ref object string",
+      "6"
+    ],
+    "correctIndex": 3,
+    "explanation": "The ref returned by toRefs writes through to the reactive source. Setting n.value to 6 therefore sets state.n to 6.",
+    "docUrl": "https://vuejs.org/api/reactivity-utilities.html",
+    "topics": [
+      "toRefs",
+      "reactive"
+    ]
+  },
+  {
+    "id": 381,
+    "type": "practical",
+    "question": "What is rendered after the attempted nested write?\n\n```\n<script setup>\nimport { readonly } from \"vue\"\nconst ro = readonly({ nested: { n: 1 } })\nro.nested.n = 2\n</script>\n<template><p>{{ ro.nested.n }}</p></template>\n```",
+    "options": [
+      "1",
+      "2",
+      "undefined",
+      "NaN"
+    ],
+    "correctIndex": 0,
+    "explanation": "Deep readonly proxies protect nested objects as well as the root. The nested write is ignored in development with a warning, leaving 1.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "readonly",
+      "reactive"
+    ]
+  },
+  {
+    "id": 382,
+    "type": "practical",
+    "question": "After n changes to 1 and the DOM flushes, what does the post-flush effect log?\n\n```\n<script setup>\nimport { ref, watchEffect } from \"vue\"\nconst n = ref(0)\nconst el = ref(null)\nwatchEffect(() => { if (el.value) console.log(el.value.textContent) }, { flush: \"post\" })\nn.value = 1\n</script>\n<template><p ref=\"el\">{{ n }}</p></template>\n```",
+    "options": [
+      "0 only, because post effects skip the first update",
+      "1, read from the DOM after the update",
+      "Nothing, because el is a template ref",
+      "undefined, because watchEffect has no DOM access"
+    ],
+    "correctIndex": 1,
+    "explanation": "A post-flush effect runs after the component DOM has updated. By then the paragraph textContent reflects the new value 1.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "watchEffect",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 383,
+    "type": "practical",
+    "question": "What is logged in order?\n\n```\n<script setup>\nimport { ref, nextTick } from \"vue\"\nconst n = ref(0)\nn.value = 1\nconsole.log(\"a\")\nnextTick(() => console.log(\"b\"))\nconsole.log(\"c\")\n</script>\n```",
+    "options": [
+      "a, b, c",
+      "b, a, c",
+      "a, c, b",
+      "c, b, a"
+    ],
+    "correctIndex": 2,
+    "explanation": "The two synchronous logs run first in statement order. The nextTick callback is queued for after the current flush, so b logs last.",
+    "docUrl": "https://vuejs.org/api/general.html",
+    "topics": [
+      "nextTick",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 384,
+    "type": "practical",
+    "question": "For the current route /posts/9/comments, what is rendered?\n\n```\n<script setup>\nimport { useRoute } from \"vue-router\"\nconst route = useRoute()\n</script>\n<template><p>{{ route.params.id }}</p></template>\n```",
+    "options": [
+      "\"posts\"",
+      "\"comments\"",
+      "undefined",
+      "\"9\""
+    ],
+    "correctIndex": 3,
+    "explanation": "The route record /posts/:id/comments captures the middle segment as the id param. Reading route.params.id therefore renders 9.",
+    "docUrl": "https://router.vuejs.org/guide/",
+    "topics": [
+      "vue-router",
+      "templates"
+    ]
+  },
+  {
+    "id": 385,
+    "type": "practical",
+    "question": "What does store.count render after the increment?\n\n```\n<script setup>\nimport { storeToRefs } from \"pinia\"\nimport { useShop } from \"./stores/shop\"\nconst store = useShop()\nconst { count } = storeToRefs(store)\ncount.value++\n</script>\n<template><p>{{ store.count }}</p></template>\n```",
+    "options": [
+      "The starting count plus one",
+      "The starting count unchanged",
+      "undefined, because refs cannot write stores",
+      "NaN, because count is a getter"
+    ],
+    "correctIndex": 0,
+    "explanation": "storeToRefs refs stay linked to store state. Incrementing count.value increments the stores count, so the template reads the new value.",
+    "docUrl": "https://pinia.vuejs.org/introduction.html",
+    "topics": [
+      "pinia",
+      "ref"
+    ]
+  },
+  {
+    "id": 386,
+    "type": "practical",
+    "question": "In Vue Devtools during development, a developer edits a component ref from 2 to 7 in the state panel. What does the app render?",
+    "options": [
+      "Still 2, because Devtools edits are visual only",
+      "7, because the live reactive value was changed",
+      "Nothing, because editing unmounts the component",
+      "An error, because state can only change from code"
+    ],
+    "correctIndex": 1,
+    "explanation": "Devtools writes through to the live reactive state in development. Components depending on that ref re-render with the edited value.",
+    "docUrl": "https://devtools.vuejs.org/guide/installation",
+    "topics": [
+      "devtools",
+      "ref"
+    ]
+  },
+  {
+    "id": 387,
+    "type": "practical",
+    "question": "What does wrapper.findAll(\"li\").length return after mount?\n\n```\n<script>\nimport { mount } from \"@vue/test-utils\"\nconst wrapper = mount({ template: \"<ul><li>a</li><li>b</li><li>c</li></ul>\" })\n</script>\n```",
+    "options": [
+      "1",
+      "undefined",
+      "3",
+      "A DOMNodeList of length 0"
+    ],
+    "correctIndex": 2,
+    "explanation": "findAll returns a wrapper array for every matching element. The template contains three li elements, so its length is 3.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/testing.html",
+    "topics": [
+      "testing",
+      "templates"
+    ]
+  },
+  {
+    "id": 388,
+    "type": "practical",
+    "question": "What string does html hold?\n\n```\n<script>\nimport { createSSRApp } from \"vue\"\nimport { renderToString } from \"vue/server-renderer\"\nconst app = createSSRApp({ data: () => ({ msg: \"server\" }), template: \"<p>{{ msg }}</p>\" })\nconst html = await renderToString(app)\n</script>\n```",
+    "options": [
+      "\"<p></p>\"",
+      "The compiled render function source",
+      "The client bundle URL",
+      "\"<p>server</p>\""
+    ],
+    "correctIndex": 3,
+    "explanation": "renderToString renders the SSR app to an HTML string on the server. The data value server therefore appears inside the paragraph markup.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/ssr.html",
+    "topics": [
+      "ssr",
+      "templates"
+    ]
+  },
+  {
+    "id": 389,
+    "type": "practical",
+    "question": "Which URL does this Nuxt page handle?\n<!-- pages/users/[id].vue -->\n\n```\n<template><p>User</p></template>\n```",
+    "options": [
+      "/users/7, with 7 as the id param",
+      "/users/[id] literally",
+      "/7/users as a reversed path",
+      "No URL, bracket files are API routes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bracket segments in the pages directory become dynamic params. pages/users/[id].vue matches /users/7 with id set to 7.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt",
+      "vue-router"
+    ]
+  },
+  {
+    "id": 390,
+    "type": "practical",
+    "question": "With a .env file containing VITE_TITLE=Shop, what is logged in dev?\n\n```\n<script>\nconsole.log(import.meta.env.VITE_TITLE)\n</script>\n```",
+    "options": [
+      "undefined, because env files are build-only",
+      "\"Shop\"",
+      "\"VITE_TITLE\"",
+      "An object of all environment variables"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vite loads .env values for variables prefixed with VITE_. import.meta.env.VITE_TITLE therefore holds the string Shop in dev and build.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/tooling.html",
+    "topics": [
+      "vite",
+      "sfc"
+    ]
+  },
+  {
+    "id": 391,
+    "type": "practical",
+    "question": "What is rendered after .value is replaced?\n\n```\n<script setup>\nimport { shallowRef } from \"vue\"\nconst list = shallowRef([{ id: 1 }, { id: 2 }])\nlist.value = [{ id: 9 }]\n</script>\n<template><p>{{ list[0].id }}</p></template>\n```",
+    "options": [
+      "1",
+      "2",
+      "9",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Replacing the whole array is exactly what shallowRef tracks. The new first item has id 9, so the template renders 9.",
+    "docUrl": "https://vuejs.org/guide/best-practices/performance.html",
+    "topics": [
+      "performance",
+      "ref"
+    ]
+  },
+  {
+    "id": 392,
+    "type": "practical",
+    "question": "What is logged after mount?\n\n```\n<script setup>\nimport { ref, onMounted } from \"vue\"\nconst child = ref(null)\nonMounted(() => console.log(child.value.n))\n</script>\n<template><Child ref=\"child\" /></template>\n```",
+    "options": [
+      "A Vue warning and undefined, always",
+      "\"Child\"",
+      "The child template HTML",
+      "5, the value Child exposed with defineExpose"
+    ],
+    "correctIndex": 3,
+    "explanation": "A template ref gives the parent the child instance proxy after mount. Values exposed with defineExpose, such as n = 5, are readable through it.",
+    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html",
+    "topics": [
+      "components",
+      "sfc"
+    ]
+  },
+  {
+    "id": 393,
+    "type": "practical",
+    "question": "What is rendered after the nested mutation?\n\n```\n<script setup>\nimport { ref, computed } from \"vue\"\nconst s = ref({ n: 1 })\nconst doubled = computed(() => s.value.n * 2)\ns.value.n = 2\n</script>\n<template><p>{{ doubled }}</p></template>\n```",
+    "options": [
+      "4",
+      "2",
+      "undefined",
+      "An error, refs cannot hold objects"
+    ],
+    "correctIndex": 0,
+    "explanation": "ref() deep-converts object values, so s.value.n is reactive. The computed depends on it and recomputes to 4 after the nested write.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "ref",
+      "computed"
+    ]
+  },
+  {
+    "id": 394,
+    "type": "practical",
+    "question": "What length is rendered after the pushes?\n\n```\n<script setup>\nimport { reactive } from \"vue\"\nconst list = reactive([])\nlist.push(\"a\")\nlist.push(\"b\", \"c\")\n</script>\n<template><p>{{ list.length }}</p></template>\n```",
+    "options": [
+      "1",
+      "3",
+      "2",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "push is an intercepted array mutation method on the reactive proxy. One push adds a, the second adds b and c, giving length 3.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "reactive",
+      "v-for"
+    ]
+  },
+  {
+    "id": 395,
+    "type": "practical",
+    "question": "What is rendered?\n\n```\n<script setup>\nimport { ref, computed } from \"vue\"\nconst base = ref(2)\nconst doubled = computed(() => base.value * 2)\nconst tripled = computed(() => doubled.value * 3)\n</script>\n<template><p>{{ tripled }}</p></template>\n```",
+    "options": [
+      "2",
+      "4",
+      "12",
+      "6"
+    ],
+    "correctIndex": 2,
+    "explanation": "Computed properties can depend on other computed properties. doubled is 4, so tripled computes 4 * 3 = 12.",
+    "docUrl": "https://vuejs.org/guide/essentials/computed.html",
+    "topics": [
+      "computed",
+      "ref"
+    ]
+  },
+  {
+    "id": 396,
+    "type": "practical",
+    "question": "What is logged after the change to 9?\n\n```\n<script setup>\nimport { ref, watch } from \"vue\"\nconst n = ref(0)\nconst stop = watch(n, (v) => console.log(v))\nstop()\nn.value = 9\n</script>\n```",
+    "options": [
+      "9",
+      "0 then 9",
+      "An error from calling stop twice",
+      "Nothing, because the watcher was stopped"
+    ],
+    "correctIndex": 3,
+    "explanation": "watch returns a stop handle that tears down the effect. Changing n afterwards no longer invokes the callback, so nothing is logged.",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "topics": [
+      "watchers",
+      "ref"
+    ]
+  },
+  {
+    "id": 397,
+    "type": "practical",
+    "question": "A parent renders <Child /> with no count, and Child declares count with a default of 5. What is rendered?\n\n```\n<script setup>\nconst { count } = defineProps({ count: { type: Number, default: 5 } })\n</script>\n<template><p>{{ count }}</p></template>\n```",
+    "options": [
+      "5",
+      "undefined",
+      "0",
+      "The string \"default\""
+    ],
+    "correctIndex": 0,
+    "explanation": "When the parent omits the prop, Vue applies the declared default. count therefore renders as 5.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "props",
+      "components"
+    ]
+  },
+  {
+    "id": 398,
+    "type": "practical",
+    "question": "What payload does the parent listener receive after the click?\n\n```\n<script setup>\nconst emit = defineEmits([\"select\"])\n</script>\n<template><button @click=\"emit('select', { id: 3 })\">Pick</button></template>\n```",
+    "options": [
+      "The number 3 directly",
+      "The object { id: 3 }",
+      "The click MouseEvent",
+      "undefined, objects cannot be emitted"
+    ],
+    "correctIndex": 1,
+    "explanation": "Custom events carry whatever payload the emit call passes. Here the listener receives the object { id: 3 } as its first argument.",
+    "docUrl": "https://vuejs.org/guide/components/events.html",
+    "topics": [
+      "emits",
+      "event-handling"
+    ]
+  },
+  {
+    "id": 399,
+    "type": "practical",
+    "question": "What is rendered?\n\n```\n<script setup>\nconst u = { name: \"Ada\" }\n</script>\n<template><List v-slot=\"p\">{{ p.user.name }}</List></template>\n```",
+    "options": [
+      "\"user\"",
+      "undefined, slot props need defineProps",
+      "\"Ada\", read from the scoped slot props object",
+      "The whole List component markup"
+    ],
+    "correctIndex": 2,
+    "explanation": "List passes its user object to the scoped slot. The parent content receives it as p and renders p.user.name, which is Ada.",
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "topics": [
+      "slots",
+      "props"
+    ]
+  },
+  {
+    "id": 400,
+    "type": "practical",
+    "question": "The user types a leading and trailing space around hi into this input. What does text hold?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst text = ref(\"\")\n</script>\n<template><input v-model.trim=\"text\"><p>{{ text }}</p></template>\n```",
+    "options": [
+      "\" hi \"",
+      "\"hi \"",
+      "\" hi\"",
+      "\"hi\""
+    ],
+    "correctIndex": 3,
+    "explanation": "The .trim modifier strips surrounding whitespace when the input value syncs to the model. Typing spaces around hi therefore stores just hi.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "v-model",
+      "forms"
+    ]
+  },
+  {
+    "id": 401,
+    "type": "theoretical",
+    "question": "In defineAsyncComponent({ loader, loadingComponent, delay }), what does the delay option control?",
+    "options": [
+      "How long to wait before showing the loading component, defaulting to 200ms",
+      "How long the component stays mounted after navigation",
+      "The timeout after which the loader is retried forever",
+      "The debounce applied to props updates in the async component"
+    ],
+    "correctIndex": 0,
+    "explanation": "delay sets how long mounting waits before displaying loadingComponent. The default is 200ms, so fast loads rarely flash the placeholder.",
+    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html",
+    "topics": [
+      "components",
+      "suspense"
+    ]
+  },
+  {
+    "id": 402,
+    "type": "theoretical",
+    "question": "Which template binds the href attribute name dynamically from a variable?",
+    "options": [
+      "<a v-bind:hrefName=\"url\">link</a>",
+      "<a v-bind:[attr]=\"url\">link</a>",
+      "<a v-bind:{attr}=\"url\">link</a>",
+      "<a href:[attr]=\"url\">link</a>"
+    ],
+    "correctIndex": 1,
+    "explanation": "Square brackets around an argument make it dynamic. v-bind:[attr] evaluates attr to decide which attribute name receives url.",
+    "docUrl": "https://vuejs.org/api/built-in-directives.html",
+    "topics": [
+      "templates",
+      "directives"
+    ]
+  },
+  {
+    "id": 403,
+    "type": "theoretical",
+    "question": "What is the purpose of v-cloak used together with CSS like [v-cloak] { display: none }?",
+    "options": [
+      "It encrypts mustache expressions until hydration finishes",
+      "It renders the element once and skips future updates",
+      "It hides the element until the Vue app has mounted and removed the attribute",
+      "It makes the element available only during server rendering"
+    ],
+    "correctIndex": 2,
+    "explanation": "Before the app mounts, raw mustaches can flash on screen. v-cloak lets CSS hide the subtree, and Vue removes the attribute when the app takes over.",
+    "docUrl": "https://vuejs.org/api/built-in-directives.html",
+    "topics": [
+      "directives",
+      "templates"
+    ]
+  },
+  {
+    "id": 404,
+    "type": "theoretical",
+    "question": "What does effectScope.stop() do for effects created inside scope.run()?",
+    "options": [
+      "It pauses them until the next tick, then resumes automatically",
+      "It converts them into plain functions",
+      "It freezes their current values into data properties",
+      "It stops all those effects and their child scopes from running again"
+    ],
+    "correctIndex": 3,
+    "explanation": "An effect scope groups reactive effects so they can be disposed together. Calling stop() tears down every effect registered while the scope was active.",
+    "docUrl": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html",
+    "topics": [
+      "reactivity",
+      "watchEffect"
+    ]
+  },
+  {
+    "id": 405,
+    "type": "theoretical",
+    "question": "What does unref(someRef) return?",
+    "options": [
+      "The unwrapped value if given a ref, otherwise the argument unchanged",
+      "A new ref wrapping the same underlying value",
+      "A readonly proxy of the argument",
+      "Only ever the DOM element a template ref points to"
+    ],
+    "correctIndex": 0,
+    "explanation": "unref is the programmatic equivalent of template unwrapping. It reads .value for refs and passes plain values through untouched.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "ref",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 406,
+    "type": "theoretical",
+    "question": "What does toRaw(reactiveProxy) return?",
+    "options": [
+      "A deep clone with reactivity removed by copying",
+      "The original target object behind the proxy",
+      "A readonly version of the proxy",
+      "A shallow copy whose writes still trigger effects"
+    ],
+    "correctIndex": 1,
+    "explanation": "toRaw retrieves the target object stored behind a reactive proxy. Mutating that raw object bypasses dependency notification entirely.",
+    "docUrl": "https://vuejs.org/api/reactivity-utilities.html",
+    "topics": [
+      "reactive",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 407,
+    "type": "theoretical",
+    "question": "Chain A depends on B, and B depends on a ref. The ref changes. What happens before A is next read?",
+    "options": [
+      "A recomputes immediately during the write, even if never read",
+      "B is discarded and A reads the ref directly",
+      "B and A are both marked dirty, so reading A recomputes through B",
+      "Computed chains are flattened into one plain value"
+    ],
+    "correctIndex": 2,
+    "explanation": "Invalidation propagates through computed dependencies. The ref write dirties B, which dirties A, and the next read of A recomputes the chain.",
+    "docUrl": "https://vuejs.org/guide/essentials/computed.html",
+    "topics": [
+      "computed",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 408,
+    "type": "theoretical",
+    "question": "In watch(source, (current, previous, onCleanup) => ...), when is the onCleanup callback invoked?",
+    "options": [
+      "Only when the component unmounts, never on source changes",
+      "Immediately after the watcher callback returns",
+      "Before the watcher first runs, to reset its state",
+      "Before the callback re-runs for a new change, or when the watcher stops"
+    ],
+    "correctIndex": 3,
+    "explanation": "onCleanup registers teardown for the current watcher run, such as aborting a fetch. Vue calls it before the next run and when the watcher is stopped.",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "topics": [
+      "watchers",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 409,
+    "type": "theoretical",
+    "question": "What can an errorCaptured hook do with an error from a descendant?",
+    "options": [
+      "It receives the error and can return false to stop it propagating further up",
+      "It can only log and can never affect propagation",
+      "It replaces the error with a successful render result automatically",
+      "It is only invoked for errors thrown during SSR streaming"
+    ],
+    "correctIndex": 0,
+    "explanation": "errorCaptured is the component lifecycles error boundary hook. Returning false stops the error from continuing to bubble to ancestors.",
+    "docUrl": "https://vuejs.org/guide/essentials/lifecycle.html",
+    "topics": [
+      "lifecycle",
+      "components"
+    ]
+  },
+  {
+    "id": 410,
+    "type": "theoretical",
+    "question": "A prop is declared with type [Boolean, String] and passed as an empty static attribute. What value does the child receive?",
+    "options": [
+      "The empty string, because static attributes are always strings",
+      "true, because Boolean appears before String in the type list",
+      "undefined, because the value is ambiguous",
+      "false, because empty attributes cast to false"
+    ],
+    "correctIndex": 1,
+    "explanation": "Boolean casting of an empty attribute depends on type order. When Boolean precedes String, the empty value casts to true rather than staying an empty string.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "props",
+      "components"
+    ]
+  },
+  {
+    "id": 411,
+    "type": "theoretical",
+    "question": "A parent adds @click to a component that does not declare click in its emits. Where does that listener end up?",
+    "options": [
+      "It is dropped with a development warning",
+      "It becomes the childs default slot content",
+      "It falls through as a native listener on the child root element",
+      "It is converted into a prop named click"
+    ],
+    "correctIndex": 2,
+    "explanation": "Listeners for undeclared events are fallthrough attributes. They attach to the root element, unlike declared emits which the child invokes explicitly.",
+    "docUrl": "https://vuejs.org/guide/components/events.html",
+    "topics": [
+      "emits",
+      "components"
+    ]
+  },
+  {
+    "id": 412,
+    "type": "theoretical",
+    "question": "In which scope is slot content compiled and evaluated?",
+    "options": [
+      "Inside the child, using the childs setup bindings",
+      "In a global scope shared by parent and child",
+      "On the server only, regardless of where it renders",
+      "In the parent template scope where the content was written"
+    ],
+    "correctIndex": 3,
+    "explanation": "Slot content is authored by the parent, so its expressions resolve against parent bindings. The child only chooses where the compiled content is placed.",
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "topics": [
+      "slots",
+      "templates"
+    ]
+  },
+  {
+    "id": 413,
+    "type": "theoretical",
+    "question": "An intermediate component provides theme=\"blue\" while an ancestor provided theme=\"red\". What does a deep descendant inject?",
+    "options": [
+      "The nearest ancestors value, \"blue\"",
+      "The root ancestors value, \"red\", because roots win",
+      "An error, because duplicate keys are ambiguous",
+      "An array of both provided values"
+    ],
+    "correctIndex": 0,
+    "explanation": "Injection walks up from the descendant and stops at the closest provider for the key. The intermediate value therefore shadows the ancestors.",
+    "docUrl": "https://vuejs.org/guide/components/provide-inject.html",
+    "topics": [
+      "provide-inject",
+      "components"
+    ]
+  },
+  {
+    "id": 414,
+    "type": "theoretical",
+    "question": "Two components each call useCounter() from a composable that creates a ref inside. How do their counters relate?",
+    "options": [
+      "They share one counter stored on the composable function",
+      "Each call creates independent state for that component instance",
+      "They share state only if both components are siblings",
+      "The second call overwrites the first components state"
+    ],
+    "correctIndex": 1,
+    "explanation": "Reactive state created inside the composable body belongs to that call. Separate calls in separate components therefore produce unrelated refs.",
+    "docUrl": "https://vuejs.org/guide/reusability/composables.html",
+    "topics": [
+      "composables",
+      "ref"
+    ]
+  },
+  {
+    "id": 415,
+    "type": "theoretical",
+    "question": "A radio group has v-model=\"picked\" and each radio has a value. When the second radio is selected, what does picked hold?",
+    "options": [
+      "The boolean true",
+      "The index 1 of the selected radio",
+      "The value attribute of the selected radio",
+      "An array containing the selected value"
+    ],
+    "correctIndex": 2,
+    "explanation": "A single v-model radio binds the checked radios value, not a boolean. Selecting the second radio assigns its value to picked.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "v-model",
+      "forms"
+    ]
+  },
+  {
+    "id": 416,
+    "type": "theoretical",
+    "question": "Why use a <template v-if=\"ok\"> wrapper around several elements?",
+    "options": [
+      "It creates a wrapper div in the DOM around the group",
+      "It caches the elements so they never re-render",
+      "It defers rendering until the next tick",
+      "It groups elements under one condition without adding a DOM element"
+    ],
+    "correctIndex": 3,
+    "explanation": "A template element is invisible in the output DOM. Wrapping children in template v-if applies one condition to the group with no extra node.",
+    "docUrl": "https://vuejs.org/guide/essentials/conditional.html",
+    "topics": [
+      "v-if",
+      "templates"
+    ]
+  },
+  {
+    "id": 417,
+    "type": "theoretical",
+    "question": "For v-for=\"(value, key, index) in object\", what order do the aliases receive for each entry?",
+    "options": [
+      "The entry value, then its key, then its index",
+      "The entry key, then its value, then its index",
+      "The index, then its key, then its value",
+      "Only key and value exist; a third alias is an error"
+    ],
+    "correctIndex": 0,
+    "explanation": "Object iteration passes value first, mirroring value-first array order. Key and (for objects) index follow as the second and third aliases.",
+    "docUrl": "https://vuejs.org/guide/essentials/list.html",
+    "topics": [
+      "v-for",
+      "templates"
+    ]
+  },
+  {
+    "id": 418,
+    "type": "theoretical",
+    "question": "What does @keydown.enter.exact=\"save\" require for the handler to run?",
+    "options": [
+      "Any key press while the Ctrl key is held",
+      "The Enter key, with no other system modifier keys pressed",
+      "Enter only while a form field has focus lost",
+      "A keyup after Enter, never a keydown"
+    ],
+    "correctIndex": 1,
+    "explanation": "The .enter key modifier filters to the Enter key. Adding .exact additionally requires that no system modifiers such as Ctrl are pressed.",
+    "docUrl": "https://vuejs.org/guide/essentials/event-handling.html",
+    "topics": [
+      "event-handling",
+      "forms"
+    ]
+  },
+  {
+    "id": 419,
+    "type": "theoretical",
+    "question": "In array syntax for :class, which entries may be mixed together?",
+    "options": [
+      "Only plain strings; objects must be converted first",
+      "Only numbers, which become class indexes",
+      "Strings, objects, and nested arrays combined in one list",
+      "Nothing but variables already declared as class lists"
+    ],
+    "correctIndex": 2,
+    "explanation": "Class values are normalized recursively. An array can freely mix strings, conditional objects, and nested arrays for different parts of the class list.",
+    "docUrl": "https://vuejs.org/guide/essentials/class-and-style.html",
+    "topics": [
+      "class-style-binding",
+      "templates"
+    ]
+  },
+  {
+    "id": 420,
+    "type": "theoretical",
+    "question": "An <option> in a select uses :value=\"{ id: 1 }\" instead of a static value. What does the models selection hold?",
+    "options": [
+      "The string \"[object Object]\"",
+      "The option index 0",
+      "A warning and then undefined",
+      "The object { id: 1 } itself, preserving its identity"
+    ],
+    "correctIndex": 3,
+    "explanation": "Binding with :value assigns the actual JavaScript value, not its string form. Selecting that option therefore puts the object into the v-model.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "forms",
+      "v-model"
+    ]
+  },
+  {
+    "id": 421,
+    "type": "theoretical",
+    "question": "What does Teleport render in place when its disabled prop is true?",
+    "options": [
+      "Its children at their logical location in the parent tree",
+      "Nothing at all, the content is suppressed",
+      "A copy of the content at both locations",
+      "Only the fallback slot content"
+    ],
+    "correctIndex": 0,
+    "explanation": "disabled turns Teleport into a pass-through that keeps children where they would naturally render. Toggling it back moves them to the target again.",
+    "docUrl": "https://vuejs.org/guide/built-ins/teleport.html",
+    "topics": [
+      "teleport",
+      "components"
+    ]
+  },
+  {
+    "id": 422,
+    "type": "theoretical",
+    "question": "What happens when an async dependency inside Suspense rejects during setup?",
+    "options": [
+      "Suspense automatically renders its fallback forever",
+      "The error propagates to error handling instead of being caught by Suspense itself",
+      "The promise is retried silently until it succeeds",
+      "Only the fallback slot receives the error message as text"
+    ],
+    "correctIndex": 1,
+    "explanation": "Suspense coordinates pending state but does not catch errors. A failed async dependency surfaces through the normal error handling chain.",
+    "docUrl": "https://vuejs.org/guide/built-ins/suspense.html",
+    "topics": [
+      "suspense",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 423,
+    "type": "theoretical",
+    "question": "KeepAlive include=\"Home,Settings\" matches cached components by what?",
+    "options": [
+      "The DOM position of each component in the tree",
+      "The order components were first mounted",
+      "Component name, from the name option or the SFC filename",
+      "Their route paths, from the router table"
+    ],
+    "correctIndex": 2,
+    "explanation": "include and exclude are matched against component names. SFCs get an inferred name from their file, and defineOptions can set one explicitly.",
+    "docUrl": "https://vuejs.org/guide/built-ins/keep-alive.html",
+    "topics": [
+      "keep-alive",
+      "components"
+    ]
+  },
+  {
+    "id": 424,
+    "type": "theoretical",
+    "question": "With <Transition :css=\"false\">, what must JavaScript enter/leave hooks do to complete the transition?",
+    "options": [
+      "Return the new element so Vue can swap it in",
+      "Call done() (or return a promise) when the animation finishes",
+      "Dispatch a transitionend DOM event manually",
+      "Set the elements opacity through a ref for Vue to notice"
+    ],
+    "correctIndex": 3,
+    "explanation": "css false disables Vue-managed CSS classes. Custom JS hooks then control timing and signal completion by invoking the done callback.",
+    "docUrl": "https://vuejs.org/guide/built-ins/transition.html",
+    "topics": [
+      "transitions",
+      "custom-directives"
+    ]
+  },
+  {
+    "id": 425,
+    "type": "theoretical",
+    "question": "A custom directive is defined as a plain function: directive(el, binding) { ... }. Which hooks does that function cover?",
+    "options": [
+      "mounted and updated, as shorthand for both",
+      "beforeMount only, on the server",
+      "created and destroyed, from Options API naming",
+      "Every hook, including unmounted and getSSRProps"
+    ],
+    "correctIndex": 0,
+    "explanation": "A function-valued directive is shorthand that Vue calls on mounted and on updated. Object form is needed for the other lifecycle hooks.",
+    "docUrl": "https://vuejs.org/guide/reusability/custom-directives.html",
+    "topics": [
+      "custom-directives",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 426,
+    "type": "theoretical",
+    "question": "A mixin defines data as a function returning { count: 0 }. What does each component using the mixin get?",
+    "options": [
+      "One shared count object across all instances",
+      "Its own fresh data object per component instance",
+      "A compile-time constant copied into the bundle",
+      "A readonly version of the returned object"
+    ],
+    "correctIndex": 1,
+    "explanation": "Mixin data functions run per instance, just like component data functions. Each component therefore receives its own object rather than shared state.",
+    "docUrl": "https://vuejs.org/api/options-composition.html",
+    "topics": [
+      "mixins",
+      "options-api"
+    ]
+  },
+  {
+    "id": 427,
+    "type": "theoretical",
+    "question": "In the Options API watch option, what arguments does a handler receive when the watched value changes?",
+    "options": [
+      "Only the component instance, via this",
+      "The event object that caused the change",
+      "The new value and the previous value, with this bound to the instance",
+      "A single array of every value watched so far"
+    ],
+    "correctIndex": 2,
+    "explanation": "Watch handlers mirror the composition watch callback signature. They receive the new value first and the old value second, with this as the instance.",
+    "docUrl": "https://vuejs.org/api/options-composition.html",
+    "topics": [
+      "options-api",
+      "watchers"
+    ]
+  },
+  {
+    "id": 428,
+    "type": "theoretical",
+    "question": "With Vue 3.5 props destructuring such as const { count } = defineProps([\"count\"]), what stays true when the parent updates count?",
+    "options": [
+      "Destructuring always breaks reactivity, so props must be used whole",
+      "count becomes a plain one-time snapshot in all builds",
+      "The compiler throws, because destructuring props is unsupported",
+      "The destructured binding stays reactive and updates with the prop"
+    ],
+    "correctIndex": 3,
+    "explanation": "Modern Vue compiles destructured props so they remain reactive references to the props object. A template reading count therefore sees updated values.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "composition-api",
+      "props"
+    ]
+  },
+  {
+    "id": 429,
+    "type": "theoretical",
+    "question": "What does <script setup generic=\"T extends { id: number }\"> declare in an SFC?",
+    "options": [
+      "A generic type parameter for the components props and slots",
+      "A global type available to every component in the app",
+      "A runtime validator that runs on each prop update",
+      "A CSS generic font family for scoped styles"
+    ],
+    "correctIndex": 0,
+    "explanation": "The generic attribute adds type parameters to a script setup component. They can constrain props and emits in TypeScript-aware SFCs.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/sfc.html",
+    "topics": [
+      "sfc",
+      "composition-api"
+    ]
+  },
+  {
+    "id": 430,
+    "type": "theoretical",
+    "question": "Since Vue 3.3, what extra source form does toRef accept besides an object and key?",
+    "options": [
+      "A DOM element reference only",
+      "A getter function, creating a read-only linked ref",
+      "A JSON string describing the property path",
+      "A component instance proxy"
+    ],
+    "correctIndex": 1,
+    "explanation": "toRef can wrap a getter as its source, normalizing it like toValue. The resulting ref updates whenever values read inside the getter change.",
+    "docUrl": "https://vuejs.org/api/reactivity-utilities.html",
+    "topics": [
+      "toRefs",
+      "ref"
+    ]
+  },
+  {
+    "id": 431,
+    "type": "theoretical",
+    "question": "How can code check at runtime whether a value is a readonly proxy?",
+    "options": [
+      "By calling isProxy on it and comparing strings",
+      "By attempting a write and catching the error",
+      "With isReadonly(value)",
+      "By checking value.__readonly === true"
+    ],
+    "correctIndex": 2,
+    "explanation": "isReadonly returns true for both deep and shallow readonly proxies. It is the supported runtime check rather than inspecting internal flags.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "readonly",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 432,
+    "type": "theoretical",
+    "question": "A watchEffect reads flag.value ? a.value : b.value. After flag flips once, which dependencies does the next run collect?",
+    "options": [
+      "All refs in the component, regardless of the branch",
+      "Only refs read before the flip, forever",
+      "None, because branch changes stop tracking",
+      "Only the properties actually read in the new run, dropping the unused branch"
+    ],
+    "correctIndex": 3,
+    "explanation": "watchEffect re-tracks dependencies on every run. After the branch switch, only the properties read in the latest execution remain dependencies.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "watchEffect",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 433,
+    "type": "theoretical",
+    "question": "Immediately after toggling a v-if ref, why is the new element missing from a synchronous querySelector?",
+    "options": [
+      "DOM updates are async and batched, so they flush after the current code",
+      "v-if elements are shadow DOM and invisible to queries",
+      "The toggle removes the element from the document permanently",
+      "querySelector cannot run inside script setup at all"
+    ],
+    "correctIndex": 0,
+    "explanation": "Vue schedules renders asynchronously and batches mutations. Awaiting nextTick lets the flush happen before code reads the updated DOM.",
+    "docUrl": "https://vuejs.org/api/general.html",
+    "topics": [
+      "nextTick",
+      "v-if"
+    ]
+  },
+  {
+    "id": 434,
+    "type": "theoretical",
+    "question": "In Vue Router, what does a scrollBehavior function on the router control?",
+    "options": [
+      "Whether the page uses smooth scrolling for wheel events",
+      "The window scroll position applied on navigation",
+      "Lazy loading speed for route chunks",
+      "The order route guards run during navigation"
+    ],
+    "correctIndex": 1,
+    "explanation": "scrollBehavior runs on navigation and can return a position for the browser. Apps use it to restore saved positions or scroll to top on new pages.",
+    "docUrl": "https://router.vuejs.org/guide/",
+    "topics": [
+      "vue-router",
+      "components"
+    ]
+  },
+  {
+    "id": 435,
+    "type": "theoretical",
+    "question": "What does store.$patch({ count: 5 }) do in Pinia?",
+    "options": [
+      "Replaces the store definition at runtime",
+      "Sends count to the server as a PATCH request",
+      "Merges the given state changes into the store state",
+      "Resets the store to its initial state"
+    ],
+    "correctIndex": 2,
+    "explanation": "$patch applies partial state (or a mutator function) to the store. It is a mutation helper alongside direct assignment and typed actions.",
+    "docUrl": "https://pinia.vuejs.org/introduction.html",
+    "topics": [
+      "pinia",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 436,
+    "type": "theoretical",
+    "question": "What can the Vue Devtools timeline typically record while an app runs in development?",
+    "options": [
+      "Production errors reported by end users",
+      "Network packets between browser and server",
+      "Build output from the Vite plugin pipeline",
+      "Component events and router navigations in chronological order"
+    ],
+    "correctIndex": 3,
+    "explanation": "The timeline tab lists appframework events over time, including component emits and router activity. Clicking an entry shows its payload for debugging.",
+    "docUrl": "https://devtools.vuejs.org/guide/installation",
+    "topics": [
+      "devtools",
+      "vue-router"
+    ]
+  },
+  {
+    "id": 437,
+    "type": "theoretical",
+    "question": "In a Vue Test Utils test, why is await wrapper.trigger(\"click\") commonly awaited before assertions?",
+    "options": [
+      "Trigger returns a promise that settles after Vue updates flush",
+      "Click handlers only run after a fixed one-second delay",
+      "Assertions cannot run while the wrapper exists",
+      "Trigger mounts the component lazily on first await"
+    ],
+    "correctIndex": 0,
+    "explanation": "Event helpers return promises tied to Vue nextTick. Awaiting them ensures reactive DOM updates have flushed before asserting on rendered output.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/testing.html",
+    "topics": [
+      "testing",
+      "event-handling"
+    ]
+  },
+  {
+    "id": 438,
+    "type": "theoretical",
+    "question": "What happens when client hydration produces DOM that differs from the server HTML?",
+    "options": [
+      "Vue silently keeps the server DOM and ignores the client app",
+      "Vue warns about the mismatch and re-renders/replaces the affected content on the client",
+      "The server is notified and re-renders the page",
+      "Hydration always succeeds because templates are identical"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hydration expects the client virtual DOM to match server output. Mismatches produce warnings and the client corrects the DOM by rendering its own tree.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/ssr.html",
+    "topics": [
+      "ssr",
+      "components"
+    ]
+  },
+  {
+    "id": 439,
+    "type": "theoretical",
+    "question": "What is useFetch designed to handle in Nuxt beyond a plain fetch call?",
+    "options": [
+      "CSS extraction for server-rendered styles",
+      "Compiling server routes into client islands",
+      "SSR-aware data fetching with payload caching and reactive refs",
+      "Creating Pinia stores from route params"
+    ],
+    "correctIndex": 2,
+    "explanation": "useFetch runs on server and client, stores results in the Nuxt payload, and returns reactive data, pending, and error refs for the page.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt",
+      "ssr"
+    ]
+  },
+  {
+    "id": 440,
+    "type": "theoretical",
+    "question": "What does @vitejs/plugin-vue do in a typical Vite plus Vue setup?",
+    "options": [
+      "It replaces the Vue runtime with a server renderer",
+      "It minifies CSS modules in production builds",
+      "It generates route tables from the pages folder",
+      "It compiles .vue SFCs and provides hot module replacement for them"
+    ],
+    "correctIndex": 3,
+    "explanation": "The official Vite Vue plugin transforms single-file components into executable modules. During development it also wires SFC-aware HMR updates.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/tooling.html",
+    "topics": [
+      "vite",
+      "sfc"
+    ]
+  },
+  {
+    "id": 441,
+    "type": "theoretical",
+    "question": "How does Vue compiler static hoisting help performance?",
+    "options": [
+      "It lifts vnodes that never change out of the render function so they are created once",
+      "It moves all CSS into JavaScript bundles at build time",
+      "It hoists event handlers to the window object",
+      "It downloads static assets before any JavaScript loads"
+    ],
+    "correctIndex": 0,
+    "explanation": "The compiler detects vnode trees with no dynamic bindings and caches them outside render. Creator work for those static subtrees then happens only once.",
+    "docUrl": "https://vuejs.org/guide/best-practices/performance.html",
+    "topics": [
+      "performance",
+      "templates"
+    ]
+  },
+  {
+    "id": 442,
+    "type": "theoretical",
+    "question": "A script setup component renders itself recursively for a tree node. What name must it carry for recursion to resolve?",
+    "options": [
+      "It must be registered globally on the app",
+      "It needs a name, via defineOptions or the SFC filename, matching its tag",
+      "Recursion is impossible inside script setup components",
+      "It must be wrapped in a Suspense boundary"
+    ],
+    "correctIndex": 1,
+    "explanation": "A component can reference itself by name in its own template. In an SFC the filename supplies that name, or defineOptions sets it explicitly.",
+    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html",
+    "topics": [
+      "components",
+      "sfc"
+    ]
+  },
+  {
+    "id": 443,
+    "type": "theoretical",
+    "question": "What is a customRef factory useful for creating?",
+    "options": [
+      "Refs backed by localStorage with automatic serialization",
+      "Refs that can only be read on the server",
+      "Refs with custom get/set behavior, such as debounced values",
+      "Components that render without a DOM element"
+    ],
+    "correctIndex": 2,
+    "explanation": "customRef hands the factory track and trigger functions. Developers use it for effects like debounced inputs where normal ref assignment does not fit.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "reactivity",
+      "ref"
+    ]
+  },
+  {
+    "id": 444,
+    "type": "theoretical",
+    "question": "A child assigns directly to a declared prop. What does Vue do in development?",
+    "options": [
+      "It updates the parent state automatically",
+      "It converts the prop into local data silently",
+      "It blocks the whole render tree until fixed",
+      "It warns that props are read-only one-way data, with the local mutation discouraged"
+    ],
+    "correctIndex": 3,
+    "explanation": "Props flow one way from parent to child. Mutating them locally breaks that contract, so Vue warns in development and recommends emitting an event instead.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "props",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 445,
+    "type": "theoretical",
+    "question": "Inside a v-for, a child renders <slot :item=\"entry\" /> once per iteration. What does the parent content receive?",
+    "options": [
+      "One slot invocation per iteration, each scoped to that iterations entry",
+      "A single invocation with only the last entry",
+      "The raw array of entries as plain text",
+      "Nothing, slots cannot appear inside v-for scopes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Scoped slot functions run per render position. Each loop iteration invokes the slot content again with that iterations props object.",
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "topics": [
+      "slots",
+      "v-for"
+    ]
+  },
+  {
+    "id": 446,
+    "type": "theoretical",
+    "question": "What does watch(source, cb, { once: true }) do in Vue 3.4 and later?",
+    "options": [
+      "Runs cb once per tick at most, batching later changes",
+      "Stops the watcher automatically after its first invocation",
+      "Disables the watcher until manually restarted",
+      "Runs cb only during server rendering"
+    ],
+    "correctIndex": 1,
+    "explanation": "The once option makes a watcher single-shot. After the first callback invocation, Vue stops it so later source changes are ignored.",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "topics": [
+      "watchers",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 447,
+    "type": "theoretical",
+    "question": "For a component freshly cached by KeepAlive, when does onActivated run relative to onMounted?",
+    "options": [
+      "Instead of onMounted, which never runs for cached components",
+      "Only after the component is evicted from the cache",
+      "Right after onMounted on first display, and again on every reactivation",
+      "Never, because activation is a router-only concept"
+    ],
+    "correctIndex": 2,
+    "explanation": "onActivated accompanies every activation of a KeepAlive child, including its first appearance just after mount. Later returns fire it without remounting.",
+    "docUrl": "https://vuejs.org/guide/essentials/lifecycle.html",
+    "topics": [
+      "lifecycle",
+      "keep-alive"
+    ]
+  },
+  {
+    "id": 448,
+    "type": "theoretical",
+    "question": "A v-for list of child components is reordered, and each child keeps its own local state in the DOM position it moved to. What key strategy prevents that?",
+    "options": [
+      "Using the array index as key, which pins state by position",
+      "Omitting keys so Vue always recreates every child",
+      "Keying by a random value regenerated each render",
+      "Keying by each items stable unique id so state travels with the item"
+    ],
+    "correctIndex": 3,
+    "explanation": "Identity for reuse follows the key. A stable item id makes Vue move the existing instance with its item, preserving local state at the new position.",
+    "docUrl": "https://vuejs.org/guide/essentials/list.html",
+    "topics": [
+      "v-for",
+      "components"
+    ]
+  },
+  {
+    "id": 449,
+    "type": "theoretical",
+    "question": "For a <textarea v-model=\"bio\">bio text</textarea>, what does the bound element display?",
+    "options": [
+      "The v-model value, because inner interpolation in textarea is ignored",
+      "Always the literal inner text, because v-model cannot bind it",
+      "Both texts concatenated with a space",
+      "The placeholder attribute instead of any content"
+    ],
+    "correctIndex": 0,
+    "explanation": "Vue binds textarea value through v-model, so authored inner content does not act as interpolation. The model value is what the field shows.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "forms",
+      "v-model"
+    ]
+  },
+  {
+    "id": 450,
+    "type": "theoretical",
+    "question": "With v-model.number, the user types 12px into a text input. What value does .number parsing store?",
+    "options": [
+      "NaN, because the whole string is not numeric",
+      "12, because parseFloat keeps the leading numeric prefix",
+      "The untouched string \"12px\"",
+      "12000, scaled by the number of trailing characters"
+    ],
+    "correctIndex": 1,
+    "explanation": "The .number modifier uses parseFloat and falls back to the original string only when the result is NaN. parseFloat(\"12px\") therefore stores 12.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "v-model",
+      "forms"
+    ]
+  },
+  {
+    "id": 451,
+    "type": "practical",
+    "question": "What is rendered when view holds Beta?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst view = ref(\"Beta\")\n</script>\n<template><component :is=\"view\" /></template>\n```",
+    "options": [
+      "Alpha",
+      "Nothing, dynamic names need imports",
+      "The Beta component",
+      "The literal text Beta"
+    ],
+    "correctIndex": 2,
+    "explanation": "The is attribute selects the component registered under the name Beta. Rendering the dynamic component therefore shows Beta content.",
+    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html",
+    "topics": [
+      "components",
+      "templates"
+    ]
+  },
+  {
+    "id": 452,
+    "type": "practical",
+    "question": "What attributes does the anchor render with?\n\n```\n<script setup>\nconst attr = \"href\"\nconst url = \"/docs\"\n</script>\n<template><a v-bind:[attr]=\"url\">Docs</a></template>\n```",
+    "options": [
+      "attr=\"href\" and url=\"/docs\"",
+      "href=\"[attr]\"",
+      "No attributes, dynamic arguments need methods",
+      "href=\"/docs\""
+    ],
+    "correctIndex": 3,
+    "explanation": "The bracketed argument evaluates attr to the string href. The href attribute is then bound to url, giving href=\"/docs\".",
+    "docUrl": "https://vuejs.org/api/built-in-directives.html",
+    "topics": [
+      "templates",
+      "directives"
+    ]
+  },
+  {
+    "id": 453,
+    "type": "practical",
+    "question": "Before the app mounts, what does a visitor see from <p v-cloak>{{ msg }}</p> when CSS sets [v-cloak] { display: none }?",
+    "options": [
+      "Nothing, the paragraph is hidden by the cloak CSS",
+      "The raw mustache text {{ msg }}",
+      "msg with no styling",
+      "An empty paragraph outline"
+    ],
+    "correctIndex": 0,
+    "explanation": "The display none rule applies while v-cloak is present before mount. Vue removes the attribute after mounting, revealing the rendered paragraph.",
+    "docUrl": "https://vuejs.org/api/built-in-directives.html",
+    "topics": [
+      "directives",
+      "templates"
+    ]
+  },
+  {
+    "id": 454,
+    "type": "practical",
+    "question": "What is logged after scope.stop() and n.value = 2?\n\n```\n<script setup>\nimport { ref, watchEffect, effectScope } from \"vue\"\nconst n = ref(0)\nconst scope = effectScope()\nscope.run(() => watchEffect(() => console.log(n.value)))\nscope.stop()\nn.value = 2\n</script>\n```",
+    "options": [
+      "0 then 2",
+      "0 only",
+      "2 only",
+      "Nothing at all"
+    ],
+    "correctIndex": 1,
+    "explanation": "The effect logged 0 during its initial run inside the scope. Stopping the scope tears it down, so the later change to 2 logs nothing.",
+    "docUrl": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html",
+    "topics": [
+      "reactivity",
+      "watchEffect"
+    ]
+  },
+  {
+    "id": 455,
+    "type": "practical",
+    "question": "What is logged?\n\n```\n<script setup>\nimport { ref, unref } from \"vue\"\nconst n = ref(7)\nconsole.log(unref(n))\n</script>\n```",
+    "options": [
+      "A ref object representation",
+      "undefined",
+      "7",
+      "An error about private .value access"
+    ],
+    "correctIndex": 2,
+    "explanation": "unref reads .value when its argument is a ref. Logging it therefore prints the underlying number 7.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "ref",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 456,
+    "type": "practical",
+    "question": "What is rendered after the raw mutation?\n\n```\n<script setup>\nimport { reactive, toRaw } from \"vue\"\nconst s = reactive({ n: 1 })\nconst raw = toRaw(s)\nraw.n = 5\n</script>\n<template><p>{{ s.n }}</p></template>\n```",
+    "options": [
+      "5, because raw and proxy share storage and update",
+      "undefined, because raw objects cannot render",
+      "NaN, because the proxy loses its target",
+      "1 in a cached render, because the raw write triggered no effect"
+    ],
+    "correctIndex": 3,
+    "explanation": "The raw object and proxy share the same data, but only proxy writes notify effects. No update is scheduled, so the rendered paragraph still shows the previous 1 until something reactive changes.",
+    "docUrl": "https://vuejs.org/api/reactivity-utilities.html",
+    "topics": [
+      "reactive",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 457,
+    "type": "practical",
+    "question": "What is rendered?\n\n```\n<script setup>\nimport { ref, computed } from \"vue\"\nconst base = ref(3)\nconst doubled = computed(() => base.value * 2)\nconst quadrupled = computed(() => doubled.value * 2)\n</script>\n<template><p>{{ quadrupled }}</p></template>\n```",
+    "options": [
+      "12",
+      "6",
+      "3",
+      "24"
+    ],
+    "correctIndex": 0,
+    "explanation": "The chain computes base times two, then that result times two again. With base 3, quadrupled renders 12.",
+    "docUrl": "https://vuejs.org/guide/essentials/computed.html",
+    "topics": [
+      "computed",
+      "ref"
+    ]
+  },
+  {
+    "id": 458,
+    "type": "practical",
+    "question": "What is logged in order?\n\n```\n<script setup>\nimport { ref, watch } from \"vue\"\nconst n = ref(0)\nwatch(n, (v, _old, onCleanup) => { onCleanup(() => console.log(\"clean\")); console.log(\"run\" + v) })\nn.value = 1\nn.value = 2\n</script>\n```",
+    "options": [
+      "run1, run2, clean",
+      "run1, clean, run2",
+      "clean, run1, run2",
+      "run2 only"
+    ],
+    "correctIndex": 1,
+    "explanation": "The first change runs the callback and registers its cleanup. Before the second run, Vue invokes that cleanup, so run1 is followed by clean then run2.",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "topics": [
+      "watchers",
+      "ref"
+    ]
+  },
+  {
+    "id": 459,
+    "type": "practical",
+    "question": "Child throws in mounted. Parent errorCaptured logs \"parent\" and returns false; grandparent errorCaptured would log \"grand\". What is logged?",
+    "options": [
+      "grand only",
+      "parent and grand",
+      "parent only",
+      "Nothing, errors in mounted are swallowed"
+    ],
+    "correctIndex": 2,
+    "explanation": "Returning false from errorCaptured stops propagation. The parent logs and handles the error, so the grandparent hook is not called.",
+    "docUrl": "https://vuejs.org/guide/essentials/lifecycle.html",
+    "topics": [
+      "lifecycle",
+      "components"
+    ]
+  },
+  {
+    "id": 460,
+    "type": "practical",
+    "question": "A child declares flag with type [Boolean, String]. The parent writes <Child flag />. What does the child render for flag?",
+    "options": [
+      "\"\"",
+      "undefined",
+      "false",
+      "true"
+    ],
+    "correctIndex": 3,
+    "explanation": "An empty attribute is boolean-cast when Boolean comes before String in the type declaration. flag therefore receives true.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "props",
+      "components"
+    ]
+  },
+  {
+    "id": 461,
+    "type": "practical",
+    "question": "Child root is a <button>Hi</button> and declares no emits. The parent puts @click=\"n++\" on Child with n at 0. After clicking, what renders?",
+    "options": [
+      "1",
+      "0",
+      "undefined",
+      "The click handler becomes a prop instead"
+    ],
+    "correctIndex": 0,
+    "explanation": "click is not a declared emit, so the listener falls through to the child root button. Clicking it runs the parent handler and increments n to 1.",
+    "docUrl": "https://vuejs.org/guide/components/events.html",
+    "topics": [
+      "emits",
+      "event-handling"
+    ]
+  },
+  {
+    "id": 462,
+    "type": "practical",
+    "question": "Parent has label = \"P\", child has its own label = \"C\", and the parent slot content is {{ label }}. What is rendered in the slot?",
+    "options": [
+      "C, because slot content uses child scope",
+      "P, because slot content compiles in parent scope",
+      "PC, both bindings merged",
+      "undefined, because label is not a slot prop"
+    ],
+    "correctIndex": 1,
+    "explanation": "Slot content is compiled where it is written. The mustache reads the parents label binding, rendering P regardless of child state.",
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "topics": [
+      "slots",
+      "templates"
+    ]
+  },
+  {
+    "id": 463,
+    "type": "practical",
+    "question": "Root provides theme \"red\", a middle component provides theme \"blue\", and a leaf injects theme. What does the leaf render?",
+    "options": [
+      "\"red\"",
+      "An ambiguous-provider error",
+      "\"blue\"",
+      "Both values joined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Injection resolves to the nearest ancestor provider. The middle components blue shadows the roots red for descendants below it.",
+    "docUrl": "https://vuejs.org/guide/components/provide-inject.html",
+    "topics": [
+      "provide-inject",
+      "components"
+    ]
+  },
+  {
+    "id": 464,
+    "type": "practical",
+    "question": "Components A and B each call useCounter(), which creates its own ref. A increments once. What do A and B render?",
+    "options": [
+      "A renders 1 and B renders 1",
+      "A renders 0 and B renders 1",
+      "A renders 1 and B renders 0",
+      "Both render undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Each composable call creates fresh reactive state scoped to that call. Incrementing As counter leaves Bs counter at its initial 0.",
+    "docUrl": "https://vuejs.org/guide/reusability/composables.html",
+    "topics": [
+      "composables",
+      "ref"
+    ]
+  },
+  {
+    "id": 465,
+    "type": "practical",
+    "question": "What is rendered for picked when the radio with value \"b\" is the checked one?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst picked = ref(\"b\")\n</script>\n<template><label><input type=\"radio\" value=\"a\" v-model=\"picked\"> A</label><label><input type=\"radio\" value=\"b\" v-model=\"picked\"> B</label><p>{{ picked }}</p></template>\n```",
+    "options": [
+      "b",
+      "true",
+      "1",
+      "[\"b\"]"
+    ],
+    "correctIndex": 0,
+    "explanation": "A radio group binds the checked radios value rather than a boolean. picked therefore renders b.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "v-model",
+      "forms"
+    ]
+  },
+  {
+    "id": 466,
+    "type": "practical",
+    "question": "What is rendered when ok is true?\n\n```\n<script setup>\nconst ok = true\n</script>\n<template><template v-if=\"ok\"><span>A</span><span>B</span></template></template>\n```",
+    "options": [
+      "Only A",
+      "A and B with no wrapper element",
+      "A template element containing both",
+      "Nothing, template v-if needs a key"
+    ],
+    "correctIndex": 1,
+    "explanation": "Template v-if groups the spans under one condition without creating a DOM wrapper. Both spans render in place.",
+    "docUrl": "https://vuejs.org/guide/essentials/conditional.html",
+    "topics": [
+      "v-if",
+      "templates"
+    ]
+  },
+  {
+    "id": 467,
+    "type": "practical",
+    "question": "What text is rendered?\n\n```\n<script setup>\n</script>\n<template><span v-for=\"(v, k) in { a: 1, b: 2 }\" :key=\"k\">{{ k }}={{ v }} </span></template>\n```",
+    "options": [
+      "1=a 2=b ",
+      "a b ",
+      "a=1 b=2 ",
+      "b=2 a=1 "
+    ],
+    "correctIndex": 2,
+    "explanation": "Object iteration aliases value first and key second. Each entry therefore renders its key followed by its value in insertion order.",
+    "docUrl": "https://vuejs.org/guide/essentials/list.html",
+    "topics": [
+      "v-for",
+      "templates"
+    ]
+  },
+  {
+    "id": 468,
+    "type": "practical",
+    "question": "The user presses Ctrl+Enter in the input. What is rendered?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><input @keydown.enter.exact=\"n++\"><p>{{ n }}</p></template>\n```",
+    "options": [
+      "1",
+      "2",
+      "Enter is ignored entirely",
+      "0, because .exact rejects the extra Ctrl modifier"
+    ],
+    "correctIndex": 3,
+    "explanation": "The .exact modifier requires no system keys to be pressed alongside Enter. Ctrl+Enter therefore does not run the handler.",
+    "docUrl": "https://vuejs.org/guide/essentials/event-handling.html",
+    "topics": [
+      "event-handling",
+      "forms"
+    ]
+  },
+  {
+    "id": 469,
+    "type": "practical",
+    "question": "What class attribute is rendered?\n\n```\n<script setup>\n</script>\n<template><div :class=\"[\"base\", { on: true }, { off: false }]\">x</div></template>\n```",
+    "options": [
+      "base on",
+      "base on off",
+      "on",
+      "base [object Object]"
+    ],
+    "correctIndex": 0,
+    "explanation": "Array entries are normalized together: the string is always included and each object adds keys with truthy values. off is false, so the class is base on.",
+    "docUrl": "https://vuejs.org/guide/essentials/class-and-style.html",
+    "topics": [
+      "class-style-binding",
+      "templates"
+    ]
+  },
+  {
+    "id": 470,
+    "type": "practical",
+    "question": "Options use :value with objects { id: 1 } and { id: 2 }, and picked starts as the second object. What is rendered?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst picked = ref({ id: 2 })\n</script>\n<template><select v-model=\"picked\"><option :value=\"{ id: 1 }\">One</option><option :value=\"{ id: 2 }\">Two</option></select><p>{{ picked.id }}</p></template>\n```",
+    "options": [
+      "1",
+      "2",
+      "undefined",
+      "\"[object Object]\""
+    ],
+    "correctIndex": 1,
+    "explanation": "Object option values are matched by identity in the model. picked.id therefore renders 2 for the selected second option.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "forms",
+      "v-model"
+    ]
+  },
+  {
+    "id": 471,
+    "type": "practical",
+    "question": "Where does the span appear in the DOM when disabled is true?\n\n```\n<script setup>\n</script>\n<template><div><Teleport to=\"body\" disabled><span>Here</span></Teleport></div></template>\n```",
+    "options": [
+      "Appended to body",
+      "Removed from the DOM entirely",
+      "Inside the div at its logical location",
+      "Duplicated in both places"
+    ],
+    "correctIndex": 2,
+    "explanation": "A disabled Teleport renders its children in place. The span therefore stays inside the surrounding div instead of moving to body.",
+    "docUrl": "https://vuejs.org/guide/built-ins/teleport.html",
+    "topics": [
+      "teleport",
+      "components"
+    ]
+  },
+  {
+    "id": 472,
+    "type": "practical",
+    "question": "An async child under Suspense throws during setup, and an ancestor errorCaptured logs \"caught\". What is shown instead of the fallback?",
+    "options": [
+      "The fallback slot forever",
+      "The child rendered with empty data",
+      "A blank Suspense boundary",
+      "The error handling path runs, with \"caught\" logged by the ancestor"
+    ],
+    "correctIndex": 3,
+    "explanation": "Suspense handles pending state, not failures. The rejection propagates to error handling, where the ancestors errorCaptured hook runs.",
+    "docUrl": "https://vuejs.org/guide/built-ins/suspense.html",
+    "topics": [
+      "suspense",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 473,
+    "type": "practical",
+    "question": "With <KeepAlive include=\"Alpha\">, Alpha sets local text, the user switches to Beta and back. What happens to Alphas text?",
+    "options": [
+      "It is preserved, because Alpha was cached",
+      "It resets, because Beta replaced it",
+      "It becomes undefined",
+      "It is copied into Beta"
+    ],
+    "correctIndex": 0,
+    "explanation": "include matches Alpha by name, so KeepAlive caches its instance. Returning to Alpha reactivates it with its preserved local text.",
+    "docUrl": "https://vuejs.org/guide/built-ins/keep-alive.html",
+    "topics": [
+      "keep-alive",
+      "components"
+    ]
+  },
+  {
+    "id": 474,
+    "type": "practical",
+    "question": "With :css=\"false\" and a leave hook that has not called done yet, what happens to the leaving element?",
+    "options": [
+      "It is removed immediately anyway",
+      "It stays until the hook calls done()",
+      "It toggles back to entering",
+      "Vue waits one tick then removes it"
+    ],
+    "correctIndex": 1,
+    "explanation": "With CSS transitions disabled, removal timing belongs to the hooks. Vue leaves the element in place until done() signals the leave finished.",
+    "docUrl": "https://vuejs.org/guide/built-ins/transition.html",
+    "topics": [
+      "transitions",
+      "custom-directives"
+    ]
+  },
+  {
+    "id": 475,
+    "type": "practical",
+    "question": "After n changes from 0 to 1, what does the directive log?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\nconst vLog = (el, binding) => console.log(\"updated \" + binding.value)\n</script>\n<template><p v-log=\"n\">{{ n }}</p></template>\n```",
+    "options": [
+      "\"updated 0\" only",
+      "Nothing, function directives never run after mount",
+      "\"updated 1\"",
+      "\"mounted 1\""
+    ],
+    "correctIndex": 2,
+    "explanation": "A function-valued directive is invoked on mounted and updated. The update after n becomes 1 therefore logs updated 1.",
+    "docUrl": "https://vuejs.org/guide/reusability/custom-directives.html",
+    "topics": [
+      "custom-directives",
+      "watchers"
+    ]
+  },
+  {
+    "id": 476,
+    "type": "practical",
+    "question": "What is rendered?\n\n```\n<script>\nconst mixin = { methods: { label() { return \"from mixin\" } } }\nexport default {\n  mixins: [mixin],\n  template: \"{{ label() }}\"\n}\n</script>\n```",
+    "options": [
+      "undefined",
+      "An error, mixins cannot add methods",
+      "\"component\"",
+      "\"from mixin\""
+    ],
+    "correctIndex": 3,
+    "explanation": "Options from mixins merge into the component, including methods the component does not override. label() therefore returns the mixins string.",
+    "docUrl": "https://vuejs.org/api/options-composition.html",
+    "topics": [
+      "mixins",
+      "options-api"
+    ]
+  },
+  {
+    "id": 477,
+    "type": "practical",
+    "question": "What is logged when n changes from 2 to 5?\n\n```\n<script>\nexport default {\n  data() { return { n: 2 } },\n  watch: { n(now, before) { console.log(now, before, this.n) } }\n}\n</script>\n```",
+    "options": [
+      "5 2 5",
+      "2 5 2",
+      "5 5 5",
+      "Nothing, watch handlers get no this"
+    ],
+    "correctIndex": 0,
+    "explanation": "Options watch handlers receive new and old values, with this bound to the instance. After the change they log 5, 2, and the current this.n of 5.",
+    "docUrl": "https://vuejs.org/api/options-composition.html",
+    "topics": [
+      "options-api",
+      "watchers"
+    ]
+  },
+  {
+    "id": 478,
+    "type": "practical",
+    "question": "The parent changes count from 3 to 8. What does the child render?\n\n```\n<script setup>\nconst { count } = defineProps([\"count\"])\n</script>\n<template><p>{{ count }}</p></template>\n```",
+    "options": [
+      "3, frozen at destructure time",
+      "8, because destructured props stay reactive",
+      "undefined",
+      "A warning and no output"
+    ],
+    "correctIndex": 1,
+    "explanation": "In current Vue builds, destructured props are compiled to reactive accesses. The child template therefore re-renders with the new count 8.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "composition-api",
+      "props"
+    ]
+  },
+  {
+    "id": 479,
+    "type": "practical",
+    "question": "An SFC with <style module> defines .title { color: red; }. What does :class=\"$style.title\" put on the element?",
+    "options": [
+      "The literal string title",
+      "No class, modules need global registration",
+      "A generated hashed class name for title",
+      "The selector text \".title\""
+    ],
+    "correctIndex": 2,
+    "explanation": "CSS module processing rewrites class names to avoid collisions. $style.title provides the generated name corresponding to the authored title class.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/sfc.html",
+    "topics": [
+      "sfc",
+      "class-style-binding"
+    ]
+  },
+  {
+    "id": 480,
+    "type": "practical",
+    "question": "What is rendered after source.value increments once?\n\n```\n<script setup>\nimport { ref, toRef } from \"vue\"\nconst source = ref(2)\nconst doubled = toRef(() => source.value * 2)\nsource.value++\n</script>\n<template><p>{{ doubled }}</p></template>\n```",
+    "options": [
+      "4",
+      "undefined",
+      "2",
+      "6"
+    ],
+    "correctIndex": 3,
+    "explanation": "toRef with a getter creates a linked read-only ref. After source becomes 3, doubled recomputes to 6.",
+    "docUrl": "https://vuejs.org/api/reactivity-utilities.html",
+    "topics": [
+      "toRefs",
+      "ref"
+    ]
+  },
+  {
+    "id": 481,
+    "type": "practical",
+    "question": "What is logged?\n\n```\n<script setup>\nimport { readonly, isReadonly } from \"vue\"\nconst ro = readonly({ n: 1 })\nconsole.log(isReadonly(ro), isReadonly({ n: 1 }))\n</script>\n```",
+    "options": [
+      "true false",
+      "false false",
+      "true true",
+      "undefined undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "isReadonly detects readonly proxies specifically. The wrapped object reports true while the plain object reports false.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "readonly",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 482,
+    "type": "practical",
+    "question": "flag flips to false, then a changes, then b changes. What does the effect log after the flip?\n\n```\n<script setup>\nimport { ref, watchEffect } from \"vue\"\nconst flag = ref(true)\nconst a = ref(0)\nconst b = ref(0)\nwatchEffect(() => console.log(flag.value ? a.value : b.value))\nflag.value = false\na.value = 1\nb.value = 1\n</script>\n```",
+    "options": [
+      "Two logs, for a then b",
+      "Only the b change logs 1, because a is no longer read",
+      "Nothing after the flip",
+      "An error about conditional dependencies"
+    ],
+    "correctIndex": 1,
+    "explanation": "Each run re-collects dependencies from what it actually reads. Once flag is false the effect reads b instead of a, so changing a no longer triggers it.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "watchEffect",
+      "watchers"
+    ]
+  },
+  {
+    "id": 483,
+    "type": "practical",
+    "question": "What is logged after one click?\n\n```\n<script setup>\nimport { ref, nextTick } from \"vue\"\nconst show = ref(false)\nasync function go() { show.value = true; await nextTick(); console.log(document.querySelector(\"p\").textContent) }\n</script>\n<template><div><button @click=\"go\">go</button><p v-if=\"show\">New</p></div></template>\n```",
+    "options": [
+      "null",
+      "An error, the element is not in the DOM yet",
+      "\"New\", because nextTick awaited the flush",
+      "undefined, always"
+    ],
+    "correctIndex": 2,
+    "explanation": "Toggling show schedules a render that flushes asynchronously. Awaiting nextTick resumes after the flush, so the query finds the new paragraph.",
+    "docUrl": "https://vuejs.org/api/general.html",
+    "topics": [
+      "nextTick",
+      "v-if"
+    ]
+  },
+  {
+    "id": 484,
+    "type": "practical",
+    "question": "With scrollBehavior returning { top: 0 } on the router, what happens on navigation to a new page?",
+    "options": [
+      "The route change is delayed by one tick",
+      "The previous page stays scrolled in place",
+      "A new history entry is blocked",
+      "The window scrolls to the top for the new page"
+    ],
+    "correctIndex": 3,
+    "explanation": "scrollBehavior decides the scroll position for each navigation. Returning top 0 resets the window to the top when the new route renders.",
+    "docUrl": "https://router.vuejs.org/guide/",
+    "topics": [
+      "vue-router",
+      "components"
+    ]
+  },
+  {
+    "id": 485,
+    "type": "practical",
+    "question": "What does the store render after $patch?\n\n```\n<script setup>\nimport { useShop } from \"./stores/shop\"\nconst store = useShop()\nstore.$patch({ count: 5 })\n</script>\n<template><p>{{ store.count }}</p></template>\n```",
+    "options": [
+      "5",
+      "The previous count unchanged",
+      "undefined, $patch needs a function",
+      "A PATCH request result object"
+    ],
+    "correctIndex": 0,
+    "explanation": "$patch merges the partial state object into the store. count therefore becomes 5 and the template renders the new value.",
+    "docUrl": "https://pinia.vuejs.org/introduction.html",
+    "topics": [
+      "pinia",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 486,
+    "type": "practical",
+    "question": "A developer clicks a component event in the Devtools timeline. What extra information is shown?",
+    "options": [
+      "The production bundle size for that event",
+      "The payload that event was emitted with",
+      "The server response headers",
+      "Nothing, timeline entries are labels only"
+    ],
+    "correctIndex": 1,
+    "explanation": "Timeline entries expand to the details recorded for the event. For component emits that includes the payload arguments, which helps trace data flow.",
+    "docUrl": "https://devtools.vuejs.org/guide/installation",
+    "topics": [
+      "devtools",
+      "emits"
+    ]
+  },
+  {
+    "id": 487,
+    "type": "practical",
+    "question": "What does this test assert?\n\n```\nimport { mount } from \"@vue/test-utils\"\nimport { ref } from \"vue\"\ntest(\"increments\", async () => {\n  const w = mount({ setup() { const n = ref(0); return { n } }, template: \"<button @click=\\\"n++\\\">{{ n }}</button>\" })\n  await w.get(\"button\").trigger(\"click\")\n  expect(w.text()).toBe(\"1\")\n})\n```",
+    "options": [
+      "The button text stays at 0 until remount",
+      "The test finds no button element",
+      "That the rendered text became \"1\" after the update flushed",
+      "That trigger throws for native clicks"
+    ],
+    "correctIndex": 2,
+    "explanation": "trigger returns a promise resolving after Vue flushes updates. Awaiting it lets the increment render, so the assertion reads text 1.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/testing.html",
+    "topics": [
+      "testing",
+      "event-handling"
+    ]
+  },
+  {
+    "id": 488,
+    "type": "practical",
+    "question": "Server HTML renders a timestamp different from what the client would render at hydration. What does Vue do?",
+    "options": [
+      "It keeps the server text silently forever",
+      "It re-fetches the server page",
+      "It converts the page to CSR by reloading",
+      "It warns about the hydration mismatch and updates the DOM to the client render"
+    ],
+    "correctIndex": 3,
+    "explanation": "Hydration compares the client tree with the server DOM. A mismatch is reported in development and the client DOM is corrected to its rendered output.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/ssr.html",
+    "topics": [
+      "ssr",
+      "components"
+    ]
+  },
+  {
+    "id": 489,
+    "type": "practical",
+    "question": "A Nuxt page uses useFetch for its title on the server. What happens when the client hydrates that page?",
+    "options": [
+      "useFetch reuses the serialized payload data instead of refetching",
+      "The client throws away the server HTML",
+      "useFetch runs only on the client after hydration",
+      "The title is fetched again from every route change"
+    ],
+    "correctIndex": 0,
+    "explanation": "useFetch stores server results in the payload embedded in the page. Hydrated pages therefore reuse that data without a duplicate request.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt",
+      "ssr"
+    ]
+  },
+  {
+    "id": 490,
+    "type": "practical",
+    "question": "During Vite development, a developer edits the template of an open SFC. What does HMR via the Vue plugin do?",
+    "options": [
+      "Restarts the dev server from scratch",
+      "Updates just that component in the browser without a full reload",
+      "Rebuilds the whole production bundle",
+      "Only applies changes after a manual refresh"
+    ],
+    "correctIndex": 1,
+    "explanation": "The Vue Vite plugin tracks SFC modules for hot updates. Editing a template hot-patches the running page instead of reloading it fully.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/tooling.html",
+    "topics": [
+      "vite",
+      "sfc"
+    ]
+  },
+  {
+    "id": 491,
+    "type": "practical",
+    "question": "A page re-renders many times while a fully static header block never changes. With static hoisting, what happens to that block?",
+    "options": [
+      "It is re-created from scratch on each render",
+      "It is moved into a web worker",
+      "Its vnode is created once and reused across renders",
+      "It becomes server-rendered only"
+    ],
+    "correctIndex": 2,
+    "explanation": "The compiler hoists static vnode creation out of the render function. Later renders reuse the cached vnode instead of rebuilding that subtree.",
+    "docUrl": "https://vuejs.org/guide/best-practices/performance.html",
+    "topics": [
+      "performance",
+      "templates"
+    ]
+  },
+  {
+    "id": 492,
+    "type": "practical",
+    "question": "A recursive TreeNode renders its children with itself, named via its SFC filename. For node a with child b, what text renders?",
+    "options": [
+      "Only a, recursion stops at one level",
+      "An infinite loop error",
+      "Undefined, self-reference needs a global registration",
+      "a followed by b, nested by recursion"
+    ],
+    "correctIndex": 3,
+    "explanation": "The component resolves its own name in its template and renders once per node. Node a therefore shows itself followed by its child b.",
+    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html",
+    "topics": [
+      "components",
+      "sfc"
+    ]
+  },
+  {
+    "id": 493,
+    "type": "practical",
+    "question": "A customRef setter uses setTimeout before assigning and calling trigger. Typing two quick values ends with the last one after the delay. What renders eventually?",
+    "options": [
+      "The last typed value, after the delayed trigger",
+      "The first typed value only",
+      "Nothing, customRef cannot be used in templates",
+      "undefined until the component remounts"
+    ],
+    "correctIndex": 0,
+    "explanation": "The custom setter postpones both storing and triggering. Only when the timer fires does trigger notify effects, rendering the final settled value.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "reactivity",
+      "ref"
+    ]
+  },
+  {
+    "id": 494,
+    "type": "practical",
+    "question": "A child declares disabled as Boolean. The parent writes <Child disabled />. What does {{ disabled }} render in the child?",
+    "options": [
+      "\"\"",
+      "true",
+      "false",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "A bare boolean-prop attribute is cast to true. The child therefore receives and renders true for disabled.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "props",
+      "components"
+    ]
+  },
+  {
+    "id": 495,
+    "type": "practical",
+    "question": "What is rendered?\n\n```\n<script setup>\nconst items = [1, 2]\n</script>\n<template><List v-for=\"item in items\" :key=\"item\" v-slot=\"p\">{{ p.item }}</List></template>\n```",
+    "options": [
+      "Only 2, the last slot invocation wins",
+      "undefined for both slots",
+      "1 then 2, one scoped slot per List",
+      "The whole items array twice"
+    ],
+    "correctIndex": 2,
+    "explanation": "Each List instance renders its scoped slot with its own item prop. The two iterations therefore render 1 then 2.",
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "topics": [
+      "slots",
+      "v-for"
+    ]
+  },
+  {
+    "id": 496,
+    "type": "practical",
+    "question": "What is logged in total?\n\n```\n<script setup>\nimport { ref, watch } from \"vue\"\nconst n = ref(0)\nwatch(n, (v) => console.log(v), { once: true })\nn.value = 1\nn.value = 2\n</script>\n```",
+    "options": [
+      "1 and 2",
+      "2 only",
+      "An error, once is not a watch option",
+      "1 only"
+    ],
+    "correctIndex": 3,
+    "explanation": "With once true the watcher stops after its first invocation. Changing n to 1 logs 1, and the later change to 2 is ignored.",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "topics": [
+      "watchers",
+      "ref"
+    ]
+  },
+  {
+    "id": 497,
+    "type": "practical",
+    "question": "For a KeepAlive child appearing for the first time, in what order do these hooks log?\n\n```\n<script setup>\nimport { onMounted, onActivated } from \"vue\"\nonMounted(() => console.log(\"mounted\"))\nonActivated(() => console.log(\"activated\"))\n</script>\n<template><p>x</p></template>\n```",
+    "options": [
+      "mounted, activated",
+      "activated, mounted",
+      "activated only",
+      "mounted only"
+    ],
+    "correctIndex": 0,
+    "explanation": "A freshly cached component mounts first, then activates for display. Only later reactivations log activated without a new mounted.",
+    "docUrl": "https://vuejs.org/guide/essentials/lifecycle.html",
+    "topics": [
+      "lifecycle",
+      "keep-alive"
+    ]
+  },
+  {
+    "id": 498,
+    "type": "practical",
+    "question": "Items [A, B] with stable id keys are reversed, and A had local counter state 3. Where is that state after the reversal?",
+    "options": [
+      "Lost, because reordering resets components",
+      "With item A at its new position, because the key follows the item",
+      "Pinned to the first position regardless of item",
+      "Copied to both A and B"
+    ],
+    "correctIndex": 1,
+    "explanation": "Reuse is matched by key, so the instance carrying state moves with its item. After reversal, As counter state travels with A.",
+    "docUrl": "https://vuejs.org/guide/essentials/list.html",
+    "topics": [
+      "v-for",
+      "components"
+    ]
+  },
+  {
+    "id": 499,
+    "type": "practical",
+    "question": "What does the textarea display?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst bio = ref(\"from model\")\n</script>\n<template><textarea v-model=\"bio\">inner text</textarea></template>\n```",
+    "options": [
+      "\"inner text\"",
+      "Both texts joined",
+      "\"from model\"",
+      "An empty field"
+    ],
+    "correctIndex": 2,
+    "explanation": "v-model binds the textarea value from the model, overriding authored inner content. The field therefore displays from model.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "forms",
+      "v-model"
+    ]
+  },
+  {
+    "id": 500,
+    "type": "practical",
+    "question": "The user runs / types 12px into this input, modeled with v-model.number. What is rendered?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(\"\")\n</script>\n<template><input v-model.number=\"n\"><p>{{ n }}</p></template>\n```",
+    "options": [
+      "\"12px\"",
+      "NaN",
+      "An empty paragraph",
+      "12"
+    ],
+    "correctIndex": 3,
+    "explanation": "The .number modifier parses with parseFloat, which reads the leading numeric prefix. Typing 12px therefore stores and renders 12.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "v-model",
+      "forms"
     ]
   }
 ];

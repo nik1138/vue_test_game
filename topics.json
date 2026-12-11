@@ -459,7 +459,7 @@
     "slug": "nuxt",
     "label": "Nuxt",
     "group": "Ecosystem",
-    "docUrl": "https://nuxt.com/docs/getting-started/introduction",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
     "labels": {
       "en": "Nuxt",
       "fr": "Nuxt",

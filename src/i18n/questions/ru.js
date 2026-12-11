@@ -1,4 +1,6 @@
-// Vue questions (ru), from the standalone question bank.
+// Translated from i18n/en.js (standalone question bank).
+// type, topics and correctIndex are identical across locales; docUrl is
+// localized only for MDN pages (en-US -> ru), identical otherwise.
 export const questions = [
   {
     "id": 1,
@@ -684,7 +686,7 @@ export const questions = [
     ],
     "correctIndex": 0,
     "explanation": "Nuxt генерирует маршруты из структуры каталога pages. Вложенные папки и специальные имена файлов выражают вложенные и динамические маршруты.",
-    "docUrl": "https://nuxt.com/docs/getting-started/introduction",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
     "topics": [
       "nuxt",
       "vue-router"
@@ -886,7 +888,7 @@ export const questions = [
   {
     "id": 51,
     "type": "practical",
-    "question": "Что будет отрендерено?\n<script setup>\nimport { ref } from \"vue\"\nconst count = ref(0)\ncount.value++\n</script>\n<template>{{ count }}</template>",
+    "question": "Что будет отрендерено?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst count = ref(0)\ncount.value++\n</script>\n<template>{{ count }}</template>\n```",
     "options": [
       "0",
       "1",
@@ -904,7 +906,7 @@ export const questions = [
   {
     "id": 52,
     "type": "practical",
-    "question": "Что будет отрендерено?\n<script setup>\nimport { reactive } from \"vue\"\nconst state = reactive({ n: 1 })\nstate.n += 2\n</script>\n<template>{{ state.n }}</template>",
+    "question": "Что будет отрендерено?\n\n```\n<script setup>\nimport { reactive } from \"vue\"\nconst state = reactive({ n: 1 })\nstate.n += 2\n</script>\n<template>{{ state.n }}</template>\n```",
     "options": [
       "1",
       "2",
@@ -922,7 +924,7 @@ export const questions = [
   {
     "id": 53,
     "type": "practical",
-    "question": "Что будет отрендерено?\n<script setup>\nimport { ref, computed } from \"vue\"\nconst n = ref(2)\nconst double = computed(() => n.value * 2)\nn.value = 3\n</script>\n<template>{{ double }}</template>",
+    "question": "Что будет отрендерено?\n\n```\n<script setup>\nimport { ref, computed } from \"vue\"\nconst n = ref(2)\nconst double = computed(() => n.value * 2)\nn.value = 3\n</script>\n<template>{{ double }}</template>\n```",
     "options": [
       "2",
       "4",
@@ -940,7 +942,7 @@ export const questions = [
   {
     "id": 54,
     "type": "practical",
-    "question": "Что будет выведено в лог?\n<script setup>\nimport { ref, watch } from \"vue\"\nconst n = ref(0)\nwatch(n, (value) => console.log(value))\nn.value = 1\n</script>",
+    "question": "Что будет выведено в лог?\n\n```\n<script setup>\nimport { ref, watch } from \"vue\"\nconst n = ref(0)\nwatch(n, (value) => console.log(value))\nn.value = 1\n</script>\n```",
     "options": [
       "1",
       "0",
@@ -958,7 +960,7 @@ export const questions = [
   {
     "id": 55,
     "type": "practical",
-    "question": "Что будет выведено в лог во время первоначального рендера?\n<script setup>\nimport { onMounted, onUpdated } from \"vue\"\nonMounted(() => console.log(\"mounted\"))\nonUpdated(() => console.log(\"updated\"))\n</script>\n<template><div /></template>",
+    "question": "Что будет выведено в лог во время первоначального рендера?\n\n```\n<script setup>\nimport { onMounted, onUpdated } from \"vue\"\nonMounted(() => console.log(\"mounted\"))\nonUpdated(() => console.log(\"updated\"))\n</script>\n<template><div /></template>\n```",
     "options": [
       "Только updated",
       "И mounted, и updated",
@@ -975,7 +977,7 @@ export const questions = [
   {
     "id": 56,
     "type": "practical",
-    "question": "Учитывая Child, используемый как <Child title=\"Hello\" />, что будет отрендерено?\n<script setup>\nconst props = defineProps({ title: String })\n</script>\n<template>{{ props.title }}</template>",
+    "question": "Учитывая Child, используемый как <Child title=\"Hello\" />, что будет отрендерено?\n\n```\n<script setup>\nconst props = defineProps({ title: String })\n</script>\n<template>{{ props.title }}</template>\n```",
     "options": [
       "undefined",
       "Hello",
@@ -993,7 +995,7 @@ export const questions = [
   {
     "id": 57,
     "type": "practical",
-    "question": "Что получит слушатель родителя?\n<script setup>\nconst emit = defineEmits([\"inc\"])\nemit(\"inc\", 2)\n</script>\n<template />",
+    "question": "Что получит слушатель родителя?\n\n```\n<script setup>\nconst emit = defineEmits([\"inc\"])\nemit(\"inc\", 2)\n</script>\n<template />\n```",
     "options": [
       "Никакой полезной нагрузки",
       "Только объект события",
@@ -1011,7 +1013,7 @@ export const questions = [
   {
     "id": 58,
     "type": "practical",
-    "question": "Родитель рендерит <Child>Hello</Child>. Что рендерит этот Child?\n<script setup>\n</script>\n<template><slot>Default</slot></template>",
+    "question": "Родитель рендерит <Child>Hello</Child>. Что рендерит этот Child?\n\n```\n<script setup>\n</script>\n<template><slot>Default</slot></template>\n```",
     "options": [
       "Hello",
       "Default",
@@ -1029,7 +1031,7 @@ export const questions = [
   {
     "id": 59,
     "type": "practical",
-    "question": "Что возвращает inject(\"theme\", \"light\") у потомка?\n<script setup>\nimport { provide } from \"vue\"\nprovide(\"theme\", \"dark\")\n</script>",
+    "question": "Что возвращает inject(\"theme\", \"light\") у потомка?\n\n```\n<script setup>\nimport { provide } from \"vue\"\nprovide(\"theme\", \"dark\")\n</script>\n```",
     "options": [
       "light",
       "undefined",
@@ -1046,7 +1048,7 @@ export const questions = [
   {
     "id": 60,
     "type": "practical",
-    "question": "После вызова inc() чему равно n.value?\n<script setup>\nimport { ref } from \"vue\"\nfunction useCounter() {\n  const n = ref(0)\n  return { n, inc: () => n.value++ }\n}\nconst { n, inc } = useCounter()\ninc()\n</script>",
+    "question": "После вызова inc() чему равно n.value?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nfunction useCounter() {\n  const n = ref(0)\n  return { n, inc: () => n.value++ }\n}\nconst { n, inc } = useCounter()\ninc()\n</script>\n```",
     "options": [
       "0",
       "1",
@@ -1064,7 +1066,7 @@ export const questions = [
   {
     "id": 61,
     "type": "practical",
-    "question": "Какой элемент остаётся в DOM?\n<script setup>\nimport { ref } from \"vue\"\nconst show = ref(false)\n</script>\n<template>\n  <div v-if=\"show\">A</div>\n  <div v-show=\"show\">B</div>\n</template>",
+    "question": "Какой элемент остаётся в DOM?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst show = ref(false)\n</script>\n<template>\n  <div v-if=\"show\">A</div>\n  <div v-show=\"show\">B</div>\n</template>\n```",
     "options": [
       "И A, и B",
       "Ни один элемент",
@@ -1082,7 +1084,7 @@ export const questions = [
   {
     "id": 62,
     "type": "practical",
-    "question": "Что будет отрендерено?\n<script setup>\nimport { ref } from \"vue\"\nconst items = ref([\"a\", \"b\"])\n</script>\n<template><span v-for=\"(item, i) in items\" :key=\"i\">{{ i }}:{{ item }}</span></template>",
+    "question": "Что будет отрендерено?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst items = ref([\"a\", \"b\"])\n</script>\n<template><span v-for=\"(item, i) in items\" :key=\"i\">{{ i }}:{{ item }}</span></template>\n```",
     "options": [
       "a:0b:1",
       "1:a2:b",
@@ -1100,7 +1102,7 @@ export const questions = [
   {
     "id": 63,
     "type": "practical",
-    "question": "Что будет отрендерено после одного щелчка?\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><button @click=\"n += 1\">{{ n }}</button></template>",
+    "question": "Что будет отрендерено после одного щелчка?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><button @click=\"n += 1\">{{ n }}</button></template>\n```",
     "options": [
       "1",
       "0",
@@ -1118,7 +1120,7 @@ export const questions = [
   {
     "id": 64,
     "type": "practical",
-    "question": "Какой атрибут class будет отрендерен?\n<script setup>\nimport { ref } from \"vue\"\nconst active = ref(true)\n</script>\n<template><div :class=\"{ active, hidden: false }\">X</div></template>",
+    "question": "Какой атрибут class будет отрендерен?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst active = ref(true)\n</script>\n<template><div :class=\"{ active, hidden: false }\">X</div></template>\n```",
     "options": [
       "class=\"hidden\"",
       "class=\"active\"",
@@ -1136,7 +1138,7 @@ export const questions = [
   {
     "id": 65,
     "type": "practical",
-    "question": "После того как пользователь введёт yo в поле ввода, что отрендерит абзац?\n<script setup>\nimport { ref } from \"vue\"\nconst text = ref(\"hi\")\n</script>\n<template><input v-model=\"text\"><p>{{ text }}</p></template>",
+    "question": "После того как пользователь введёт yo в поле ввода, что отрендерит абзац?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst text = ref(\"hi\")\n</script>\n<template><input v-model=\"text\"><p>{{ text }}</p></template>\n```",
     "options": [
       "hi",
       "undefined",
@@ -1154,7 +1156,7 @@ export const questions = [
   {
     "id": 66,
     "type": "practical",
-    "question": "Куда вставляется DOM-узел абзаца?\n<script setup>\n</script>\n<template><Teleport to=\"body\"><p>Moved</p></Teleport></template>",
+    "question": "Куда вставляется DOM-узел абзаца?\n\n```\n<script setup>\n</script>\n<template><Teleport to=\"body\"><p>Moved</p></Teleport></template>\n```",
     "options": [
       "Только внутрь исходного расположения компонента",
       "В document head",
@@ -1172,7 +1174,7 @@ export const questions = [
   {
     "id": 67,
     "type": "practical",
-    "question": "Когда представление меняется на другой компонент, что происходит со старым компонентом?\n<script setup>\nimport { ref } from \"vue\"\nconst view = ref(\"Alpha\")\n</script>\n<template><KeepAlive><component :is=\"view\" /></KeepAlive></template>",
+    "question": "Когда представление меняется на другой компонент, что происходит со старым компонентом?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst view = ref(\"Alpha\")\n</script>\n<template><KeepAlive><component :is=\"view\" /></KeepAlive></template>\n```",
     "options": [
       "Он деактивируется и кэшируется",
       "Он окончательно уничтожается",
@@ -1190,7 +1192,7 @@ export const questions = [
   {
     "id": 68,
     "type": "practical",
-    "question": "Когда show меняется с false на true, какие классы добавляются в начале?\n<script setup>\nimport { ref } from \"vue\"\nconst show = ref(false)\n</script>\n<template><Transition><div v-if=\"show\">Hi</div></Transition></template>",
+    "question": "Когда show меняется с false на true, какие классы добавляются в начале?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst show = ref(false)\n</script>\n<template><Transition><div v-if=\"show\">Hi</div></Transition></template>\n```",
     "options": [
       "leave-from и leave-active",
       "Классы не добавляются",
@@ -1208,7 +1210,7 @@ export const questions = [
   {
     "id": 69,
     "type": "practical",
-    "question": "Что отрендерит абзац?\n<script setup>\nconst vReady = { mounted(el) { el.textContent = \"ready\" } }\n</script>\n<template><p v-ready>wait</p></template>",
+    "question": "Что отрендерит абзац?\n\n```\n<script setup>\nconst vReady = { mounted(el) { el.textContent = \"ready\" } }\n</script>\n<template><p v-ready>wait</p></template>\n```",
     "options": [
       "wait",
       "ready",
@@ -1226,7 +1228,7 @@ export const questions = [
   {
     "id": 70,
     "type": "practical",
-    "question": "Что будет выведено в лог?\n<script setup>\nimport { nextTick, ref } from \"vue\"\nconst el = ref(null)\nconst msg = ref(\"a\")\nmsg.value = \"b\"\nawait nextTick()\nconsole.log(el.value.textContent)\n</script>\n<template><p ref=\"el\">{{ msg }}</p></template>",
+    "question": "Что будет выведено в лог?\n\n```\n<script setup>\nimport { nextTick, ref } from \"vue\"\nconst el = ref(null)\nconst msg = ref(\"a\")\nmsg.value = \"b\"\nawait nextTick()\nconsole.log(el.value.textContent)\n</script>\n<template><p ref=\"el\">{{ msg }}</p></template>\n```",
     "options": [
       "a",
       "undefined",
@@ -1244,7 +1246,7 @@ export const questions = [
   {
     "id": 71,
     "type": "practical",
-    "question": "Чему равно state.n после n++?\n<script setup>\nimport { reactive } from \"vue\"\nconst state = reactive({ n: 0 })\nconst { n } = state\nn++\n</script>",
+    "question": "Чему равно state.n после n++?\n\n```\n<script setup>\nimport { reactive } from \"vue\"\nconst state = reactive({ n: 0 })\nconst { n } = state\nn++\n</script>\n```",
     "options": [
       "0",
       "1",
@@ -1262,7 +1264,7 @@ export const questions = [
   {
     "id": 72,
     "type": "practical",
-    "question": "Чему равно state.n после увеличения?\n<script setup>\nimport { reactive, toRefs } from \"vue\"\nconst state = reactive({ n: 0 })\nconst { n } = toRefs(state)\nn.value++\n</script>",
+    "question": "Чему равно state.n после увеличения?\n\n```\n<script setup>\nimport { reactive, toRefs } from \"vue\"\nconst state = reactive({ n: 0 })\nconst { n } = toRefs(state)\nn.value++\n</script>\n```",
     "options": [
       "0",
       "undefined",
@@ -1280,7 +1282,7 @@ export const questions = [
   {
     "id": 73,
     "type": "practical",
-    "question": "Чему равно original.n после попытки изменения?\n<script setup>\nimport { reactive, readonly } from \"vue\"\nconst original = reactive({ n: 1 })\nconst ro = readonly(original)\nro.n = 2\n</script>",
+    "question": "Чему равно original.n после попытки изменения?\n\n```\n<script setup>\nimport { reactive, readonly } from \"vue\"\nconst original = reactive({ n: 1 })\nconst ro = readonly(original)\nro.n = 2\n</script>\n```",
     "options": [
       "1",
       "2",
@@ -1298,7 +1300,7 @@ export const questions = [
   {
     "id": 74,
     "type": "practical",
-    "question": "Что будет выведено в лог?\n<script setup>\nimport { ref, watchEffect } from \"vue\"\nconst n = ref(1)\nwatchEffect(() => console.log(n.value))\nn.value = 2\n</script>",
+    "question": "Что будет выведено в лог?\n\n```\n<script setup>\nimport { ref, watchEffect } from \"vue\"\nconst n = ref(1)\nwatchEffect(() => console.log(n.value))\nn.value = 2\n</script>\n```",
     "options": [
       "Только 2",
       "Сначала 1, затем 2",
@@ -1316,7 +1318,7 @@ export const questions = [
   {
     "id": 75,
     "type": "practical",
-    "question": "Каков полный вывод в консоль?\n<script setup>\nimport { ref, computed } from \"vue\"\nconst n = ref(1)\nconst doubled = computed(() => n.value * 2)\nconsole.log(doubled.value, doubled.value)\nn.value = 2\nconsole.log(doubled.value)\n</script>",
+    "question": "Каков полный вывод в консоль?\n\n```\n<script setup>\nimport { ref, computed } from \"vue\"\nconst n = ref(1)\nconst doubled = computed(() => n.value * 2)\nconsole.log(doubled.value, doubled.value)\nn.value = 2\nconsole.log(doubled.value)\n</script>\n```",
     "options": [
       "2 2 4",
       "2 4 4",
@@ -1334,7 +1336,7 @@ export const questions = [
   {
     "id": 76,
     "type": "practical",
-    "question": "Каково итоговое отрендеренное значение?\n<script>\nexport default {\n  data() { return { count: 0 } },\n  mounted() { this.count++ }\n}\n</script>\n<template>{{ count }}</template>",
+    "question": "Каково итоговое отрендеренное значение?\n\n```\n<script>\nexport default {\n  data() { return { count: 0 } },\n  mounted() { this.count++ }\n}\n</script>\n<template>{{ count }}</template>\n```",
     "options": [
       "0",
       "undefined",
@@ -1352,7 +1354,7 @@ export const questions = [
   {
     "id": 77,
     "type": "practical",
-    "question": "Родитель рендерит этот Child без свойства title. Что происходит в режиме разработки?\n<script setup>\ndefineProps({ title: { type: String, required: true } })\n</script>\n<template>{{ title }}</template>",
+    "question": "Родитель рендерит этот Child без свойства title. Что происходит в режиме разработки?\n\n```\n<script setup>\ndefineProps({ title: { type: String, required: true } })\n</script>\n<template>{{ title }}</template>\n```",
     "options": [
       "Vue заполняет title пустой строкой",
       "Предупреждение для разработки сообщает об отсутствующем обязательном свойстве",
@@ -1370,7 +1372,7 @@ export const questions = [
   {
     "id": 78,
     "type": "practical",
-    "question": "Что происходит в режиме разработки?\n<script setup>\nconst emit = defineEmits({ save: (payload) => typeof payload === \"string\" })\nemit(\"save\", 42)\n</script>\n<template />",
+    "question": "Что происходит в режиме разработки?\n\n```\n<script setup>\nconst emit = defineEmits({ save: (payload) => typeof payload === \"string\" })\nemit(\"save\", 42)\n</script>\n<template />\n```",
     "options": [
       "Vue приводит 42 к строке",
       "Срабатывает предупреждение валидатора для разработки",
@@ -1387,7 +1389,7 @@ export const questions = [
   {
     "id": 79,
     "type": "practical",
-    "question": "Какое значение будет внедрено?\n<script setup>\nimport { inject } from \"vue\"\nconst value = inject(\"missing\", \"fallback\")\nconsole.log(value)\n</script>",
+    "question": "Какое значение будет внедрено?\n\n```\n<script setup>\nimport { inject } from \"vue\"\nconst value = inject(\"missing\", \"fallback\")\nconsole.log(value)\n</script>\n```",
     "options": [
       "fallback",
       "undefined",
@@ -1404,7 +1406,7 @@ export const questions = [
   {
     "id": 80,
     "type": "practical",
-    "question": "Что показывается, пока Async разрешается?\n<script setup>\nimport Async from \"./Async.vue\"\n</script>\n<template>\n  <Suspense>\n    <template #default><Async /></template>\n    <template #fallback><p>Loading</p></template>\n  </Suspense>\n</template>",
+    "question": "Что показывается, пока Async разрешается?\n\n```\n<script setup>\nimport Async from \"./Async.vue\"\n</script>\n<template>\n  <Suspense>\n    <template #default><Async /></template>\n    <template #fallback><p>Loading</p></template>\n  </Suspense>\n</template>\n```",
     "options": [
       "Ничего",
       "Сообщение об ошибке",
@@ -1421,7 +1423,7 @@ export const questions = [
   {
     "id": 81,
     "type": "practical",
-    "question": "Какое событие испускает этот дочерний компонент при изменении поля ввода?\n<script setup>\nconst props = defineProps([\"modelValue\"])\nconst emit = defineEmits([\"update:modelValue\"])\nfunction onInput(e) { emit(\"update:modelValue\", e.target.value) }\n</script>\n<template><input :value=\"props.modelValue\" @input=\"onInput\"></template>",
+    "question": "Какое событие испускает этот дочерний компонент при изменении поля ввода?\n\n```\n<script setup>\nconst props = defineProps([\"modelValue\"])\nconst emit = defineEmits([\"update:modelValue\"])\nfunction onInput(e) { emit(\"update:modelValue\", e.target.value) }\n</script>\n<template><input :value=\"props.modelValue\" @input=\"onInput\"></template>\n```",
     "options": [
       "input",
       "change",
@@ -1440,7 +1442,7 @@ export const questions = [
   {
     "id": 82,
     "type": "practical",
-    "question": "Для текущего маршрута /about что будет отрендерено?\n<script setup>\nimport { useRoute } from \"vue-router\"\nconst route = useRoute()\n</script>\n<template>{{ route.path }}</template>",
+    "question": "Для текущего маршрута /about что будет отрендерено?\n\n```\n<script setup>\nimport { useRoute } from \"vue-router\"\nconst route = useRoute()\n</script>\n<template>{{ route.path }}</template>\n```",
     "options": [
       "about",
       "undefined",
@@ -1458,7 +1460,7 @@ export const questions = [
   {
     "id": 83,
     "type": "practical",
-    "question": "Что возвращает геттер double, когда count равен 1?\n<script>\nimport { defineStore } from \"pinia\"\nexport const useCounterStore = defineStore(\"counter\", {\n  state: () => ({ count: 1 }),\n  getters: { double: (state) => state.count * 2 }\n})\n</script>",
+    "question": "Что возвращает геттер double, когда count равен 1?\n\n```\n<script>\nimport { defineStore } from \"pinia\"\nexport const useCounterStore = defineStore(\"counter\", {\n  state: () => ({ count: 1 }),\n  getters: { double: (state) => state.count * 2 }\n})\n</script>\n```",
     "options": [
       "2",
       "1",
@@ -1476,7 +1478,7 @@ export const questions = [
   {
     "id": 84,
     "type": "practical",
-    "question": "В тесте Vue Test Utils что возвращает wrapper.text()?\n<script>\nimport { mount } from \"@vue/test-utils\"\nconst wrapper = mount({ template: \"<p>Hello</p>\" })\n</script>",
+    "question": "В тесте Vue Test Utils что возвращает wrapper.text()?\n\n```\n<script>\nimport { mount } from \"@vue/test-utils\"\nconst wrapper = mount({ template: \"<p>Hello</p>\" })\n</script>\n```",
     "options": [
       "<p>Hello</p>",
       "undefined",
@@ -1494,7 +1496,7 @@ export const questions = [
   {
     "id": 85,
     "type": "practical",
-    "question": "Какая строка присваивается html?\n<script>\nimport { createSSRApp } from \"vue\"\nimport { renderToString } from \"vue/server-renderer\"\nconst app = createSSRApp({ data: () => ({ msg: \"hi\" }), template: \"<p>{{ msg }}</p>\" })\nconst html = await renderToString(app)\n</script>",
+    "question": "Какая строка присваивается html?\n\n```\n<script>\nimport { createSSRApp } from \"vue\"\nimport { renderToString } from \"vue/server-renderer\"\nconst app = createSSRApp({ data: () => ({ msg: \"hi\" }), template: \"<p>{{ msg }}</p>\" })\nconst html = await renderToString(app)\n</script>\n```",
     "options": [
       "<p>{{ msg }}</p>",
       "<p>hi</p>",
@@ -1512,7 +1514,7 @@ export const questions = [
   {
     "id": 86,
     "type": "practical",
-    "question": "Учитывая этот файл по пути pages/about.vue, какой маршрут Nuxt будет сгенерирован?\n<template><h1>About</h1></template>",
+    "question": "Учитывая этот файл по пути pages/about.vue, какой маршрут Nuxt будет сгенерирован?\n\n```\n<template><h1>About</h1></template>\n```",
     "options": [
       "/pages/about",
       "/page/about",
@@ -1521,7 +1523,7 @@ export const questions = [
     ],
     "correctIndex": 3,
     "explanation": "Файловая маршрутизация Nuxt сопоставляет pages/about.vue маршруту /about. Путь файла ниже pages определяет путь URL.",
-    "docUrl": "https://nuxt.com/docs/getting-started/introduction",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
     "topics": [
       "nuxt",
       "vue-router"
@@ -1530,7 +1532,7 @@ export const questions = [
   {
     "id": 87,
     "type": "practical",
-    "question": "Во время выполнения dev-сервера Vite что будет выведено в лог?\n<script>\nconsole.log(import.meta.env.MODE)\n</script>",
+    "question": "Во время выполнения dev-сервера Vite что будет выведено в лог?\n\n```\n<script>\nconsole.log(import.meta.env.MODE)\n</script>\n```",
     "options": [
       "development",
       "production",
@@ -1547,7 +1549,7 @@ export const questions = [
   {
     "id": 88,
     "type": "practical",
-    "question": "Вызывает ли это изменение повторный рендер shallowRef?\n<script setup>\nimport { shallowRef } from \"vue\"\nconst state = shallowRef({ n: 1 })\nstate.value.n = 2\n</script>\n<template>{{ state.n }}</template>",
+    "question": "Вызывает ли это изменение повторный рендер shallowRef?\n\n```\n<script setup>\nimport { shallowRef } from \"vue\"\nconst state = shallowRef({ n: 1 })\nstate.value.n = 2\n</script>\n<template>{{ state.n }}</template>\n```",
     "options": [
       "Да, всегда",
       "Да, поскольку вложенные свойства реактивны",
@@ -1565,7 +1567,7 @@ export const questions = [
   {
     "id": 89,
     "type": "practical",
-    "question": "Какой count будет отрендерен?\n<script>\nconst mixin = { data: () => ({ count: 1 }) }\nexport default {\n  mixins: [mixin],\n  data: () => ({ count: 2 }),\n  template: \"{{ count }}\"\n}\n</script>",
+    "question": "Какой count будет отрендерен?\n\n```\n<script>\nconst mixin = { data: () => ({ count: 1 }) }\nexport default {\n  mixins: [mixin],\n  data: () => ({ count: 2 }),\n  template: \"{{ count }}\"\n}\n</script>\n```",
     "options": [
       "1",
       "2",
@@ -1583,7 +1585,7 @@ export const questions = [
   {
     "id": 90,
     "type": "practical",
-    "question": "Что будет отрендерено?\n<script setup>\nconst greet = (name) => \"Hello \" + name\n</script>\n<template>{{ greet(\"Vue\") }}</template>",
+    "question": "Что будет отрендерено?\n\n```\n<script setup>\nconst greet = (name) => \"Hello \" + name\n</script>\n<template>{{ greet(\"Vue\") }}</template>\n```",
     "options": [
       "Hello",
       "Vue",
@@ -1601,7 +1603,7 @@ export const questions = [
   {
     "id": 91,
     "type": "practical",
-    "question": "Что делает обработчик щелчка?\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><button @click.stop.prevent=\"n++\">Go</button></template>",
+    "question": "Что делает обработчик щелчка?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><button @click.stop.prevent=\"n++\">Go</button></template>\n```",
     "options": [
       "Останавливает распространение и предотвращает действие по умолчанию",
       "Только предотвращает действие по умолчанию",
@@ -1619,7 +1621,7 @@ export const questions = [
   {
     "id": 92,
     "type": "practical",
-    "question": "Какие атрибуты будут отрендерены на div?\n<script setup>\nconst attrs = { id: \"box\", title: \"Tip\" }\n</script>\n<template><div v-bind=\"attrs\">X</div></template>",
+    "question": "Какие атрибуты будут отрендерены на div?\n\n```\n<script setup>\nconst attrs = { id: \"box\", title: \"Tip\" }\n</script>\n<template><div v-bind=\"attrs\">X</div></template>\n```",
     "options": [
       "Только id=\"box\"",
       "id=\"box\" и title=\"Tip\"",
@@ -1637,7 +1639,7 @@ export const questions = [
   {
     "id": 93,
     "type": "practical",
-    "question": "Какой абзац будет отрендерен?\n<script setup>\nimport { ref } from \"vue\"\nconst score = ref(60)\n</script>\n<template>\n  <p v-if=\"score >= 90\">A</p>\n  <p v-else-if=\"score >= 60\">B</p>\n  <p v-else>C</p>\n</template>",
+    "question": "Какой абзац будет отрендерен?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst score = ref(60)\n</script>\n<template>\n  <p v-if=\"score >= 90\">A</p>\n  <p v-else-if=\"score >= 60\">B</p>\n  <p v-else>C</p>\n</template>\n```",
     "options": [
       "A",
       "C",
@@ -1655,7 +1657,7 @@ export const questions = [
   {
     "id": 94,
     "type": "practical",
-    "question": "Что будет отрендерено?\n<script setup>\nimport { ref } from \"vue\"\nconst nums = ref([3, 1, 2])\n</script>\n<template><span v-for=\"n in [...nums].sort((a, b) => a - b)\">{{ n }}</span></template>",
+    "question": "Что будет отрендерено?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst nums = ref([3, 1, 2])\n</script>\n<template><span v-for=\"n in [...nums].sort((a, b) => a - b)\">{{ n }}</span></template>\n```",
     "options": [
       "123",
       "312",
@@ -1673,7 +1675,7 @@ export const questions = [
   {
     "id": 95,
     "type": "practical",
-    "question": "Что будет выведено в лог?\n<script setup>\nimport { reactive, watch } from \"vue\"\nconst state = reactive({ nested: { n: 1 } })\nwatch(state, () => console.log(\"changed\"), { deep: true })\nstate.nested.n = 2\n</script>",
+    "question": "Что будет выведено в лог?\n\n```\n<script setup>\nimport { reactive, watch } from \"vue\"\nconst state = reactive({ nested: { n: 1 } })\nwatch(state, () => console.log(\"changed\"), { deep: true })\nstate.nested.n = 2\n</script>\n```",
     "options": [
       "changed",
       "undefined",
@@ -1691,7 +1693,7 @@ export const questions = [
   {
     "id": 96,
     "type": "practical",
-    "question": "Когда вызывается clearInterval?\n<script setup>\nimport { onMounted, onUnmounted } from \"vue\"\nlet id\nonMounted(() => { id = setInterval(() => {}, 1000) })\nonUnmounted(() => clearInterval(id))\n</script>",
+    "question": "Когда вызывается clearInterval?\n\n```\n<script setup>\nimport { onMounted, onUnmounted } from \"vue\"\nlet id\nonMounted(() => { id = setInterval(() => {}, 1000) })\nonUnmounted(() => clearInterval(id))\n</script>\n```",
     "options": [
       "Перед монтированием",
       "Когда компонент размонтируется",
@@ -1708,7 +1710,7 @@ export const questions = [
   {
     "id": 97,
     "type": "practical",
-    "question": "Что будет отрендерено, если потомок внедрит этот же ref?\n<script setup>\nimport { provide, ref } from \"vue\"\nconst count = ref(0)\nprovide(\"count\", count)\ncount.value++\n</script>\n<template>{{ count }}</template>",
+    "question": "Что будет отрендерено, если потомок внедрит этот же ref?\n\n```\n<script setup>\nimport { provide, ref } from \"vue\"\nconst count = ref(0)\nprovide(\"count\", count)\ncount.value++\n</script>\n<template>{{ count }}</template>\n```",
     "options": [
       "0",
       "1",
@@ -1726,7 +1728,7 @@ export const questions = [
   {
     "id": 98,
     "type": "practical",
-    "question": "Что будет отрендерено?\n<script setup>\nimport { reactive, ref } from \"vue\"\nconst state = reactive({ n: ref(1) })\nstate.n++\n</script>\n<template>{{ state.n }}</template>",
+    "question": "Что будет отрендерено?\n\n```\n<script setup>\nimport { reactive, ref } from \"vue\"\nconst state = reactive({ n: ref(1) })\nstate.n++\n</script>\n<template>{{ state.n }}</template>\n```",
     "options": [
       "1",
       "undefined",
@@ -1744,7 +1746,7 @@ export const questions = [
   {
     "id": 99,
     "type": "practical",
-    "question": "Какое имя компонента появляется в Vue Devtools?\n<script setup>\ndefineOptions({ name: \"UserCard\" })\n</script>\n<template><article /></template>",
+    "question": "Какое имя компонента появляется в Vue Devtools?\n\n```\n<script setup>\ndefineOptions({ name: \"UserCard\" })\n</script>\n<template><article /></template>\n```",
     "options": [
       "ScriptSetup",
       "Article",
@@ -1762,7 +1764,7 @@ export const questions = [
   {
     "id": 100,
     "type": "practical",
-    "question": "Что отрендерит абзац после одного щелчка?\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template>\n  <p v-once>{{ n }}</p>\n  <button @click=\"n++\">+</button>\n</template>",
+    "question": "Что отрендерит абзац после одного щелчка?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template>\n  <p v-once>{{ n }}</p>\n  <button @click=\"n++\">+</button>\n</template>\n```",
     "options": [
       "0",
       "1",
@@ -2619,7 +2621,7 @@ export const questions = [
     ],
     "correctIndex": 0,
     "explanation": "Nuxt построен поверх Vue с файловой маршрутизацией, серверным рендером и структурой проекта на основе соглашений.",
-    "docUrl": "https://nuxt.com/docs/getting-started/introduction",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
     "topics": [
       "nuxt"
     ]
@@ -2645,7 +2647,7 @@ export const questions = [
   {
     "id": 151,
     "type": "practical",
-    "question": "Что будет отрендерено?\n<script setup>\nimport { ref } from \"vue\"\nconst show = ref(false)\n</script>\n<template><p v-if=\"show\">Visible</p><p v-else>Hidden</p></template>",
+    "question": "Что будет отрендерено?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst show = ref(false)\n</script>\n<template><p v-if=\"show\">Visible</p><p v-else>Hidden</p></template>\n```",
     "options": [
       "Visible",
       "Hidden",
@@ -2662,7 +2664,7 @@ export const questions = [
   {
     "id": 152,
     "type": "practical",
-    "question": "Что будет отрендерено?\n<script setup>\nconst items = [\"a\", \"b\"]\n</script>\n<template><span v-for=\"(item, i) in items\" :key=\"i\">{{ i }}{{ item }}</span></template>",
+    "question": "Что будет отрендерено?\n\n```\n<script setup>\nconst items = [\"a\", \"b\"]\n</script>\n<template><span v-for=\"(item, i) in items\" :key=\"i\">{{ i }}{{ item }}</span></template>\n```",
     "options": [
       "0a1b",
       "1a2b",
@@ -2679,7 +2681,7 @@ export const questions = [
   {
     "id": 153,
     "type": "practical",
-    "question": "После того как пользователь введёт hi в поле ввода, что будет отрендерено?\n<script setup>\nimport { ref } from \"vue\"\nconst text = ref(\"\")\n</script>\n<template><input v-model=\"text\"><p>{{ text }}</p></template>",
+    "question": "После того как пользователь введёт hi в поле ввода, что будет отрендерено?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst text = ref(\"\")\n</script>\n<template><input v-model=\"text\"><p>{{ text }}</p></template>\n```",
     "options": [
       "[object Object]",
       "undefined",
@@ -2697,7 +2699,7 @@ export const questions = [
   {
     "id": 154,
     "type": "practical",
-    "question": "Что будет отрендерено после одного клика?\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><button @click=\"n++\">{{ n }}</button></template>",
+    "question": "Что будет отрендерено после одного клика?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><button @click=\"n++\">{{ n }}</button></template>\n```",
     "options": [
       "0",
       "2",
@@ -2714,7 +2716,7 @@ export const questions = [
   {
     "id": 155,
     "type": "practical",
-    "question": "Какой класс на div?\n<script setup>\nconst active = true\nconst error = false\n</script>\n<template><div :class=\"{ active, error }\">x</div></template>",
+    "question": "Какой класс на div?\n\n```\n<script setup>\nconst active = true\nconst error = false\n</script>\n<template><div :class=\"{ active, error }\">x</div></template>\n```",
     "options": [
       "active",
       "error",
@@ -2731,7 +2733,7 @@ export const questions = [
   {
     "id": 156,
     "type": "practical",
-    "question": "Каков инлайн-стиль?\n<script setup>\nconst a = { color: \"red\" }\nconst b = { color: \"blue\" }\n</script>\n<template><div :style=\"[a, b]\">x</div></template>",
+    "question": "Каков инлайн-стиль?\n\n```\n<script setup>\nconst a = { color: \"red\" }\nconst b = { color: \"blue\" }\n</script>\n<template><div :style=\"[a, b]\">x</div></template>\n```",
     "options": [
       "color: red",
       "color: blue",
@@ -2748,7 +2750,7 @@ export const questions = [
   {
     "id": 157,
     "type": "practical",
-    "question": "При отмеченных флажках A и C что хранится в picked?\n<script setup>\nimport { ref } from \"vue\"\nconst picked = ref([])\n</script>\n<template><input type=\"checkbox\" value=\"A\" v-model=\"picked\"><input type=\"checkbox\" value=\"C\" v-model=\"picked\"></template>",
+    "question": "При отмеченных флажках A и C что хранится в picked?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst picked = ref([])\n</script>\n<template><input type=\"checkbox\" value=\"A\" v-model=\"picked\"><input type=\"checkbox\" value=\"C\" v-model=\"picked\"></template>\n```",
     "options": [
       "true",
       "\"A\"",
@@ -2766,7 +2768,7 @@ export const questions = [
   {
     "id": 158,
     "type": "practical",
-    "question": "Где span появляется в DOM?\n<script setup>\n</script>\n<template><Teleport to=\"body\"><span>Hi</span></Teleport></template>",
+    "question": "Где span появляется в DOM?\n\n```\n<script setup>\n</script>\n<template><Teleport to=\"body\"><span>Hi</span></Teleport></template>\n```",
     "options": [
       "внутри корня компонента",
       "нигде до клика",
@@ -2783,7 +2785,7 @@ export const questions = [
   {
     "id": 159,
     "type": "practical",
-    "question": "Что показывается, пока асинхронный дочерний компонент разрешается?\n<script setup>\nimport { defineAsyncComponent } from \"vue\"\nconst Async = defineAsyncComponent(() => import(\"./A.vue\"))\n</script>\n<template><Suspense><Async /><template #fallback><p>Loading</p></template></Suspense></template>",
+    "question": "Что показывается, пока асинхронный дочерний компонент разрешается?\n\n```\n<script setup>\nimport { defineAsyncComponent } from \"vue\"\nconst Async = defineAsyncComponent(() => import(\"./A.vue\"))\n</script>\n<template><Suspense><Async /><template #fallback><p>Loading</p></template></Suspense></template>\n```",
     "options": [
       "Содержимое Async",
       "Loading",
@@ -2800,7 +2802,7 @@ export const questions = [
   {
     "id": 160,
     "type": "practical",
-    "question": "Когда show становится false, что пишется в лог?\n<script setup>\nimport { ref, onDeactivated, onUnmounted } from \"vue\"\nconst show = ref(true)\nonDeactivated(() => console.log(\"deactivated\"))\nonUnmounted(() => console.log(\"unmounted\"))\n</script>\n<template><KeepAlive><Child v-if=\"show\" /></KeepAlive></template>",
+    "question": "Когда show становится false, что пишется в лог?\n\n```\n<script setup>\nimport { ref, onDeactivated, onUnmounted } from \"vue\"\nconst show = ref(true)\nonDeactivated(() => console.log(\"deactivated\"))\nonUnmounted(() => console.log(\"unmounted\"))\n</script>\n<template><KeepAlive><Child v-if=\"show\" /></KeepAlive></template>\n```",
     "options": [
       "deactivated",
       "unmounted",
@@ -2818,7 +2820,7 @@ export const questions = [
   {
     "id": 161,
     "type": "practical",
-    "question": "Во время анимации ухода какой класс применяется на протяжении всей фазы ухода?\n<script setup>\nimport { ref } from \"vue\"\nconst show = ref(true)\n</script>\n<template><Transition><p v-if=\"show\">Bye</p></Transition></template>",
+    "question": "Во время анимации ухода какой класс применяется на протяжении всей фазы ухода?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst show = ref(true)\n</script>\n<template><Transition><p v-if=\"show\">Bye</p></Transition></template>\n```",
     "options": [
       "v-leave-from",
       "v-enter-active",
@@ -2835,7 +2837,7 @@ export const questions = [
   {
     "id": 162,
     "type": "practical",
-    "question": "Что директива пишет в лог при монтировании?\n<script setup>\nconst vFocus = { mounted: (el) => console.log(el.tagName) }\n</script>\n<template><input v-focus /></template>",
+    "question": "Что директива пишет в лог при монтировании?\n\n```\n<script setup>\nconst vFocus = { mounted: (el) => console.log(el.tagName) }\n</script>\n<template><input v-focus /></template>\n```",
     "options": [
       "DIV",
       "undefined",
@@ -2852,7 +2854,7 @@ export const questions = [
   {
     "id": 163,
     "type": "practical",
-    "question": "Что будет отрендерено после одного клика?\n<script>\nexport default {\n  data() { return { n: 1 } },\n  methods: { add() { this.n++ } }\n}\n</script>\n<template><button @click=\"add\">{{ n }}</button></template>",
+    "question": "Что будет отрендерено после одного клика?\n\n```\n<script>\nexport default {\n  data() { return { n: 1 } },\n  methods: { add() { this.n++ } }\n}\n</script>\n<template><button @click=\"add\">{{ n }}</button></template>\n```",
     "options": [
       "1",
       "2",
@@ -2870,7 +2872,7 @@ export const questions = [
   {
     "id": 164,
     "type": "practical",
-    "question": "Что будет отрендерено?\n<script>\nconst mixin = { data() { return { x: 1 } } }\nexport default {\n  mixins: [mixin],\n  data() { return { x: 2 } }\n}\n</script>\n<template>{{ x }}</template>",
+    "question": "Что будет отрендерено?\n\n```\n<script>\nconst mixin = { data() { return { x: 1 } } }\nexport default {\n  mixins: [mixin],\n  data() { return { x: 2 } }\n}\n</script>\n<template>{{ x }}</template>\n```",
     "options": [
       "2",
       "1",
@@ -2888,7 +2890,7 @@ export const questions = [
   {
     "id": 165,
     "type": "practical",
-    "question": "Что будет отрендерено после одного клика?\n<script setup>\nimport { ref } from \"vue\"\nconst count = ref(1)\nfunction add() { count.value++ }\n</script>\n<template><button @click=\"add\">{{ count }}</button></template>",
+    "question": "Что будет отрендерено после одного клика?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst count = ref(1)\nfunction add() { count.value++ }\n</script>\n<template><button @click=\"add\">{{ count }}</button></template>\n```",
     "options": [
       "1",
       "0",
@@ -2906,7 +2908,7 @@ export const questions = [
   {
     "id": 166,
     "type": "practical",
-    "question": "Что будет отрендерено?\n<script setup>\nimport { ref, computed } from \"vue\"\nconst n = ref(3)\nconst double = computed(() => n.value * 2)\n</script>\n<template>{{ double }}</template>",
+    "question": "Что будет отрендерено?\n\n```\n<script setup>\nimport { ref, computed } from \"vue\"\nconst n = ref(3)\nconst double = computed(() => n.value * 2)\n</script>\n<template>{{ double }}</template>\n```",
     "options": [
       "3",
       "6",
@@ -2923,7 +2925,7 @@ export const questions = [
   {
     "id": 167,
     "type": "practical",
-    "question": "Сколько раз колбэк пишет в лог?\n<script setup>\nimport { ref, watch } from \"vue\"\nconst n = ref(0)\nwatch(n, (v) => console.log(v))\nn.value = 1\nn.value = 2\n</script>",
+    "question": "Сколько раз колбэк пишет в лог?\n\n```\n<script setup>\nimport { ref, watch } from \"vue\"\nconst n = ref(0)\nwatch(n, (v) => console.log(v))\nn.value = 1\nn.value = 2\n</script>\n```",
     "options": [
       "Один раз, с 0",
       "Один раз, с 2",
@@ -2940,7 +2942,7 @@ export const questions = [
   {
     "id": 168,
     "type": "practical",
-    "question": "При <Child title=\"Hi\" /> что будет отрендерено?\n<script setup>\nconst props = defineProps({ title: String })\n</script>\n<template>{{ props.title }}</template>",
+    "question": "При <Child title=\"Hi\" /> что будет отрендерено?\n\n```\n<script setup>\nconst props = defineProps({ title: String })\n</script>\n<template>{{ props.title }}</template>\n```",
     "options": [
       "Hi",
       "title",
@@ -2958,7 +2960,7 @@ export const questions = [
   {
     "id": 169,
     "type": "practical",
-    "question": "Что получает родительский слушатель?\n<script setup>\nconst emit = defineEmits([\"save\"])\nemit(\"save\", 7)\n</script>\n<template />",
+    "question": "Что получает родительский слушатель?\n\n```\n<script setup>\nconst emit = defineEmits([\"save\"])\nemit(\"save\", 7)\n</script>\n<template />\n```",
     "options": [
       "Ничего",
       "Объект события",
@@ -2976,7 +2978,7 @@ export const questions = [
   {
     "id": 170,
     "type": "practical",
-    "question": "При отсутствии содержимого слота от родителя что рендерит дочерний компонент?\n<script setup>\n</script>\n<template><slot>Default</slot></template>",
+    "question": "При отсутствии содержимого слота от родителя что рендерит дочерний компонент?\n\n```\n<script setup>\n</script>\n<template><slot>Default</slot></template>\n```",
     "options": [
       "slot",
       "Default",
@@ -2993,7 +2995,7 @@ export const questions = [
   {
     "id": 171,
     "type": "practical",
-    "question": "Что рендерит Child?\n<script>\nimport { provide, inject, h } from \"vue\"\nconst Child = { setup() { return () => h(\"p\", inject(\"msg\")) } }\nexport default { setup() { provide(\"msg\", \"hi\"); return () => h(Child) } }\n</script>",
+    "question": "Что рендерит Child?\n\n```\n<script>\nimport { provide, inject, h } from \"vue\"\nconst Child = { setup() { return () => h(\"p\", inject(\"msg\")) } }\nexport default { setup() { provide(\"msg\", \"hi\"); return () => h(Child) } }\n</script>\n```",
     "options": [
       "msg",
       "undefined",
@@ -3010,7 +3012,7 @@ export const questions = [
   {
     "id": 172,
     "type": "practical",
-    "question": "Что будет отрендерено?\n<script setup>\nimport { ref } from \"vue\"\nfunction useCount() { return ref(5) }\nconst n = useCount()\n</script>\n<template>{{ n }}</template>",
+    "question": "Что будет отрендерено?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nfunction useCount() { return ref(5) }\nconst n = useCount()\n</script>\n<template>{{ n }}</template>\n```",
     "options": [
       "5",
       "0",
@@ -3028,7 +3030,7 @@ export const questions = [
   {
     "id": 173,
     "type": "practical",
-    "question": "После деструктуризации и инкремента что будет отрендерено?\n<script setup>\nimport { reactive, toRefs } from \"vue\"\nconst state = reactive({ n: 1 })\nconst { n } = toRefs(state)\nn.value++\n</script>\n<template>{{ n }} / {{ state.n }}</template>",
+    "question": "После деструктуризации и инкремента что будет отрендерено?\n\n```\n<script setup>\nimport { reactive, toRefs } from \"vue\"\nconst state = reactive({ n: 1 })\nconst { n } = toRefs(state)\nn.value++\n</script>\n<template>{{ n }} / {{ state.n }}</template>\n```",
     "options": [
       "1 / 1",
       "2 / 1",
@@ -3046,7 +3048,7 @@ export const questions = [
   {
     "id": 174,
     "type": "practical",
-    "question": "Что происходит при присвоении state.n значения 2?\n<script setup>\nimport { reactive, readonly } from \"vue\"\nconst original = reactive({ n: 1 })\nconst state = readonly(original)\nstate.n = 2\n</script>\n<template>{{ state.n }}</template>",
+    "question": "Что происходит при присвоении state.n значения 2?\n\n```\n<script setup>\nimport { reactive, readonly } from \"vue\"\nconst original = reactive({ n: 1 })\nconst state = readonly(original)\nstate.n = 2\n</script>\n<template>{{ state.n }}</template>\n```",
     "options": [
       "2",
       "1 с предупреждением Vue",
@@ -3064,7 +3066,7 @@ export const questions = [
   {
     "id": 175,
     "type": "practical",
-    "question": "Что пишется в лог изначально?\n<script setup>\nimport { ref, watchEffect } from \"vue\"\nconst n = ref(2)\nwatchEffect(() => console.log(n.value))\n</script>",
+    "question": "Что пишется в лог изначально?\n\n```\n<script setup>\nimport { ref, watchEffect } from \"vue\"\nconst n = ref(2)\nwatchEffect(() => console.log(n.value))\n</script>\n```",
     "options": [
       "undefined",
       "Ничего, пока n не изменится",
@@ -3081,7 +3083,7 @@ export const questions = [
   {
     "id": 176,
     "type": "practical",
-    "question": "Что пишется в лог?\n<script setup>\nimport { ref, nextTick } from \"vue\"\nconst n = ref(0)\nn.value = 1\nconsole.log(n.value)\nnextTick(() => console.log(\"tick\"))\n</script>",
+    "question": "Что пишется в лог?\n\n```\n<script setup>\nimport { ref, nextTick } from \"vue\"\nconst n = ref(0)\nn.value = 1\nconsole.log(n.value)\nnextTick(() => console.log(\"tick\"))\n</script>\n```",
     "options": [
       "сначала 1, затем tick",
       "сначала tick, затем 1",
@@ -3098,7 +3100,7 @@ export const questions = [
   {
     "id": 177,
     "type": "practical",
-    "question": "Какой инлайн-стиль рендерится?\n<script setup>\nconst ok = false\n</script>\n<template><p v-show=\"ok\">x</p></template>",
+    "question": "Какой инлайн-стиль рендерится?\n\n```\n<script setup>\nconst ok = false\n</script>\n<template><p v-show=\"ok\">x</p></template>\n```",
     "options": [
       "visibility: hidden",
       "нет стиля",
@@ -3116,7 +3118,7 @@ export const questions = [
   {
     "id": 178,
     "type": "practical",
-    "question": "Что будет отрендерено после разворота массива?\n<script setup>\nimport { ref } from \"vue\"\nconst items = ref([\"a\", \"b\"])\nitems.value.reverse()\n</script>\n<template><span v-for=\"item in items\" :key=\"item\">{{ item }}</span></template>",
+    "question": "Что будет отрендерено после разворота массива?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst items = ref([\"a\", \"b\"])\nitems.value.reverse()\n</script>\n<template><span v-for=\"item in items\" :key=\"item\">{{ item }}</span></template>\n```",
     "options": [
       "ab",
       "ba",
@@ -3133,7 +3135,7 @@ export const questions = [
   {
     "id": 179,
     "type": "practical",
-    "question": "Какое значение n после ввода 3?\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><input v-model.number=\"n\"></template>",
+    "question": "Какое значение n после ввода 3?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><input v-model.number=\"n\"></template>\n```",
     "options": [
       "\"3\" (строка)",
       "NaN",
@@ -3151,7 +3153,7 @@ export const questions = [
   {
     "id": 180,
     "type": "practical",
-    "question": "Что происходит при клике?\n<script setup>\nfunction go() { console.log(\"go\") }\n</script>\n<template><a href=\"/x\" @click.prevent=\"go\">Go</a></template>",
+    "question": "Что происходит при клике?\n\n```\n<script setup>\nfunction go() { console.log(\"go\") }\n</script>\n<template><a href=\"/x\" @click.prevent=\"go\">Go</a></template>\n```",
     "options": [
       "Переход предотвращается, и go пишется в лог",
       "Переход происходит, и go пишется в лог",
@@ -3168,7 +3170,7 @@ export const questions = [
   {
     "id": 181,
     "type": "practical",
-    "question": "Какие классы применяются?\n<script setup>\nconst a = \"base\"\nconst b = { active: true }\n</script>\n<template><div :class=\"[a, b]\">x</div></template>",
+    "question": "Какие классы применяются?\n\n```\n<script setup>\nconst a = \"base\"\nconst b = { active: true }\n</script>\n<template><div :class=\"[a, b]\">x</div></template>\n```",
     "options": [
       "base",
       "active",
@@ -3185,7 +3187,7 @@ export const questions = [
   {
     "id": 182,
     "type": "practical",
-    "question": "Где рендерится span, когда disabled равно true?\n<script setup>\nconst disabled = true\n</script>\n<template><Teleport to=\"body\" :disabled=\"disabled\"><span>Hi</span></Teleport></template>",
+    "question": "Где рендерится span, когда disabled равно true?\n\n```\n<script setup>\nconst disabled = true\n</script>\n<template><Teleport to=\"body\" :disabled=\"disabled\"><span>Hi</span></Teleport></template>\n```",
     "options": [
       "Внутри body",
       "В исходном месте Teleport",
@@ -3202,7 +3204,7 @@ export const questions = [
   {
     "id": 183,
     "type": "practical",
-    "question": "После разрешения асинхронного компонента что показывается?\n<script setup>\nimport { defineAsyncComponent } from \"vue\"\nconst Async = defineAsyncComponent(() => import(\"./Page.vue\"))\n</script>\n<template><Suspense><Async /><template #fallback><p>Loading</p></template></Suspense></template>",
+    "question": "После разрешения асинхронного компонента что показывается?\n\n```\n<script setup>\nimport { defineAsyncComponent } from \"vue\"\nconst Async = defineAsyncComponent(() => import(\"./Page.vue\"))\n</script>\n<template><Suspense><Async /><template #fallback><p>Loading</p></template></Suspense></template>\n```",
     "options": [
       "Loading",
       "Ошибка",
@@ -3219,7 +3221,7 @@ export const questions = [
   {
     "id": 184,
     "type": "practical",
-    "question": "Какой дочерний компонент кэшируется?\n<script setup>\nimport { defineComponent } from \"vue\"\nconst Alpha = { name: \"Alpha\", template: \"<p>A</p>\" }\nconst Beta = { name: \"Beta\", template: \"<p>B</p>\" }\n</script>\n<template><KeepAlive include=\"Alpha\"><component :is=\"Alpha\" /><component :is=\"Beta\" /></KeepAlive></template>",
+    "question": "Какой дочерний компонент кэшируется?\n\n```\n<script setup>\nimport { defineComponent } from \"vue\"\nconst Alpha = { name: \"Alpha\", template: \"<p>A</p>\" }\nconst Beta = { name: \"Beta\", template: \"<p>B</p>\" }\n</script>\n<template><KeepAlive include=\"Alpha\"><component :is=\"Alpha\" /><component :is=\"Beta\" /></KeepAlive></template>\n```",
     "options": [
       "Только Alpha",
       "Только Beta",
@@ -3237,7 +3239,7 @@ export const questions = [
   {
     "id": 185,
     "type": "practical",
-    "question": "Какие элементы получают классы анимации списка?\n<script setup>\nconst items = [\"a\", \"b\"]\n</script>\n<template><TransitionGroup tag=\"ul\" name=\"list\"><li v-for=\"i in items\" :key=\"i\">{{ i }}</li></TransitionGroup></template>",
+    "question": "Какие элементы получают классы анимации списка?\n\n```\n<script setup>\nconst items = [\"a\", \"b\"]\n</script>\n<template><TransitionGroup tag=\"ul\" name=\"list\"><li v-for=\"i in items\" :key=\"i\">{{ i }}</li></TransitionGroup></template>\n```",
     "options": [
       "ul",
       "body",
@@ -3255,7 +3257,7 @@ export const questions = [
   {
     "id": 186,
     "type": "practical",
-    "question": "После того как n становится 1, что директива пишет в лог?\n<script setup>\nimport { ref } from \"vue\"\nconst vLog = { updated: (el, binding) => console.log(binding.value) }\nconst n = ref(0)\n</script>\n<template><p v-log=\"n\">{{ n }}</p></template>",
+    "question": "После того как n становится 1, что директива пишет в лог?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst vLog = { updated: (el, binding) => console.log(binding.value) }\nconst n = ref(0)\n</script>\n<template><p v-log=\"n\">{{ n }}</p></template>\n```",
     "options": [
       "0",
       "1",
@@ -3272,7 +3274,7 @@ export const questions = [
   {
     "id": 187,
     "type": "practical",
-    "question": "Какой метод выполняется?\n<script>\nconst mixin = { methods: { greet() { return \"mixin\" } } }\nexport default {\n  mixins: [mixin],\n  methods: { greet() { return \"component\" } }\n}\n</script>\n<template>{{ greet() }}</template>",
+    "question": "Какой метод выполняется?\n\n```\n<script>\nconst mixin = { methods: { greet() { return \"mixin\" } } }\nexport default {\n  mixins: [mixin],\n  methods: { greet() { return \"component\" } }\n}\n</script>\n<template>{{ greet() }}</template>\n```",
     "options": [
       "mixin",
       "Оба, объединённые",
@@ -3290,7 +3292,7 @@ export const questions = [
   {
     "id": 188,
     "type": "practical",
-    "question": "Что будет отрендерено?\n<script>\nexport default {\n  data() { return { n: 2 } },\n  computed: { double() { return this.n * 2 } }\n}\n</script>\n<template>{{ double }}</template>",
+    "question": "Что будет отрендерено?\n\n```\n<script>\nexport default {\n  data() { return { n: 2 } },\n  computed: { double() { return this.n * 2 } }\n}\n</script>\n<template>{{ double }}</template>\n```",
     "options": [
       "4",
       "2",
@@ -3308,7 +3310,7 @@ export const questions = [
   {
     "id": 189,
     "type": "practical",
-    "question": "Что пишется в лог?\n<script setup>\nimport { ref, watch } from \"vue\"\nconst a = ref(1)\nwatch(a, (v) => console.log(v), { immediate: true })\n</script>",
+    "question": "Что пишется в лог?\n\n```\n<script setup>\nimport { ref, watch } from \"vue\"\nconst a = ref(1)\nwatch(a, (v) => console.log(v), { immediate: true })\n</script>\n```",
     "options": [
       "Ничего",
       "2",
@@ -3326,7 +3328,7 @@ export const questions = [
   {
     "id": 190,
     "type": "practical",
-    "question": "Что будет отрендерено?\n<script setup>\nconst score = 0\n</script>\n<template><p v-if=\"score > 0\">Pass</p><p v-else>Fail</p></template>",
+    "question": "Что будет отрендерено?\n\n```\n<script setup>\nconst score = 0\n</script>\n<template><p v-if=\"score > 0\">Pass</p><p v-else>Fail</p></template>\n```",
     "options": [
       "Pass",
       "Fail",
@@ -3343,7 +3345,7 @@ export const questions = [
   {
     "id": 191,
     "type": "practical",
-    "question": "Что будет отрендерено?\n<script setup>\nconst obj = { a: 1 }\n</script>\n<template><span v-for=\"(v, k) in obj\">{{ k }}={{ v }}</span></template>",
+    "question": "Что будет отрендерено?\n\n```\n<script setup>\nconst obj = { a: 1 }\n</script>\n<template><span v-for=\"(v, k) in obj\">{{ k }}={{ v }}</span></template>\n```",
     "options": [
       "1=a",
       "a",
@@ -3360,7 +3362,7 @@ export const questions = [
   {
     "id": 192,
     "type": "practical",
-    "question": "Когда текст обновляется в этом шаблоне?\n<script setup>\nimport { ref } from \"vue\"\nconst text = ref(\"\")\n</script>\n<template><input v-model.lazy=\"text\"><p>{{ text }}</p></template>",
+    "question": "Когда текст обновляется в этом шаблоне?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst text = ref(\"\")\n</script>\n<template><input v-model.lazy=\"text\"><p>{{ text }}</p></template>\n```",
     "options": [
       "При change или blur",
       "При каждом нажатии клавиши",
@@ -3378,7 +3380,7 @@ export const questions = [
   {
     "id": 193,
     "type": "practical",
-    "question": "Что будет отрендерено после клика?\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><button @click=\"(e) => n++\">{{ n }}</button></template>",
+    "question": "Что будет отрендерено после клика?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><button @click=\"(e) => n++\">{{ n }}</button></template>\n```",
     "options": [
       "0",
       "undefined",
@@ -3395,7 +3397,7 @@ export const questions = [
   {
     "id": 194,
     "type": "practical",
-    "question": "Каков инлайн-стиль?\n<script setup>\nconst size = 10\n</script>\n<template><div :style=\"{ fontSize: size + 'px' }\">x</div></template>",
+    "question": "Каков инлайн-стиль?\n\n```\n<script setup>\nconst size = 10\n</script>\n<template><div :style=\"{ fontSize: size + 'px' }\">x</div></template>\n```",
     "options": [
       "font-size: 10",
       "font-size: 10px",
@@ -3412,7 +3414,7 @@ export const questions = [
   {
     "id": 195,
     "type": "practical",
-    "question": "Какая директива удаляет свой элемент из DOM?\n<script setup>\nconst ok = false\n</script>\n<template><p v-if=\"ok\">A</p><p v-show=\"ok\">B</p></template>",
+    "question": "Какая директива удаляет свой элемент из DOM?\n\n```\n<script setup>\nconst ok = false\n</script>\n<template><p v-if=\"ok\">A</p><p v-show=\"ok\">B</p></template>\n```",
     "options": [
       "только v-show",
       "обе",
@@ -3429,7 +3431,7 @@ export const questions = [
   {
     "id": 196,
     "type": "practical",
-    "question": "Когда view меняется, что происходит с предыдущим компонентом?\n<script setup>\nimport { ref } from \"vue\"\nconst view = ref(\"A\")\n</script>\n<template><KeepAlive><component :is=\"view\" /></KeepAlive></template>",
+    "question": "Когда view меняется, что происходит с предыдущим компонентом?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst view = ref(\"A\")\n</script>\n<template><KeepAlive><component :is=\"view\" /></KeepAlive></template>\n```",
     "options": [
       "Экземпляры кэшируются и переиспользуются",
       "Экземпляры уничтожаются при переключении",
@@ -3447,7 +3449,7 @@ export const questions = [
   {
     "id": 197,
     "type": "practical",
-    "question": "Какой класс используется для первоначального появления с appear?\n<script setup>\nconst show = true\n</script>\n<template><Transition appear><p v-if=\"show\">Hi</p></Transition></template>",
+    "question": "Какой класс используется для первоначального появления с appear?\n\n```\n<script setup>\nconst show = true\n</script>\n<template><Transition appear><p v-if=\"show\">Hi</p></Transition></template>\n```",
     "options": [
       "v-appear-from",
       "v-show-from",
@@ -3464,7 +3466,7 @@ export const questions = [
   {
     "id": 198,
     "type": "practical",
-    "question": "Что пишется в лог при монтировании?\n<script setup>\nconst vColor = { mounted: (el, binding) => console.log(binding.arg) }\n</script>\n<template><p v-color:red>x</p></template>",
+    "question": "Что пишется в лог при монтировании?\n\n```\n<script setup>\nconst vColor = { mounted: (el, binding) => console.log(binding.arg) }\n</script>\n<template><p v-color:red>x</p></template>\n```",
     "options": [
       "color",
       "red",
@@ -3481,7 +3483,7 @@ export const questions = [
   {
     "id": 199,
     "type": "practical",
-    "question": "Какие хуки пишут в лог при монтировании?\n<script setup>\nimport { onMounted, onBeforeMount } from \"vue\"\nonBeforeMount(() => console.log(\"before\"))\nonMounted(() => console.log(\"mounted\"))\n</script>",
+    "question": "Какие хуки пишут в лог при монтировании?\n\n```\n<script setup>\nimport { onMounted, onBeforeMount } from \"vue\"\nonBeforeMount(() => console.log(\"before\"))\nonMounted(() => console.log(\"mounted\"))\n</script>\n```",
     "options": [
       "только before",
       "только mounted",
@@ -3499,7 +3501,7 @@ export const questions = [
   {
     "id": 200,
     "type": "practical",
-    "question": "Какой хук пишет в лог первым?\n<script>\nconst mixin = { mounted() { console.log(\"mixin\") } }\nexport default {\n  mixins: [mixin],\n  mounted() { console.log(\"component\") }\n}\n</script>",
+    "question": "Какой хук пишет в лог первым?\n\n```\n<script>\nconst mixin = { mounted() { console.log(\"mixin\") } }\nexport default {\n  mixins: [mixin],\n  mounted() { console.log(\"component\") }\n}\n</script>\n```",
     "options": [
       "mixin",
       "component",
@@ -4233,7 +4235,7 @@ export const questions = [
     ],
     "correctIndex": 3,
     "explanation": "Nuxt использует файловую маршрутизацию: pages/about.vue соответствует /about. Вложенные папки и имена файлов в скобках создают вложенные и динамические маршруты.",
-    "docUrl": "https://nuxt.com/docs/getting-started/introduction",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
     "topics": [
       "nuxt",
       "vue-router"
@@ -4404,7 +4406,7 @@ export const questions = [
   {
     "id": 251,
     "type": "practical",
-    "question": "Что будет отрендерено?\n<script setup>\nimport { ref } from \"vue\"\nconst count = ref(3)\n</script>\n<template><p>{{ count }}</p></template>",
+    "question": "Что будет отрендерено?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst count = ref(3)\n</script>\n<template><p>{{ count }}</p></template>\n```",
     "options": [
       "count",
       "[object Object]",
@@ -4422,7 +4424,7 @@ export const questions = [
   {
     "id": 252,
     "type": "practical",
-    "question": "Что показывается после одного клика по кнопке?\n<script setup>\nimport { reactive } from \"vue\"\nconst state = reactive({ n: 1 })\n</script>\n<template><div><button @click=\"state.n++\">+</button><p>{{ state.n }}</p></div></template>",
+    "question": "Что показывается после одного клика по кнопке?\n\n```\n<script setup>\nimport { reactive } from \"vue\"\nconst state = reactive({ n: 1 })\n</script>\n<template><div><button @click=\"state.n++\">+</button><p>{{ state.n }}</p></div></template>\n```",
     "options": [
       "2",
       "1",
@@ -4440,7 +4442,7 @@ export const questions = [
   {
     "id": 253,
     "type": "practical",
-    "question": "Что будет отрендерено?\n<script setup>\nimport { ref, computed } from \"vue\"\nconst first = ref(\"A\")\nconst last = ref(\"B\")\nconst full = computed(() => first.value + last.value)\n</script>\n<template><p>{{ full }}</p></template>",
+    "question": "Что будет отрендерено?\n\n```\n<script setup>\nimport { ref, computed } from \"vue\"\nconst first = ref(\"A\")\nconst last = ref(\"B\")\nconst full = computed(() => first.value + last.value)\n</script>\n<template><p>{{ full }}</p></template>\n```",
     "options": [
       "A",
       "B",
@@ -4457,7 +4459,7 @@ export const questions = [
   {
     "id": 254,
     "type": "practical",
-    "question": "Что пишется в лог после переназначения n?\n<script setup>\nimport { ref, watchEffect } from \"vue\"\nconst n = ref(1)\nwatchEffect(() => console.log(n.value))\nn.value = 2\n</script>\n<template><p>x</p></template>",
+    "question": "Что пишется в лог после переназначения n?\n\n```\n<script setup>\nimport { ref, watchEffect } from \"vue\"\nconst n = ref(1)\nwatchEffect(() => console.log(n.value))\nn.value = 2\n</script>\n<template><p>x</p></template>\n```",
     "options": [
       "только 2",
       "сначала 1, затем 2",
@@ -4475,7 +4477,7 @@ export const questions = [
   {
     "id": 255,
     "type": "practical",
-    "question": "Что будет отрендерено после изменения state.x?\n<script setup>\nimport { reactive, toRefs } from \"vue\"\nconst state = reactive({ x: 1 })\nconst { x } = toRefs(state)\nstate.x = 5\n</script>\n<template><p>{{ x }}</p></template>",
+    "question": "Что будет отрендерено после изменения state.x?\n\n```\n<script setup>\nimport { reactive, toRefs } from \"vue\"\nconst state = reactive({ x: 1 })\nconst { x } = toRefs(state)\nstate.x = 5\n</script>\n<template><p>{{ x }}</p></template>\n```",
     "options": [
       "1",
       "undefined",
@@ -4493,7 +4495,7 @@ export const questions = [
   {
     "id": 256,
     "type": "practical",
-    "question": "Какое значение остаётся в этом readonly-объекте?\n<script setup>\nimport { readonly } from \"vue\"\nconst r = readonly({ n: 1 })\nr.n = 2\n</script>\n<template><p>{{ r.n }}</p></template>",
+    "question": "Какое значение остаётся в этом readonly-объекте?\n\n```\n<script setup>\nimport { readonly } from \"vue\"\nconst r = readonly({ n: 1 })\nr.n = 2\n</script>\n<template><p>{{ r.n }}</p></template>\n```",
     "options": [
       "1",
       "2",
@@ -4511,7 +4513,7 @@ export const questions = [
   {
     "id": 257,
     "type": "practical",
-    "question": "Что пишется в лог после клика по кнопке?\n<script setup>\nimport { ref, nextTick } from \"vue\"\nconst n = ref(0)\nasync function go() { n.value = 1; await nextTick(); console.log(document.querySelector(\"p\").textContent) }\n</script>\n<template><div><button @click=\"go\">go</button><p>{{ n }}</p></div></template>",
+    "question": "Что пишется в лог после клика по кнопке?\n\n```\n<script setup>\nimport { ref, nextTick } from \"vue\"\nconst n = ref(0)\nasync function go() { n.value = 1; await nextTick(); console.log(document.querySelector(\"p\").textContent) }\n</script>\n<template><div><button @click=\"go\">go</button><p>{{ n }}</p></div></template>\n```",
     "options": [
       "0",
       "undefined",
@@ -4528,7 +4530,7 @@ export const questions = [
   {
     "id": 258,
     "type": "practical",
-    "question": "Что будет отрендерено?\n<script setup>\nimport { ref } from \"vue\"\nconst show = ref(true)\n</script>\n<template><p v-if=\"show\">Yes</p><p v-else>No</p></template>",
+    "question": "Что будет отрендерено?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst show = ref(true)\n</script>\n<template><p v-if=\"show\">Yes</p><p v-else>No</p></template>\n```",
     "options": [
       "No",
       "Yes",
@@ -4545,7 +4547,7 @@ export const questions = [
   {
     "id": 259,
     "type": "practical",
-    "question": "Какой текст будет отрендерен?\n<script setup>\nconst list = [\"a\", \"b\"]\n</script>\n<template><span v-for=\"(v, i) in list\" :key=\"i\">{{ i }}:{{ v }} </span></template>",
+    "question": "Какой текст будет отрендерен?\n\n```\n<script setup>\nconst list = [\"a\", \"b\"]\n</script>\n<template><span v-for=\"(v, i) in list\" :key=\"i\">{{ i }}:{{ v }} </span></template>\n```",
     "options": [
       "1:a 2:b",
       "a b",
@@ -4562,7 +4564,7 @@ export const questions = [
   {
     "id": 260,
     "type": "practical",
-    "question": "Что будет отрендерено после двух кликов?\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><button @click.once=\"n++\">{{ n }}</button></template>",
+    "question": "Что будет отрендерено после двух кликов?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><button @click.once=\"n++\">{{ n }}</button></template>\n```",
     "options": [
       "1",
       "2",
@@ -4580,7 +4582,7 @@ export const questions = [
   {
     "id": 261,
     "type": "practical",
-    "question": "Что будет отрендерено?\n<script setup>\nimport { ref } from \"vue\"\nconst text = ref(\"hi\")\n</script>\n<template><input v-model=\"text\"><p>{{ text }}</p></template>",
+    "question": "Что будет отрендерено?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst text = ref(\"hi\")\n</script>\n<template><input v-model=\"text\"><p>{{ text }}</p></template>\n```",
     "options": [
       "\"\"",
       "undefined",
@@ -4598,7 +4600,7 @@ export const questions = [
   {
     "id": 262,
     "type": "practical",
-    "question": "Какой класс применяется к div?\n<script setup>\nconst ok = true\n</script>\n<template><div :class=\"{ on: ok, off: !ok }\">x</div></template>",
+    "question": "Какой класс применяется к div?\n\n```\n<script setup>\nconst ok = true\n</script>\n<template><div :class=\"{ on: ok, off: !ok }\">x</div></template>\n```",
     "options": [
       "off",
       "on",
@@ -4615,7 +4617,7 @@ export const questions = [
   {
     "id": 263,
     "type": "practical",
-    "question": "Каков инлайн-цвет?\n<script setup>\nconst a = { color: \"red\" }\nconst b = { color: \"blue\" }\n</script>\n<template><div :style=\"[a, b]\">x</div></template>",
+    "question": "Каков инлайн-цвет?\n\n```\n<script setup>\nconst a = { color: \"red\" }\nconst b = { color: \"blue\" }\n</script>\n<template><div :style=\"[a, b]\">x</div></template>\n```",
     "options": [
       "red",
       "Нет цвета",
@@ -4632,7 +4634,7 @@ export const questions = [
   {
     "id": 264,
     "type": "practical",
-    "question": "Что рендерит Child при использовании как <Child msg=\"Hi\" />?\n<script setup>\ndefineProps({ msg: String })\n</script>\n<template><p>{{ msg }}</p></template>",
+    "question": "Что рендерит Child при использовании как <Child msg=\"Hi\" />?\n\n```\n<script setup>\ndefineProps({ msg: String })\n</script>\n<template><p>{{ msg }}</p></template>\n```",
     "options": [
       "Hi",
       "msg",
@@ -4650,7 +4652,7 @@ export const questions = [
   {
     "id": 265,
     "type": "practical",
-    "question": "Каков полезный груз события inc после одного клика?\n<script setup>\nconst emit = defineEmits([\"inc\"])\n</script>\n<template><button @click=\"emit('inc', 2)\">Go</button></template>",
+    "question": "Каков полезный груз события inc после одного клика?\n\n```\n<script setup>\nconst emit = defineEmits([\"inc\"])\n</script>\n<template><button @click=\"emit('inc', 2)\">Go</button></template>\n```",
     "options": [
       "undefined",
       "\"inc\"",
@@ -4668,7 +4670,7 @@ export const questions = [
   {
     "id": 266,
     "type": "practical",
-    "question": "Что будет отрендерено, когда содержимое слота не предоставлено?\n<template><p><slot>Default</slot></p></template>",
+    "question": "Что будет отрендерено, когда содержимое слота не предоставлено?\n\n```\n<template><p><slot>Default</slot></p></template>\n```",
     "options": [
       "Ничего",
       "Default",
@@ -4685,7 +4687,7 @@ export const questions = [
   {
     "id": 267,
     "type": "practical",
-    "question": "Что будет отрендерено?\n<script setup>\nimport { provide, inject } from \"vue\"\nprovide(\"key\", 7)\nconst v = inject(\"key\")\n</script>\n<template><p>{{ v }}</p></template>",
+    "question": "Что будет отрендерено?\n\n```\n<script setup>\nimport { provide, inject } from \"vue\"\nprovide(\"key\", 7)\nconst v = inject(\"key\")\n</script>\n<template><p>{{ v }}</p></template>\n```",
     "options": [
       "undefined",
       "null",
@@ -4703,7 +4705,7 @@ export const questions = [
   {
     "id": 268,
     "type": "practical",
-    "question": "Что происходит с состоянием Child при выключении и включении?\n<script setup>\nimport { ref } from \"vue\"\nconst on = ref(true)\n</script>\n<template><KeepAlive><Child v-if=\"on\" /></KeepAlive><button @click=\"on = !on\">toggle</button></template>",
+    "question": "Что происходит с состоянием Child при выключении и включении?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst on = ref(true)\n</script>\n<template><KeepAlive><Child v-if=\"on\" /></KeepAlive><button @click=\"on = !on\">toggle</button></template>\n```",
     "options": [
       "Состояние сохраняется",
       "Состояние сбрасывается",
@@ -4721,7 +4723,7 @@ export const questions = [
   {
     "id": 269,
     "type": "practical",
-    "question": "Где вставлен абзац?\n<script setup>\nimport { ref } from \"vue\"\nconst open = ref(true)\n</script>\n<template><Teleport to=\"body\"><p v-if=\"open\">Modal</p></Teleport></template>",
+    "question": "Где вставлен абзац?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst open = ref(true)\n</script>\n<template><Teleport to=\"body\"><p v-if=\"open\">Modal</p></Teleport></template>\n```",
     "options": [
       "Внутри корня компонента",
       "Нигде",
@@ -4738,7 +4740,7 @@ export const questions = [
   {
     "id": 270,
     "type": "practical",
-    "question": "Что происходит, когда show становится false?\n<script setup>\nimport { ref } from \"vue\"\nconst show = ref(true)\n</script>\n<template><Transition><p v-if=\"show\">Hi</p></Transition></template>",
+    "question": "Что происходит, когда show становится false?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst show = ref(true)\n</script>\n<template><Transition><p v-if=\"show\">Hi</p></Transition></template>\n```",
     "options": [
       "Удаляется немедленно",
       "Сначала применяются leave-классы, затем элемент удаляется",
@@ -4755,7 +4757,7 @@ export const questions = [
   {
     "id": 271,
     "type": "practical",
-    "question": "Что происходит при монтировании?\n<script setup>\nconst vFocus = { mounted: el => el.focus() }\n</script>\n<template><input v-focus></template>",
+    "question": "Что происходит при монтировании?\n\n```\n<script setup>\nconst vFocus = { mounted: el => el.focus() }\n</script>\n<template><input v-focus></template>\n```",
     "options": [
       "Ничего не происходит",
       "Выбрасывается ошибка",
@@ -4773,7 +4775,7 @@ export const questions = [
   {
     "id": 272,
     "type": "practical",
-    "question": "Что пишется в лог?\n<script setup>\nimport { onMounted } from \"vue\"\nonMounted(() => console.log('ready'))\n</script>\n<template><p>x</p></template>",
+    "question": "Что пишется в лог?\n\n```\n<script setup>\nimport { onMounted } from \"vue\"\nonMounted(() => console.log('ready'))\n</script>\n<template><p>x</p></template>\n```",
     "options": [
       "ready",
       "mounted",
@@ -4790,7 +4792,7 @@ export const questions = [
   {
     "id": 273,
     "type": "practical",
-    "question": "На какие абзацы влияет этот стиль?\n<template><p>inside</p></template>\n<style scoped>\np { color: red }\n</style>",
+    "question": "На какие абзацы влияет этот стиль?\n\n```\n<template><p>inside</p></template>\n<style scoped>\np { color: red }\n</style>\n```",
     "options": [
       "Все абзацы в документе",
       "Ни на какие абзацы",
@@ -4808,7 +4810,7 @@ export const questions = [
   {
     "id": 274,
     "type": "practical",
-    "question": "Что будет отрендерено для маршрута /users/42?\n<script setup>\nimport { useRoute } from \"vue-router\"\nconst route = useRoute()\n</script>\n<template><p>{{ route.params.id }}</p></template>",
+    "question": "Что будет отрендерено для маршрута /users/42?\n\n```\n<script setup>\nimport { useRoute } from \"vue-router\"\nconst route = useRoute()\n</script>\n<template><p>{{ route.params.id }}</p></template>\n```",
     "options": [
       "undefined",
       "42",
@@ -4825,7 +4827,7 @@ export const questions = [
   {
     "id": 275,
     "type": "practical",
-    "question": "Что отображается после одного клика, если store.n начинается с 0?\n<script setup>\nimport { useCounter } from \"./stores/counter\"\nconst store = useCounter()\n</script>\n<template><button @click=\"store.inc()\">{{ store.n }}</button></template>",
+    "question": "Что отображается после одного клика, если store.n начинается с 0?\n\n```\n<script setup>\nimport { useCounter } from \"./stores/counter\"\nconst store = useCounter()\n</script>\n<template><button @click=\"store.inc()\">{{ store.n }}</button></template>\n```",
     "options": [
       "0",
       "undefined",
@@ -4843,7 +4845,7 @@ export const questions = [
   {
     "id": 276,
     "type": "practical",
-    "question": "Что проверяет этот тест?\nimport { mount } from \"@vue/test-utils\"\ntest(\"click\", async () => {\n  const w = mount(Counter)\n  await w.get(\"button\").trigger(\"click\")\n  expect(w.text()).toBe(\"1\")\n})",
+    "question": "Что проверяет этот тест?\n\n```\nimport { mount } from \"@vue/test-utils\"\ntest(\"click\", async () => {\n  const w = mount(Counter)\n  await w.get(\"button\").trigger(\"click\")\n  expect(w.text()).toBe(\"1\")\n})\n```",
     "options": [
       "Отрендеренный текст после клика равен 1",
       "Кнопка отключена",
@@ -4860,7 +4862,7 @@ export const questions = [
   {
     "id": 277,
     "type": "practical",
-    "question": "Что возвращает renderToString здесь?\nimport { createSSRApp } from \"vue\"\nimport { renderToString } from \"vue/server-renderer\"\nconst html = await renderToString(createSSRApp(App))",
+    "question": "Что возвращает renderToString здесь?\n\n```\nimport { createSSRApp } from \"vue\"\nimport { renderToString } from \"vue/server-renderer\"\nconst html = await renderToString(createSSRApp(App))\n```",
     "options": [
       "Узел DOM",
       "Promise со значением undefined",
@@ -4877,7 +4879,7 @@ export const questions = [
   {
     "id": 278,
     "type": "practical",
-    "question": "Какой URL обрабатывает эта страница Nuxt?\n<!-- pages/about.vue -->\n<template><p>About</p></template>",
+    "question": "Какой URL обрабатывает эта страница Nuxt?\n<!-- pages/about.vue -->\n\n```\n<template><p>About</p></template>\n```",
     "options": [
       "/pages/about",
       "/about",
@@ -4886,7 +4888,7 @@ export const questions = [
     ],
     "correctIndex": 1,
     "explanation": "Файловая маршрутизация Nuxt по соглашению сопоставляет pages/about.vue с путём /about.",
-    "docUrl": "https://nuxt.com/docs/getting-started/introduction",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
     "topics": [
       "nuxt",
       "vue-router"
@@ -4895,7 +4897,7 @@ export const questions = [
   {
     "id": 279,
     "type": "practical",
-    "question": "Что делает Vite при изменении этого SFC во время разработки?\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><p>{{ n }}</p></template>",
+    "question": "Что делает Vite при изменении этого SFC во время разработки?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><p>{{ n }}</p></template>\n```",
     "options": [
       "Всегда заставляет полностью перезагрузить страницу",
       "Компилирует только для production",
@@ -4913,7 +4915,7 @@ export const questions = [
   {
     "id": 280,
     "type": "practical",
-    "question": "Что показывается в абзаце после одного клика?\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><div><p v-once>{{ n }}</p><button @click=\"n++\">+</button></div></template>",
+    "question": "Что показывается в абзаце после одного клика?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><div><p v-once>{{ n }}</p><button @click=\"n++\">+</button></div></template>\n```",
     "options": [
       "0",
       "1",
@@ -4931,7 +4933,7 @@ export const questions = [
   {
     "id": 281,
     "type": "practical",
-    "question": "Что будет отрендерено после присваивания?\n<script setup>\nimport { ref, computed } from \"vue\"\nconst n = ref(1)\nconst d = computed({ get: () => n.value * 2, set: v => n.value = v / 2 })\nd.value = 8\n</script>\n<template><p>{{ n }}</p></template>",
+    "question": "Что будет отрендерено после присваивания?\n\n```\n<script setup>\nimport { ref, computed } from \"vue\"\nconst n = ref(1)\nconst d = computed({ get: () => n.value * 2, set: v => n.value = v / 2 })\nd.value = 8\n</script>\n<template><p>{{ n }}</p></template>\n```",
     "options": [
       "8",
       "2",
@@ -4949,7 +4951,7 @@ export const questions = [
   {
     "id": 282,
     "type": "practical",
-    "question": "Какое значение пишется в лог?\n<script setup>\nimport { reactive, watch } from \"vue\"\nconst s = reactive({ a: { b: 1 } })\nwatch(() => s.a, v => console.log(v.b), { deep: true })\ns.a.b = 2\n</script>\n<template><p>x</p></template>",
+    "question": "Какое значение пишется в лог?\n\n```\n<script setup>\nimport { reactive, watch } from \"vue\"\nconst s = reactive({ a: { b: 1 } })\nwatch(() => s.a, v => console.log(v.b), { deep: true })\ns.a.b = 2\n</script>\n<template><p>x</p></template>\n```",
     "options": [
       "1",
       "2",
@@ -4967,7 +4969,7 @@ export const questions = [
   {
     "id": 283,
     "type": "practical",
-    "question": "Что пишется в лог?\n<script setup>\nimport { reactive, toRaw } from \"vue\"\nconst s = reactive({ n: 1 })\nconsole.log(toRaw(s).n)\n</script>\n<template><p>x</p></template>",
+    "question": "Что пишется в лог?\n\n```\n<script setup>\nimport { reactive, toRaw } from \"vue\"\nconst s = reactive({ n: 1 })\nconsole.log(toRaw(s).n)\n</script>\n<template><p>x</p></template>\n```",
     "options": [
       "undefined",
       "Proxy",
@@ -4985,7 +4987,7 @@ export const questions = [
   {
     "id": 284,
     "type": "practical",
-    "question": "Что будет отрендерено?\n<script setup>\nimport { shallowRef } from \"vue\"\nconst s = shallowRef({ n: 1 })\ns.value.n = 2\n</script>\n<template><p>{{ s.n }}</p></template>",
+    "question": "Что будет отрендерено?\n\n```\n<script setup>\nimport { shallowRef } from \"vue\"\nconst s = shallowRef({ n: 1 })\ns.value.n = 2\n</script>\n<template><p>{{ s.n }}</p></template>\n```",
     "options": [
       "2",
       "1",
@@ -5003,7 +5005,7 @@ export const questions = [
   {
     "id": 285,
     "type": "practical",
-    "question": "Что будет отрендерено?\n<script setup>\nimport { reactive, markRaw } from \"vue\"\nconst s = reactive({ obj: markRaw({ n: 1 }) })\n</script>\n<template><p>{{ s.obj.n }}</p></template>",
+    "question": "Что будет отрендерено?\n\n```\n<script setup>\nimport { reactive, markRaw } from \"vue\"\nconst s = reactive({ obj: markRaw({ n: 1 }) })\n</script>\n<template><p>{{ s.obj.n }}</p></template>\n```",
     "options": [
       "undefined",
       "[object Object]",
@@ -5021,7 +5023,7 @@ export const questions = [
   {
     "id": 286,
     "type": "practical",
-    "question": "К чему может получить доступ родительский template ref?\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(5)\ndefineExpose({ n })\n</script>\n<template><p>{{ n }}</p></template>",
+    "question": "К чему может получить доступ родительский template ref?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(5)\ndefineExpose({ n })\n</script>\n<template><p>{{ n }}</p></template>\n```",
     "options": [
       "Ни к чему",
       "n",
@@ -5039,7 +5041,7 @@ export const questions = [
   {
     "id": 287,
     "type": "practical",
-    "question": "Что будет отрендерено?\n<script setup>\nconst view = \"Foo\"\n</script>\n<template><component :is=\"view\" /></template>",
+    "question": "Что будет отрендерено?\n\n```\n<script setup>\nconst view = \"Foo\"\n</script>\n<template><component :is=\"view\" /></template>\n```",
     "options": [
       "Ничего",
       "Обычный div",
@@ -5057,7 +5059,7 @@ export const questions = [
   {
     "id": 288,
     "type": "practical",
-    "question": "После ввода 5 каков typeof n?\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><input v-model.number=\"n\"><p>{{ typeof n }}</p></template>",
+    "question": "После ввода 5 каков typeof n?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><input v-model.number=\"n\"><p>{{ typeof n }}</p></template>\n```",
     "options": [
       "number",
       "string",
@@ -5075,7 +5077,7 @@ export const questions = [
   {
     "id": 289,
     "type": "practical",
-    "question": "Что находится в DOM?\n<script setup>\nimport { ref } from \"vue\"\nconst show = ref(false)\n</script>\n<template><p v-show=\"show\">X</p></template>",
+    "question": "Что находится в DOM?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst show = ref(false)\n</script>\n<template><p v-show=\"show\">X</p></template>\n```",
     "options": [
       "Нет элемента p",
       "p с display: block",
@@ -5093,7 +5095,7 @@ export const questions = [
   {
     "id": 290,
     "type": "practical",
-    "question": "Что будет отрендерено при отсутствии асинхронных зависимостей?\n<script setup>\nconst x = 1\n</script>\n<template><Suspense><template #default><p>{{ x }}</p></template><template #fallback><p>Loading</p></template></Suspense></template>",
+    "question": "Что будет отрендерено при отсутствии асинхронных зависимостей?\n\n```\n<script setup>\nconst x = 1\n</script>\n<template><Suspense><template #default><p>{{ x }}</p></template><template #fallback><p>Loading</p></template></Suspense></template>\n```",
     "options": [
       "Loading",
       "1",
@@ -5110,7 +5112,7 @@ export const questions = [
   {
     "id": 291,
     "type": "practical",
-    "question": "Когда сообщение пишется в лог?\n<script setup>\nimport { onUnmounted } from \"vue\"\nonUnmounted(() => console.log('bye'))\n</script>\n<template><p>x</p></template>",
+    "question": "Когда сообщение пишется в лог?\n\n```\n<script setup>\nimport { onUnmounted } from \"vue\"\nonUnmounted(() => console.log('bye'))\n</script>\n<template><p>x</p></template>\n```",
     "options": [
       "Во время setup",
       "При каждом рендере",
@@ -5127,7 +5129,7 @@ export const questions = [
   {
     "id": 292,
     "type": "practical",
-    "question": "Что пишется в лог по порядку?\n<script setup>\nimport { ref, watchEffect } from \"vue\"\nconst n = ref(0)\nwatchEffect(onCleanup => { onCleanup(() => console.log('clean')); console.log(n.value) })\nn.value = 1\n</script>\n<template><p>x</p></template>",
+    "question": "Что пишется в лог по порядку?\n\n```\n<script setup>\nimport { ref, watchEffect } from \"vue\"\nconst n = ref(0)\nwatchEffect(onCleanup => { onCleanup(() => console.log('clean')); console.log(n.value) })\nn.value = 1\n</script>\n<template><p>x</p></template>\n```",
     "options": [
       "0, clean, 1",
       "0, 1",
@@ -5144,7 +5146,7 @@ export const questions = [
   {
     "id": 293,
     "type": "practical",
-    "question": "Какое состояние показывается в Vue Devtools?\n<script setup>\nimport { ref } from \"vue\"\nconst count = ref(2)\n</script>\n<template><p>{{ count }}</p></template>",
+    "question": "Какое состояние показывается в Vue Devtools?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst count = ref(2)\n</script>\n<template><p>{{ count }}</p></template>\n```",
     "options": [
       "count: undefined",
       "Состояние не показано",
@@ -5162,7 +5164,7 @@ export const questions = [
   {
     "id": 294,
     "type": "practical",
-    "question": "Что возвращает store.double?\nimport { defineStore } from \"pinia\"\nexport const useCounter = defineStore(\"c\", {\n  state: () => ({ count: 3 }),\n  getters: { double: s => s.count * 2 }\n})",
+    "question": "Что возвращает store.double?\n\n```\nimport { defineStore } from \"pinia\"\nexport const useCounter = defineStore(\"c\", {\n  state: () => ({ count: 3 }),\n  getters: { double: s => s.count * 2 }\n})\n```",
     "options": [
       "3",
       "6",
@@ -5180,7 +5182,7 @@ export const questions = [
   {
     "id": 295,
     "type": "practical",
-    "question": "Что делает этот скрипт?\n<script setup>\nimport { useRouter } from \"vue-router\"\nconst router = useRouter()\nrouter.push(\"/about\")\n</script>\n<template><p>ok</p></template>",
+    "question": "Что делает этот скрипт?\n\n```\n<script setup>\nimport { useRouter } from \"vue-router\"\nconst router = useRouter()\nrouter.push(\"/about\")\n</script>\n<template><p>ok</p></template>\n```",
     "options": [
       "Перезагружает страницу",
       "Выбрасывает ошибку",
@@ -5197,7 +5199,7 @@ export const questions = [
   {
     "id": 296,
     "type": "practical",
-    "question": "Что происходит во время hydration?\n<!-- server HTML: <p>server</p> -->\n<script setup>\nimport { ref } from \"vue\"\nconst msg = ref(\"client\")\n</script>\n<template><p>{{ msg }}</p></template>",
+    "question": "Что происходит во время hydration?\n<!-- server HTML: <p>server</p> -->\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst msg = ref(\"client\")\n</script>\n<template><p>{{ msg }}</p></template>\n```",
     "options": [
       "Предупреждение о несоответствии hydration, и рендерится клиентский текст",
       "Серверный текст остаётся навсегда",
@@ -5214,7 +5216,7 @@ export const questions = [
   {
     "id": 297,
     "type": "practical",
-    "question": "Что пишется в лог после одного клика?\n<script setup>\nimport { ref, nextTick } from \"vue\"\nconst list = ref([])\nasync function add() { list.value.push(1); await nextTick(); console.log(document.querySelectorAll(\"li\").length) }\n</script>\n<template><div><button @click=\"add\">+</button><ul><li v-for=\"(x, i) in list\" :key=\"i\">{{ x }}</li></ul></div></template>",
+    "question": "Что пишется в лог после одного клика?\n\n```\n<script setup>\nimport { ref, nextTick } from \"vue\"\nconst list = ref([])\nasync function add() { list.value.push(1); await nextTick(); console.log(document.querySelectorAll(\"li\").length) }\n</script>\n<template><div><button @click=\"add\">+</button><ul><li v-for=\"(x, i) in list\" :key=\"i\">{{ x }}</li></ul></div></template>\n```",
     "options": [
       "0",
       "undefined",
@@ -5232,7 +5234,7 @@ export const questions = [
   {
     "id": 298,
     "type": "practical",
-    "question": "Что будет отрендерено?\n<script setup>\nimport { readonly } from \"vue\"\nconst r = readonly({ n: 1 })\nr.n = 9\n</script>\n<template><p>{{ r.n }}</p></template>",
+    "question": "Что будет отрендерено?\n\n```\n<script setup>\nimport { readonly } from \"vue\"\nconst r = readonly({ n: 1 })\nr.n = 9\n</script>\n<template><p>{{ r.n }}</p></template>\n```",
     "options": [
       "9",
       "1",
@@ -5249,7 +5251,7 @@ export const questions = [
   {
     "id": 299,
     "type": "practical",
-    "question": "Что будет отрендерено?\n<script setup>\nimport { reactive, toRefs } from \"vue\"\nconst state = reactive({ a: 1 })\nconst copy = { ...state }\nconst { a } = toRefs(state)\na.value = 4\n</script>\n<template><p>{{ copy.a }} {{ a }}</p></template>",
+    "question": "Что будет отрендерено?\n\n```\n<script setup>\nimport { reactive, toRefs } from \"vue\"\nconst state = reactive({ a: 1 })\nconst copy = { ...state }\nconst { a } = toRefs(state)\na.value = 4\n</script>\n<template><p>{{ copy.a }} {{ a }}</p></template>\n```",
     "options": [
       "4 4",
       "1 1",
@@ -5267,7 +5269,7 @@ export const questions = [
   {
     "id": 300,
     "type": "practical",
-    "question": "Какое изменение shallowReactive отслеживает здесь?\n<script setup>\nimport { shallowReactive } from \"vue\"\nconst s = shallowReactive({ nested: { n: 1 } })\n</script>\n<template><p>{{ s.nested.n }}</p></template>",
+    "question": "Какое изменение shallowReactive отслеживает здесь?\n\n```\n<script setup>\nimport { shallowReactive } from \"vue\"\nconst s = shallowReactive({ nested: { n: 1 } })\n</script>\n<template><p>{{ s.nested.n }}</p></template>\n```",
     "options": [
       "Только замены свойств верхнего уровня",
       "Глубокие вложенные изменения",
@@ -5280,6 +5282,3609 @@ export const questions = [
     "topics": [
       "performance",
       "reactivity"
+    ]
+  },
+  {
+    "id": 301,
+    "type": "theoretical",
+    "question": "Что происходит с атрибутом class, не объявленным как prop у дочернего компонента с одним корневым элементом?",
+    "options": [
+      "Он проваливается (fallthrough) к корневому элементу дочернего компонента и объединяется с уже существующим там class",
+      "Он отбрасывается, если дочерний компонент не объявит его в defineProps",
+      "Он рендерится как соседний текстовый узел после компонента",
+      "Он становится частью имени компонента в Devtools"
+    ],
+    "correctIndex": 0,
+    "explanation": "Необъявленные атрибуты — это fallthrough-атрибуты. Vue применяет их к корневому элементу, объединяя значения class и style с уже существующими.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "components",
+      "props"
+    ]
+  },
+  {
+    "id": 302,
+    "type": "theoretical",
+    "question": "Какой вывод шаблона вставляет необработанный HTML вместо того, чтобы рендерить значение как экранированный текст?",
+    "options": [
+      "Интерполяция {{ html }}",
+      "Директива v-html",
+      "Директива v-text",
+      "Привязка атрибута :title"
+    ],
+    "correctIndex": 1,
+    "explanation": "Интерполяция в двойных фигурных скобках и v-text рендерят значения как текст, поэтому разметка экранируется. v-html устанавливает innerHTML, поэтому недоверенный ввод с v-html — это риск XSS.",
+    "docUrl": "https://vuejs.org/guide/essentials/template-syntax.html",
+    "topics": [
+      "templates",
+      "directives"
+    ]
+  },
+  {
+    "id": 303,
+    "type": "theoretical",
+    "question": "Что рендерит <p v-pre>{{ raw }}</p>?",
+    "options": [
+      "Он скрывает абзац, пока приложение не смонтируется",
+      "Он рендерит выражение один раз и замораживает его",
+      "Он пропускает компиляцию и показывает буквальный текст с двойными фигурными скобками",
+      "Он экранирует текст, чтобы он отображался как сущность HTML"
+    ],
+    "correctIndex": 2,
+    "explanation": "v-pre пропускает компиляцию элемента и его потомков. Поэтому браузер показывает двойные фигурные скобки как буквальный текст, а не вычисляет их.",
+    "docUrl": "https://vuejs.org/api/built-in-directives.html",
+    "topics": [
+      "directives",
+      "templates"
+    ]
+  },
+  {
+    "id": 304,
+    "type": "theoretical",
+    "question": "Какое действие повторно запускает реактивный эффект, прочитавший state.count через прокси reactive()?",
+    "options": [
+      "Чтение другого свойства того же объекта",
+      "Повторное присваивание локальной переменной, содержащей прокси",
+      "Вызов JSON.stringify для прокси",
+      "Изменение state.count на новое значение"
+    ],
+    "correctIndex": 3,
+    "explanation": "Чтение свойства внутри эффекта записывает это свойство как зависимость. Запись нового значения в то же свойство через прокси затем запускает эффект.",
+    "docUrl": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html",
+    "topics": [
+      "reactivity",
+      "reactive"
+    ]
+  },
+  {
+    "id": 305,
+    "type": "theoretical",
+    "question": "Когда ref() содержит объект, например ref({ nested: { n: 1 } }), насколько реактивен этот объект?",
+    "options": [
+      "Его объектное значение преобразуется в реактивный прокси, поэтому .value.nested.n остаётся реактивным",
+      "Отслеживается только сама замена .value, но никогда его свойства",
+      "Его становится невозможно изменять через .value",
+      "Он замораживается, если снова не пропустить через reactive()"
+    ],
+    "correctIndex": 0,
+    "explanation": "ref() глубоко преобразует объектные значения, чем и отличается от shallowRef. Вложенные изменения через .value отслеживаются, а shallowRef отслеживал бы только замену .value.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "ref",
+      "reactive"
+    ]
+  },
+  {
+    "id": 306,
+    "type": "theoretical",
+    "question": "Что возвращает повторный вызов reactive(obj) с тем же объектом?",
+    "options": [
+      "Новый независимый прокси каждый раз",
+      "Тот же закэшированный прокси для этого целевого объекта",
+      "Ошибку в режиме разработки",
+      "Неглубокую копию свойств объекта"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vue кэширует прокси по целевому объекту, поэтому повторные вызовы reactive() возвращают тот же прокси. Две ссылки поэтому наблюдают и запускают одно и то же реактивное состояние.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "reactive",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 307,
+    "type": "theoretical",
+    "question": "Чтобы присваивание вида doubled.value = 8 управляло исходным ref, computed должен быть определён в какой форме?",
+    "options": [
+      "Только функцией-геттером, поскольку сеттер выводится автоматически",
+      "Обычным ref в паре с watchEffect",
+      "Объектом с функциями get и set",
+      "Обёрткой readonly вокруг геттера"
+    ],
+    "correctIndex": 2,
+    "explanation": "Функциональная форма computed доступна только для чтения. Объект с get и set делает его записываемым, при этом set решает, как присваиваемое значение обновляет его источники.",
+    "docUrl": "https://vuejs.org/guide/essentials/computed.html",
+    "topics": [
+      "computed",
+      "ref"
+    ]
+  },
+  {
+    "id": 308,
+    "type": "theoretical",
+    "question": "Чем watch(source, cb, { flush: \"sync\" }) отличается от тайминга flush по умолчанию?",
+    "options": [
+      "Он запускает колбэк только во время серверного рендеринга",
+      "Он группирует все изменения до следующего тика",
+      "Он никогда не запускается, поскольку sync-наблюдатели отключены",
+      "Он запускает колбэк немедленно при каждом изменении, до обновления DOM"
+    ],
+    "correctIndex": 3,
+    "explanation": "Flush наблюдателя по умолчанию — pre, перед обновлениями компонента. flush: sync вызывает колбэк немедленно при изменении источника, что может происходить чаще.",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "topics": [
+      "watchers",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 309,
+    "type": "theoretical",
+    "question": "Когда в жизненном цикле компонента запускается onBeforeUnmount?",
+    "options": [
+      "Непосредственно перед размонтированием экземпляра компонента и его DOM",
+      "После полного удаления компонента из DOM",
+      "Только на сервере во время hydration",
+      "Каждый раз при монтировании соседнего компонента"
+    ],
+    "correctIndex": 0,
+    "explanation": "onBeforeUnmount запускается, пока компонент ещё присутствует, перед разборкой. Он парный к onUnmounted, который запускается после завершения удаления.",
+    "docUrl": "https://vuejs.org/guide/essentials/lifecycle.html",
+    "topics": [
+      "lifecycle",
+      "components"
+    ]
+  },
+  {
+    "id": 310,
+    "type": "theoretical",
+    "question": "Дочерний компонент объявляет maxCount как prop типа Number. Как его обычно передают как статический атрибут в шаблоне?",
+    "options": [
+      "maxcount=\"3\", точным совпадением с именем prop в нижнем регистре",
+      "max-count=\"3\", в kebab-case для camelCase-prop",
+      ":maxCount=\"prop-name\", синтаксисом атрибута в обоих случаях",
+      "maxCount:3, синтаксисом двоеточия в имени атрибута"
+    ],
+    "correctIndex": 1,
+    "explanation": "Имена атрибутов HTML нечуствительны к регистру, поэтому шаблоны Vue используют kebab-case. Компилятор отображает max-count на объявление prop maxCount в camelCase.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "props",
+      "templates"
+    ]
+  },
+  {
+    "id": 311,
+    "type": "theoretical",
+    "question": "Во что по умолчанию компилируется v-model:title=\"page\" на компоненте?",
+    "options": [
+      "Атрибут title плюс нативный слушатель события title в DOM",
+      "Prop с именем modelValue плюс событие update:modelValue",
+      "Prop с именем title плюс событие update:title",
+      "Слот с именем title плюс событие submit"
+    ],
+    "correctIndex": 2,
+    "explanation": "Аргумент после v-model переименовывает контракт по умолчанию. v-model:title привязывает prop title и слушает update:title, оставляя modelValue неиспользованным.",
+    "docUrl": "https://vuejs.org/guide/components/v-model.html",
+    "topics": [
+      "v-model",
+      "props",
+      "emits"
+    ]
+  },
+  {
+    "id": 312,
+    "type": "theoretical",
+    "question": "Как родитель передаёт содержимое для слота с именем header?",
+    "options": [
+      "Помещая содержимое между тегами дочернего компонента без элемента template",
+      "Передавая дочернему компоненту строку prop header",
+      "Написав <Child header=\"...\" /> на теге",
+      "Написав <template #header>...</template> внутри тегов дочернего компонента"
+    ],
+    "correctIndex": 3,
+    "explanation": "Именованные слоты заполняются элементами template с краткой записью #name. Содержимое, помещённое непосредственно между тегами, вместо этого попадает в слот по умолчанию.",
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "topics": [
+      "slots",
+      "components"
+    ]
+  },
+  {
+    "id": 313,
+    "type": "theoretical",
+    "question": "Где в компоненте нужно вызывать inject(), чтобы инжекция надёжно разрешалась?",
+    "options": [
+      "Синхронно во время setup(), пока активен текущий экземпляр",
+      "Внутри колбэка setTimeout, зарегистрированного в setup",
+      "Внутри onMounted, после первого рендера",
+      "В любом обработчике событий, определённом в компоненте"
+    ],
+    "correctIndex": 0,
+    "explanation": "provide/inject разрешаются через активный экземпляр во время setup. Более поздний вызов inject теряет этот контекст, поэтому он должен выполняться синхронно в setup.",
+    "docUrl": "https://vuejs.org/guide/components/provide-inject.html",
+    "topics": [
+      "provide-inject",
+      "composition-api"
+    ]
+  },
+  {
+    "id": 314,
+    "type": "theoretical",
+    "question": "Композабл принимает параметр, который вызывающие могут передавать как ref, геттер или обычное значение. Какой помощник нормализует его для чтения?",
+    "options": [
+      "markRaw(param)",
+      "toValue(param)",
+      "toRaw(param)",
+      "isReactive(param)"
+    ],
+    "correctIndex": 1,
+    "explanation": "toValue разворачивает ref, вызывает функции-геттеры и возвращает обычные значения без изменений. Он позволяет одному параметру композабла принимать реактивно любую из этих форм.",
+    "docUrl": "https://vuejs.org/guide/reusability/composables.html",
+    "topics": [
+      "composables",
+      "ref"
+    ]
+  },
+  {
+    "id": 315,
+    "type": "theoretical",
+    "question": "В Vue 3.4 и позже какой макрос <script setup> создаёт двустороннюю привязку модели внутри дочернего компонента?",
+    "options": [
+      "defineProps",
+      "defineEmits",
+      "defineModel",
+      "defineExpose"
+    ],
+    "correctIndex": 2,
+    "explanation": "defineModel возвращает ref, синхронизированный со значением v-model родителя. Присваивание ему испускает соответствующее событие update без рукописных props и emits.",
+    "docUrl": "https://vuejs.org/guide/components/v-model.html",
+    "topics": [
+      "v-model",
+      "composition-api",
+      "sfc"
+    ]
+  },
+  {
+    "id": 316,
+    "type": "theoretical",
+    "question": "В цепочке v-if / v-else-if / v-else что происходит, когда первое условие истинно?",
+    "options": [
+      "Рендерится каждая ветвь с истинным условием",
+      "Рендерится только ветвь v-else",
+      "Vue выбрасывает ошибку, поскольку условия соседей не связаны",
+      "Остальные ветви пропускаются, даже если их условия истинны"
+    ],
+    "correctIndex": 3,
+    "explanation": "Цепочка оценивается по порядку, и побеждает первая истинная ветвь. Условия более поздних ветвей не оцениваются для рендеринга после совпадения более ранней ветви.",
+    "docUrl": "https://vuejs.org/guide/essentials/conditional.html",
+    "topics": [
+      "v-if",
+      "directives"
+    ]
+  },
+  {
+    "id": 317,
+    "type": "theoretical",
+    "question": "По чему итерируется v-for=\"n in 3\"?",
+    "options": [
+      "По числам 1, 2 и 3",
+      "По индексам 0, 1 и 2",
+      "По трём значениям undefined",
+      "По символам строки \"3\""
+    ],
+    "correctIndex": 0,
+    "explanation": "Числовой диапазон в v-for начинается с 1. Поэтому v-for=\"n in 3\" присваивает n значения 1, затем 2, затем 3.",
+    "docUrl": "https://vuejs.org/guide/essentials/list.html",
+    "topics": [
+      "v-for",
+      "templates"
+    ]
+  },
+  {
+    "id": 318,
+    "type": "theoretical",
+    "question": "Что меняет модификатор события .self в обработчике клика?",
+    "options": [
+      "Он предотвращает действие по умолчанию, не останавливая распространение",
+      "Он запускает обработчик только когда целью события является сам элемент",
+      "Он регистрирует обработчик на экземпляре компонента вместо этого",
+      "Он заставляет обработчик выполняться на фазе захвата"
+    ],
+    "correctIndex": 1,
+    "explanation": "Без .self обработчик также срабатывает на клики, всплывающие от потомков. С .self он игнорируется, если event.target не является элементом, к которому привязан обработчик.",
+    "docUrl": "https://vuejs.org/guide/essentials/event-handling.html",
+    "topics": [
+      "event-handling",
+      "directives"
+    ]
+  },
+  {
+    "id": 319,
+    "type": "theoretical",
+    "question": "Как Vue рендерит :style=\"{ fontSize: size + \"px\" }\" при size = 12?",
+    "options": [
+      "Он записывает буквальный атрибут fontSize, который браузеры игнорируют",
+      "Он преобразует значение через toString и отбрасывает суффикс px",
+      "Он устанавливает стилевое свойство fontSize в camelCase, применяемое как font-size: 12px в DOM",
+      "Он работает только для свойств, уже записанных в kebab-case"
+    ],
+    "correctIndex": 2,
+    "explanation": "Ключи объекта стилей могут быть в camelCase; Vue применяет их как стилевые свойства. fontSize становится CSS-свойством font-size с заданным значением.",
+    "docUrl": "https://vuejs.org/guide/essentials/class-and-style.html",
+    "topics": [
+      "class-style-binding",
+      "templates"
+    ]
+  },
+  {
+    "id": 320,
+    "type": "theoretical",
+    "question": "При <select multiple v-model=\"picked\"> значение какой формы хранит picked?",
+    "options": [
+      "Одну строку со всеми выборами, соединёнными запятыми",
+      "Объект, отображающий каждое значение option в boolean",
+      "Индекс последнего выбранного option",
+      "Массив значений выбранных option"
+    ],
+    "correctIndex": 3,
+    "explanation": "Множественный select привязывает массив. Каждый элемент — это значение одного выбранного option с применением правил true-value/false-value, когда они присутствуют.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "forms",
+      "v-model"
+    ]
+  },
+  {
+    "id": 321,
+    "type": "theoretical",
+    "question": "Что меняет prop defer у Teleport?",
+    "options": [
+      "Он откладывает разрешение цели до момента после монтирования родительского компонента",
+      "Он скрывает телепортированное содержимое до срабатывания таймера",
+      "Он рендерит содержимое на месте только во время SSR",
+      "Он создаёт вторую копию содержимого в цели"
+    ],
+    "correctIndex": 0,
+    "explanation": "Без defer Teleport разрешает цель во время монтирования. С defer разрешение ждёт, пока окружающий компонент не смонтируется, что помогает, когда цель рендерит этот компонент.",
+    "docUrl": "https://vuejs.org/guide/built-ins/teleport.html",
+    "topics": [
+      "teleport",
+      "components"
+    ]
+  },
+  {
+    "id": 322,
+    "type": "theoretical",
+    "question": "Как ведёт себя вложенный Suspense внутри слота по умолчанию внешнего Suspense?",
+    "options": [
+      "Он игнорируется до разрешения внешней границы",
+      "Он образует собственную границу, показывая собственный fallback, пока внешнее содержимое уже видно",
+      "Он заменяет внешний fallback везде на странице",
+      "Его можно использовать только на сервере"
+    ],
+    "correctIndex": 1,
+    "explanation": "Каждый Suspense — это независимая асинхронная граница. Вложенный может показывать свой fallback внутри уже раскрытого внешнего содержимого, не блокируя внешнюю границу снова.",
+    "docUrl": "https://vuejs.org/guide/built-ins/suspense.html",
+    "topics": [
+      "suspense",
+      "components"
+    ]
+  },
+  {
+    "id": 323,
+    "type": "theoretical",
+    "question": "Что делает prop max у KeepAlive, когда кэш превышает его?",
+    "options": [
+      "Он выбрасывает ошибку и отключает кэширование",
+      "Он прекращает рендеринг вновь активированных компонентов",
+      "Он вытесняет наименее недавно использованный закэшированный компонент",
+      "Он дублирует новейший компонент в кэше"
+    ],
+    "correctIndex": 2,
+    "explanation": "max ограничивает число экземпляров компонентов, которые KeepAlive сохраняет. При превышении лимита наименее недавно использованная запись вытесняется и при следующем появлении смонтируется заново.",
+    "docUrl": "https://vuejs.org/guide/built-ins/keep-alive.html",
+    "topics": [
+      "keep-alive",
+      "components"
+    ]
+  },
+  {
+    "id": 324,
+    "type": "theoretical",
+    "question": "При <Transition mode=\"in-out\"> как старый и новый элементы анимируются при замене?",
+    "options": [
+      "Оба входят и уходят одновременно, как в режиме по умолчанию",
+      "Старый элемент уходит, затем задержка, затем новый элемент входит",
+      "Ни один элемент не анимируется; mode влияет только на имена CSS-классов",
+      "Новый элемент входит первым, и только затем уходит старый элемент"
+    ],
+    "correctIndex": 3,
+    "explanation": "in-out обращает порядок по умолчанию. Входящий элемент сначала проходит свою анимацию входа, и уходящий элемент уходит только после её завершения.",
+    "docUrl": "https://vuejs.org/guide/built-ins/transition.html",
+    "topics": [
+      "transitions",
+      "components"
+    ]
+  },
+  {
+    "id": 325,
+    "type": "theoretical",
+    "question": "В пользовательской директиве, используемой как v-drag.right=\"data\", где можно прочитать модификатор right?",
+    "options": [
+      "binding.modifiers.right внутри хуков директивы",
+      "el.modifiers.right на элементе DOM",
+      "binding.arg как строка \"right\"",
+      "Имя директивы переписывается в v-drag-right"
+    ],
+    "correctIndex": 0,
+    "explanation": "Модификаторы после точки собираются в binding.modifiers в виде карты имя-в-boolean. Аргумент после двоеточия вместо этого появлялся бы как binding.arg.",
+    "docUrl": "https://vuejs.org/guide/reusability/custom-directives.html",
+    "topics": [
+      "custom-directives",
+      "directives"
+    ]
+  },
+  {
+    "id": 326,
+    "type": "theoretical",
+    "question": "Что app.mixin(mixinObject) добавляет приложению Vue?",
+    "options": [
+      "Миксин, применяемый только к экземпляру корневого компонента",
+      "Глобальные опции миксина, объединяемые с каждым компонентом по тем же правилам слияния",
+      "CSS-сброс, вставляемый в каждый однофайловый компонент",
+      "Замену глобального реестра компонентов"
+    ],
+    "correctIndex": 1,
+    "explanation": "Глобальный миксин объединяется с каждым компонентом, созданным приложением. Его хуки и опции следуют обычной стратегии слияния миксинов, при этом глобальные хуки выполняются раньше локальных.",
+    "docUrl": "https://vuejs.org/api/options-composition.html",
+    "topics": [
+      "mixins",
+      "options-api"
+    ]
+  },
+  {
+    "id": 327,
+    "type": "theoretical",
+    "question": "Что случилось с опцией filters при переходе от Vue 2 к Options API в Vue 3?",
+    "options": [
+      "Она сохранилась, но переехала в опцию data",
+      "Она стала способом форматирования значений в шаблоне по умолчанию",
+      "Она была удалена, поэтому форматирование следует делать методами или вычисляемыми свойствами",
+      "Теперь она работает только для пайпов внутри выражений с двойными фигурными скобками"
+    ],
+    "correctIndex": 2,
+    "explanation": "Vue 3 полностью удалил filters. Рекомендуемые замены — обычные методы или вычисляемые свойства, вызываемые из выражения шаблона.",
+    "docUrl": "https://vuejs.org/api/options-composition.html",
+    "topics": [
+      "options-api",
+      "templates"
+    ]
+  },
+  {
+    "id": 328,
+    "type": "theoretical",
+    "question": "Функция setup() использует top-level await для загрузки данных. Что должно обеспечивать её использование?",
+    "options": [
+      "Родителя с v-model, привязанным к результату",
+      "Обёртку KeepAlive, чтобы промис кэшировался",
+      "Глобальный миксин, автоматически разрешающий промисы",
+      "Предка-границу Suspense для обработки ожидающего асинхронного setup"
+    ],
+    "correctIndex": 3,
+    "explanation": "Асинхронный setup делает компонент асинхронной зависимостью. Он должен находиться внутри Suspense, который рендерит fallback до разрешения промиса setup.",
+    "docUrl": "https://vuejs.org/guide/built-ins/suspense.html",
+    "topics": [
+      "composition-api",
+      "suspense"
+    ]
+  },
+  {
+    "id": 329,
+    "type": "theoretical",
+    "question": "В SFC с <style module> как шаблон ссылается на класс с именем title?",
+    "options": [
+      "Через $style.title из карты классов CSS-модуля",
+      "Записывая сгенерированное хешированное имя класса вручную",
+      "Через prop с именем titleStyle, переданный родителем",
+      "Только повторяя обычное имя класса, поскольку модули игнорируются"
+    ],
+    "correctIndex": 0,
+    "explanation": "Блок стилей с атрибутом module обрабатывается как CSS-модуль. Vue предоставляет сгенерированную карту имён классов шаблону как $style.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/sfc.html",
+    "topics": [
+      "sfc",
+      "class-style-binding"
+    ]
+  },
+  {
+    "id": 330,
+    "type": "theoretical",
+    "question": "Чем становится каждое свойство, возвращаемое toRefs(reactiveObject)?",
+    "options": [
+      "Обычным снимком значения, скопированным в момент вызова",
+      "Ref, остающимся связанным с исходным реактивным свойством",
+      "Readonly-прокси всего объекта",
+      "Вычисляемым свойством без сеттера"
+    ],
+    "correctIndex": 1,
+    "explanation": "toRefs преобразует каждое перечисляемое свойство в ref, привязанный к источнику. Чтение или запись в ref читает или пишет свойство реактивного объекта.",
+    "docUrl": "https://vuejs.org/api/reactivity-utilities.html",
+    "topics": [
+      "toRefs",
+      "reactive"
+    ]
+  },
+  {
+    "id": 331,
+    "type": "theoretical",
+    "question": "Если const ro = readonly({ nested: { n: 1 } }), что происходит при ro.nested.n = 2?",
+    "options": [
+      "Защищён только корневой объект, поэтому вложенная запись успешно проходит",
+      "Создаётся совершенно новая записываемая копия nested",
+      "Вложенный объект также readonly, поэтому запись предупреждается и игнорируется",
+      "Присваивание разворачивает nested в обычный реактивный объект"
+    ],
+    "correctIndex": 2,
+    "explanation": "readonly() по умолчанию глубокий: вложенные объекты, читаемые через прокси, тоже readonly. shallowReadonly — вариант, защищающий только корневой уровень.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "readonly",
+      "reactive"
+    ]
+  },
+  {
+    "id": 332,
+    "type": "theoretical",
+    "question": "Как watchEffect(fn, { flush: \"post\" }) меняет момент запуска эффекта?",
+    "options": [
+      "Только на сервере, во время предзагрузки данных SSR",
+      "Перед рендером компонента, как flush \"pre\"",
+      "Один раз при запуске приложения и никогда снова",
+      "После обновлений DOM компонента, вызванных его отслеживаемыми изменениями"
+    ],
+    "correctIndex": 3,
+    "explanation": "Post-flush запускает эффекты после обновлений DOM, что подходит эффектам, которые должны читать обновлённый DOM. Flush pre по умолчанию запускается перед перерендером компонента.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "watchEffect",
+      "watchers"
+    ]
+  },
+  {
+    "id": 333,
+    "type": "theoretical",
+    "question": "Что возвращает вызов nextTick() без колбэка?",
+    "options": [
+      "Промис, который разрешается после сброса текущих реактивных обновлений",
+      "Текущий узел DOM корневого компонента",
+      "Ref, содержащий следующее ожидающее значение",
+      "Немедленно undefined во всех сборках Vue"
+    ],
+    "correctIndex": 0,
+    "explanation": "nextTick возвращает промис, когда колбэк не задан. Ожидание его продолжает работу после завершения запланированных задач и обновлений DOM текущего тика.",
+    "docUrl": "https://vuejs.org/api/general.html",
+    "topics": [
+      "nextTick",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 334,
+    "type": "theoretical",
+    "question": "Зачем писать компонент маршрута как () => import(\"./Settings.vue\") в Vue Router?",
+    "options": [
+      "Это регистрирует компонент глобально в роутере",
+      "Это лениво загружает чанк этого маршрута только при посещении маршрута",
+      "Это делает компонент доступным во время SSR без бандла",
+      "Это преобразует компонент в хранилище Pinia"
+    ],
+    "correctIndex": 1,
+    "explanation": "Динамический импорт в записи маршрута откладывает загрузку кода компонента. Браузер загружает этот чанк при первой навигации, а не в начальном бандле.",
+    "docUrl": "https://router.vuejs.org/guide/",
+    "topics": [
+      "vue-router",
+      "components"
+    ]
+  },
+  {
+    "id": 335,
+    "type": "theoretical",
+    "question": "После деструктуризации хранилища Pinia в setup какой вызов сохраняет реактивность состояния и геттеров в компонентах?",
+    "options": [
+      "const { count } = store, поскольку деструктуризация отслеживается автоматически",
+      "Передача store через toRefs(store) с игнорированием помощников Pinia",
+      "const { count, double } = storeToRefs(store)",
+      "Чтение store.$state непосредственно в шаблоне"
+    ],
+    "correctIndex": 2,
+    "explanation": "Обычная деструктуризация теряет реактивность хранилища. storeToRefs возвращает ref, связанные с состоянием и геттерами, сохраняя обновления после деструктуризации.",
+    "docUrl": "https://pinia.vuejs.org/introduction.html",
+    "topics": [
+      "pinia",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 336,
+    "type": "theoretical",
+    "question": "Какая возможность Vue Devtools специфична для сборок разработки?",
+    "options": [
+      "Профилирование продакшн-бандла для удаления неиспользуемого кода",
+      "Деплой проверяемого приложения на GitHub Pages",
+      "Компиляция SFC в функции рендера в браузере",
+      "Проверка живого дерева компонентов и редактирование состояния компонента в панели"
+    ],
+    "correctIndex": 3,
+    "explanation": "Devtools подключается к dev-хуку рантайма. Он может показывать дерево компонентов с props, data и computed-значениями и позволять разработчикам настраивать состояние при отладке.",
+    "docUrl": "https://devtools.vuejs.org/guide/installation",
+    "topics": [
+      "devtools",
+      "components"
+    ]
+  },
+  {
+    "id": 337,
+    "type": "theoretical",
+    "question": "В Vue Test Utils что делает wrapper.find(\"input\").setValue(\"hi\") на текстовом поле ввода?",
+    "options": [
+      "Устанавливает значение поля и отправляет событие input, чтобы v-model обновился",
+      "Отправляет охватывающую форму и запускает навигацию",
+      "Непосредственно присваивает свойству data компонента с именем hi",
+      "Только меняет узел DOM, не вызывая никакого события"
+    ],
+    "correctIndex": 0,
+    "explanation": "setValue записывает значение элемента и вызывает событие input для текстовых полей. Привязанное через v-model значение поэтому обновляется точно так же, как при реальном вводе.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/testing.html",
+    "topics": [
+      "testing",
+      "forms"
+    ]
+  },
+  {
+    "id": 338,
+    "type": "theoretical",
+    "question": "Для данных SSR, загруженных на сервере, что страница также должна передать клиенту?",
+    "options": [
+      "Исходные файлы сервера, чтобы клиент компилировал те же компоненты",
+      "Загруженное состояние, сериализованное в HTML, чтобы hydration повторно использовал его вместо повторной загрузки",
+      "Только строку запроса маршрута, поскольку состояние восстанавливается из URL",
+      "Ничего, поскольку каждая загрузка автоматически повторяется во время hydration"
+    ],
+    "correctIndex": 1,
+    "explanation": "SSR-приложения встраивают загруженное сервером состояние в документ. Клиент выполняет hydration с этим состоянием, а не загружает те же данные снова, избегая вспышки или несоответствия.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/ssr.html",
+    "topics": [
+      "ssr",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 339,
+    "type": "theoretical",
+    "question": "В Nuxt 3 какой файл создаёт маршрут /users/42?",
+    "options": [
+      "pages/users/42.vue как буквальная числовая страница",
+      "pages/users-id.vue с дефисом, обозначающим параметр",
+      "pages/users/[id].vue с динамическим сегментом в скобках",
+      "server/routes/users.vue как API-эндпоинт"
+    ],
+    "correctIndex": 2,
+    "explanation": "Nuxt использует синтаксис в скобках для динамических сегментов маршрута. pages/users/[id].vue соответствует /users/42, где id доступен как параметр маршрута.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt",
+      "vue-router"
+    ]
+  },
+  {
+    "id": 340,
+    "type": "theoretical",
+    "question": "Какие переменные окружения Vite открывает клиентскому коду через import.meta.env?",
+    "options": [
+      "Каждую переменную из окружения оболочки",
+      "Переменные, хранящиеся в любом файле .env независимо от имени",
+      "Только переменные, на которые ссылается конфигурация роутера",
+      "Только переменные, имена которых начинаются с VITE_"
+    ],
+    "correctIndex": 3,
+    "explanation": "Vite намеренно открывает клиентскому коду только переменные с префиксом. Префиксы, такие как VITE_, не допускают попадание серверных секретов в браузерный бандл.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/tooling.html",
+    "topics": [
+      "vite",
+      "performance"
+    ]
+  },
+  {
+    "id": 341,
+    "type": "theoretical",
+    "question": "Что делает v-memo=\"[expr]\" на поддереве в шаблоне?",
+    "options": [
+      "Пропускает обновление этого поддерева, когда перечисленные зависимости не изменились",
+      "Мемоизирует весь компонент в кэше браузера",
+      "Хранит узлы DOM в localStorage между визитами",
+      "Преобразует поддерево в серверный фрагмент"
+    ],
+    "correctIndex": 0,
+    "explanation": "v-memo сокращает перерендеринг своего поддерева. Когда массив зависимостей не изменился, Vue повторно использует предыдущее дерево vnode этого блока.",
+    "docUrl": "https://vuejs.org/api/built-in-directives.html",
+    "topics": [
+      "performance",
+      "directives"
+    ]
+  },
+  {
+    "id": 342,
+    "type": "theoretical",
+    "question": "Компонент зарегистрирован как UserCard. Какой тег шаблона разрешает его в SFC-шаблоне?",
+    "options": [
+      "Только <UserCard>, поскольку kebab-case никогда не разрешает",
+      "<user-card> разрешением kebab-case в PascalCase, а также <UserCard>",
+      "Только <usercard>, имя регистрации в нижнем регистре",
+      "Ни один; зарегистрированные имена нельзя использовать в шаблонах"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vue разрешает имена компонентов в формах PascalCase и kebab-case. Регистрация UserCard делает и <UserCard>, и <user-card> пригодными для использования в шаблонах.",
+    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html",
+    "topics": [
+      "components",
+      "sfc"
+    ]
+  },
+  {
+    "id": 343,
+    "type": "theoretical",
+    "question": "shallowRef содержит объект, изменяемый на месте. Какой помощник заставляет зависимые эффекты повторно выполниться?",
+    "options": [
+      "Один только nextTick(), без изменения состояния",
+      "toRaw(state.value)",
+      "triggerRef(state)",
+      "markRaw(state.value)"
+    ],
+    "correctIndex": 2,
+    "explanation": "shallowRef не отслеживает вложенные изменения. triggerRef вручную уведомляет эффекты, зависящие от ref, что полезно после изменения на месте.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "reactivity",
+      "ref",
+      "performance"
+    ]
+  },
+  {
+    "id": 344,
+    "type": "theoretical",
+    "question": "Функция-валидатор prop возвращает false для переданного значения. Что происходит в сборке разработки?",
+    "options": [
+      "Значение отклоняется, и prop становится undefined",
+      "Компонент не монтируется, и приложение останавливается",
+      "Vue тихо приводит значение к объявленному типу",
+      "Vue пишет предупреждение, но значение всё равно передаётся дочернему компоненту"
+    ],
+    "correctIndex": 3,
+    "explanation": "Валидаторы — это проверки времени разработки. Возврат false предупреждает разработчика, но Vue не приводит и не блокирует значение.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "props",
+      "devtools"
+    ]
+  },
+  {
+    "id": 345,
+    "type": "theoretical",
+    "question": "Что получает родитель, написав <template v-slot:item=\"slotProps\"> вокруг содержимого слота?",
+    "options": [
+      "Объект props, которые дочерний компонент передаёт этому scoped-слоту",
+      "Сам экземпляр дочернего компонента",
+      "Строку, содержащую разметку fallback-слота",
+      "Элемент DOM, в который рендерится слот"
+    ],
+    "correctIndex": 0,
+    "explanation": "Scoped-слоты — это функции от slot props, поставляемых дочерним компонентом. v-slot:item называет аргумент, который содержимое родителя может деструктурировать и использовать.",
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "topics": [
+      "slots",
+      "props"
+    ]
+  },
+  {
+    "id": 346,
+    "type": "theoretical",
+    "question": "watch(() => state.user.name, cb) отслеживает, какие изменения запускают cb?",
+    "options": [
+      "Любое изменение где-либо в state, поскольку state реактивен",
+      "Изменения свойств, которые читает геттер, здесь state.user и state.user.name",
+      "Только полную замену объекта state",
+      "Никакие изменения, поскольку геттеры не являются допустимыми источниками watch"
+    ],
+    "correctIndex": 1,
+    "explanation": "Источник-геттер отслеживает всё, что он читает во время вычисления. Замена user или изменение его имени повторно запускает геттер и может вызвать колбэк.",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "topics": [
+      "watchers",
+      "reactive"
+    ]
+  },
+  {
+    "id": 347,
+    "type": "theoretical",
+    "question": "Когда onServerPrefetch запускается для компонента в SSR-приложении?",
+    "options": [
+      "В браузере, непосредственно перед сообщением о несоответствиях hydration",
+      "После монтирования клиентского приложения, чтобы прогреть его кэш",
+      "На сервере, где асинхронная работа может завершиться до отправки HTML",
+      "Только при вытеснении кэша KeepAlive"
+    ],
+    "correctIndex": 2,
+    "explanation": "onServerPrefetch позволяет компоненту выполнять асинхронную загрузку данных во время SSR. Рендеринг ждёт эти промисы, поэтому компоненты могут включать дождавшиеся данные.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/ssr.html",
+    "topics": [
+      "lifecycle",
+      "ssr"
+    ]
+  },
+  {
+    "id": 348,
+    "type": "theoretical",
+    "question": "Какая операция над массивом ref в реактивном состоянии запускает перерендер v-for по нему?",
+    "options": [
+      "Изменение отсоединённой обычной копии массива",
+      "Прямая сортировка узлов DOM через appendChild",
+      "Чтение длины массива в консоли",
+      "Вызов list.push(newItem) на реактивном массиве"
+    ],
+    "correctIndex": 3,
+    "explanation": "Методы изменения массива перехватываются реактивным прокси. Поэтому push уведомляет эффекты, такие как рендер v-for, прочитавшие массив.",
+    "docUrl": "https://vuejs.org/guide/essentials/list.html",
+    "topics": [
+      "v-for",
+      "reactive"
+    ]
+  },
+  {
+    "id": 349,
+    "type": "theoretical",
+    "question": "Что делает модификатор .trim на текстовом поле с v-model?",
+    "options": [
+      "Обрезает окружающие пробелы связанного значения при вводе",
+      "Удаляет все пробелы внутри значения, включая пробелы между словами",
+      "Обрезает имя компонента в Devtools",
+      "Проверяет, что значение не начинается с цифр"
+    ],
+    "correctIndex": 0,
+    "explanation": "Модификатор .trim при синхронизации поля удаляет начальные и конечные пробелы. Внутренние пробелы между словами сохраняются.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "forms",
+      "v-model"
+    ]
+  },
+  {
+    "id": 350,
+    "type": "theoretical",
+    "question": "У чекбокса есть v-model=\"agree\" true-value=\"yes\" false-value=\"no\". Когда он отмечен, что хранит agree?",
+    "options": [
+      "Логическое true",
+      "Строку \"yes\"",
+      "Значение атрибута name чекбокса",
+      "Массив, содержащий \"yes\""
+    ],
+    "correctIndex": 1,
+    "explanation": "true-value и false-value заменяют значения по умолчанию. Отметка чекбокса присваивает \"yes\", а снятие отметки присваивает \"no\".",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "v-model",
+      "forms"
+    ]
+  },
+  {
+    "id": 351,
+    "type": "practical",
+    "question": "Родитель рендерит <Child id=\"card\" title=\"Hello\" />, Child объявляет только prop title, а его корневой шаблон — <p>Hi</p>. Какой DOM создаёт дочерний компонент?",
+    "options": [
+      "<p id=\"card\" title=\"Hello\">Hi</p>",
+      "<p title=\"Hello\">Hi</p>",
+      "<p id=\"card\">Hi</p>",
+      "<div id=\"card\"><p>Hi</p></div>"
+    ],
+    "correctIndex": 2,
+    "explanation": "title потребляется как объявленный prop и не рендерится как атрибут. Необъявленный id проваливается к единственному корневому элементу.",
+    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html",
+    "topics": [
+      "components",
+      "props"
+    ]
+  },
+  {
+    "id": 352,
+    "type": "practical",
+    "question": "Какой текст показывает этот абзац?\n\n```\n<script setup>\nconst html = \"<b>Bold</b>\"\n</script>\n<template><p v-text=\"html\">fallback</p></template>\n```",
+    "options": [
+      "Bold, отрендеренный с жирной разметкой",
+      "Только fallback-текст",
+      "Ничего, поскольку v-text очищает элемент",
+      "Буквальный текст <b>Bold</b>"
+    ],
+    "correctIndex": 3,
+    "explanation": "v-text присваивает textContent, поэтому символы разметки показываются буквально. Исходное fallback-содержимое заменяется значением как текстом.",
+    "docUrl": "https://vuejs.org/guide/essentials/template-syntax.html",
+    "topics": [
+      "templates",
+      "directives"
+    ]
+  },
+  {
+    "id": 353,
+    "type": "practical",
+    "question": "Что отрендерено?\n\n```\n<script setup>\nconst n = 7\n</script>\n<template><p v-pre>{{ n }}</p></template>\n```",
+    "options": [
+      "{{ n }}",
+      "7",
+      "undefined",
+      "Пустой абзац"
+    ],
+    "correctIndex": 0,
+    "explanation": "v-pre предотвращает компиляцию поддерева элемента. Двойные фигурные скобки трактуются как обычный текст, поэтому показывается буквальное {{ n }}.",
+    "docUrl": "https://vuejs.org/api/built-in-directives.html",
+    "topics": [
+      "directives",
+      "templates"
+    ]
+  },
+  {
+    "id": 354,
+    "type": "practical",
+    "question": "Что отрендерено после присваивания?\n\n```\n<script setup>\nimport { reactive, computed } from \"vue\"\nconst state = reactive({ count: 2 })\nconst doubled = computed(() => state.count * 2)\nstate.count = 4\n</script>\n<template><p>{{ doubled }}</p></template>\n```",
+    "options": [
+      "4",
+      "8",
+      "2",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Computed прочитал state.count, поэтому зависит от этого свойства. Установка count в 4 инвалидирует его, и следующее чтение вычисляет 8.",
+    "docUrl": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html",
+    "topics": [
+      "reactivity",
+      "computed"
+    ]
+  },
+  {
+    "id": 355,
+    "type": "practical",
+    "question": "Что отрендерено после замены?\n\n```\n<script setup>\nimport { shallowRef } from \"vue\"\nconst s = shallowRef({ n: 1 })\ns.value = { n: 9 }\n</script>\n<template><p>{{ s.n }}</p></template>\n```",
+    "options": [
+      "1",
+      "undefined",
+      "9",
+      "Ошибка в консоли"
+    ],
+    "correctIndex": 2,
+    "explanation": "shallowRef отслеживает саму замену .value. Присваивание нового объекта запускает зависимые, и шаблон разворачивает ref для чтения n как 9.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "ref",
+      "performance"
+    ]
+  },
+  {
+    "id": 356,
+    "type": "practical",
+    "question": "Что пишется в лог?\n\n```\n<script setup>\nimport { reactive } from \"vue\"\nconst target = { n: 1 }\nconst a = reactive(target)\nconst b = reactive(target)\nconsole.log(a === b)\n</script>\n```",
+    "options": [
+      "false, поскольку каждый вызов оборачивает отдельно",
+      "undefined, поскольку прокси нельзя сравнивать",
+      "true только в сборках разработки",
+      "true, поскольку Vue кэширует один прокси на целевой объект"
+    ],
+    "correctIndex": 3,
+    "explanation": "Vue кэширует прокси, созданный для целевого объекта. Повторный вызов reactive() с той же целью возвращает точно тот же закэшированный прокси.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "reactive",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 357,
+    "type": "practical",
+    "question": "Что отрендерено после присваивания?\n\n```\n<script setup>\nimport { ref, computed } from \"vue\"\nconst n = ref(2)\nconst d = computed({ get: () => n.value * 10, set: (v) => { n.value = v - 1 } })\nd.value = 10\n</script>\n<template><p>{{ n }}</p></template>\n```",
+    "options": [
+      "9",
+      "10",
+      "100",
+      "2"
+    ],
+    "correctIndex": 0,
+    "explanation": "Присваивание записываемому computed вызывает его сеттер с 10. Сеттер сохраняет v - 1, поэтому n становится 9.",
+    "docUrl": "https://vuejs.org/guide/essentials/computed.html",
+    "topics": [
+      "computed",
+      "ref"
+    ]
+  },
+  {
+    "id": 358,
+    "type": "practical",
+    "question": "Что пишется в лог?\n\n```\n<script setup>\nimport { reactive, watch } from \"vue\"\nconst s = reactive({ count: 2 })\nwatch(() => s.count, (now, before) => console.log(now, before))\ns.count = 5\n</script>\n```",
+    "options": [
+      "2 5",
+      "5 2",
+      "5 5",
+      "Ничего не пишется в лог"
+    ],
+    "correctIndex": 1,
+    "explanation": "Источник-геттер повторно вычисляется после изменения count. Колбэк получает новое значение 5 и предыдущее значение 2.",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "topics": [
+      "watchers",
+      "reactive"
+    ]
+  },
+  {
+    "id": 359,
+    "type": "practical",
+    "question": "Когда show установлено в false, что пишется в лог по порядку?\n\n```\n<script setup>\nimport { ref, onBeforeUnmount, onUnmounted } from \"vue\"\nconst show = ref(true)\nonBeforeUnmount(() => console.log(\"before\"))\nonUnmounted(() => console.log(\"unmounted\"))\n</script>\n<template><Child v-if=\"show\" /></template>\n```",
+    "options": [
+      "unmounted, before",
+      "только before",
+      "before, unmounted",
+      "только unmounted"
+    ],
+    "correctIndex": 2,
+    "explanation": "onBeforeUnmount запускается, пока экземпляр ещё существует, перед разборкой. Затем onUnmounted запускается после удаления компонента.",
+    "docUrl": "https://vuejs.org/guide/essentials/lifecycle.html",
+    "topics": [
+      "lifecycle",
+      "v-if"
+    ]
+  },
+  {
+    "id": 360,
+    "type": "practical",
+    "question": "Дочерний компонент получает max-count=\"4\" и объявляет maxCount как Number. Что рендерит {{ maxCount }}?",
+    "options": [
+      "\"4\" как пустой рендер",
+      "undefined, поскольку имена не совпадают",
+      "Ошибка валидации prop останавливает рендер",
+      "\"4\""
+    ],
+    "correctIndex": 3,
+    "explanation": "Статические атрибуты приходят как строки, и kebab-case max-count отображается на prop maxCount в camelCase. Поэтому шаблон рендерит 4.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "props",
+      "components"
+    ]
+  },
+  {
+    "id": 361,
+    "type": "practical",
+    "question": "Какое значение содержит привязка title родителя после испускания дочерним компонентом?\n\n```\n<script setup>\nconst title = defineModel(\"title\")\ntitle.value = \"New\"\n</script>\n<template><p>child</p></template>\n```",
+    "options": [
+      "\"New\" через событие update:title",
+      "\"Old\", поскольку модели доступны только для чтения",
+      "undefined, поскольку именованные модели используют слот",
+      "true, значение чекбокса по умолчанию"
+    ],
+    "correctIndex": 0,
+    "explanation": "defineModel(\"title\") создаёт записываемый ref для prop title. Присваивание ему испускает update:title, поэтому привязка v-model:title родителя получает \"New\".",
+    "docUrl": "https://vuejs.org/guide/components/v-model.html",
+    "topics": [
+      "emits",
+      "v-model"
+    ]
+  },
+  {
+    "id": 362,
+    "type": "practical",
+    "question": "Родитель пишет <Card><template #header><h2>Top</h2></template><p>Body</p></Card>. Что рендерит Card при <slot name=\"header\">H</slot><slot>B</slot>?",
+    "options": [
+      "HBody, поскольку именованные шаблоны игнорируются",
+      "TopBody, с шаблоном header в именованном слоте",
+      "BodyTop, поскольку содержимое по умолчанию рендерится первым",
+      "Только Top, поскольку именованные слоты заменяют слот по умолчанию"
+    ],
+    "correctIndex": 1,
+    "explanation": "Шаблон #header заполняет слот с именем header, заменяя его fallback H. Непосредственное содержимое Body заполняет слот по умолчанию после него.",
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "topics": [
+      "slots",
+      "components"
+    ]
+  },
+  {
+    "id": 363,
+    "type": "practical",
+    "question": "Родитель предоставляет ref count, а потомок делает inject и выполняет count.value++. Родитель изначально рендерил 0. Что родитель рендерит теперь?",
+    "options": [
+      "0, поскольку инжектированные ref — это копии",
+      "undefined, поскольку provide не может хранить ref",
+      "1, поскольку был предоставлен тот же объект ref",
+      "2, поскольку применяются и provide, и инкремент"
+    ],
+    "correctIndex": 2,
+    "explanation": "provide хранит переданный точный объект ref. Изменение его .value в потомке поэтому обновляет всех потребителей этого ref, включая родителя.",
+    "docUrl": "https://vuejs.org/guide/components/provide-inject.html",
+    "topics": [
+      "provide-inject",
+      "ref"
+    ]
+  },
+  {
+    "id": 364,
+    "type": "practical",
+    "question": "Что отрендерено после установки n.value в 4?\n\n```\n<script setup>\nimport { ref, computed, toValue } from \"vue\"\nfunction useDouble(source) { return computed(() => toValue(source) * 2) }\nconst n = ref(3)\nconst d = useDouble(n)\nn.value = 4\n</script>\n<template><p>{{ d }}</p></template>\n```",
+    "options": [
+      "3",
+      "6",
+      "4",
+      "8"
+    ],
+    "correctIndex": 3,
+    "explanation": "toValue разворачивает переданный ref внутри геттера computed. Поэтому computed зависит от n и после присваивания пересчитывается в 8.",
+    "docUrl": "https://vuejs.org/guide/reusability/composables.html",
+    "topics": [
+      "composables",
+      "computed"
+    ]
+  },
+  {
+    "id": 365,
+    "type": "practical",
+    "question": "Родитель рендерит <Counter v-model=\"total\" /> с total, начинающимся с 1, и дочерний компонент при клике один раз увеличивает своё значение defineModel. Что родитель рендерит после клика?",
+    "options": [
+      "2",
+      "1",
+      "0",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ref из defineModel синхронизированы с привязкой родителя. Увеличение модели дочернего компонента испускает update:modelValue, поэтому total в родителе становится 2.",
+    "docUrl": "https://vuejs.org/guide/components/v-model.html",
+    "topics": [
+      "v-model",
+      "emits"
+    ]
+  },
+  {
+    "id": 366,
+    "type": "practical",
+    "question": "Что отрендерено?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst score = ref(85)\n</script>\n<template><p v-if=\"score >= 90\">Gold</p><p v-else-if=\"score >= 70\">Silver</p><p v-else>Bronze</p></template>\n```",
+    "options": [
+      "Gold",
+      "Silver",
+      "Bronze",
+      "Gold и Silver"
+    ],
+    "correctIndex": 1,
+    "explanation": "Первое условие ложно, а условие v-else-if истинно. Рендерится только ветвь Silver.",
+    "docUrl": "https://vuejs.org/guide/essentials/conditional.html",
+    "topics": [
+      "v-if",
+      "directives"
+    ]
+  },
+  {
+    "id": 367,
+    "type": "practical",
+    "question": "Какой текст отрендерен?\n\n```\n<script setup>\n</script>\n<template><span v-for=\"n in 3\" :key=\"n\">{{ n }}</span></template>\n```",
+    "options": [
+      "012",
+      "333",
+      "123",
+      "Ошибка, диапазонам нужен массив"
+    ],
+    "correctIndex": 2,
+    "explanation": "Числовые диапазоны в v-for начинаются с 1. Итерация по 3 даёт алиасы 1, 2 и 3, отрендеренные по порядку.",
+    "docUrl": "https://vuejs.org/guide/essentials/list.html",
+    "topics": [
+      "v-for",
+      "templates"
+    ]
+  },
+  {
+    "id": 368,
+    "type": "practical",
+    "question": "После клика по внутреннему span что отрендерено?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><div @click.self=\"n++\"><span>inner</span></div><p>{{ n }}</p></template>\n```",
+    "options": [
+      "1",
+      "2",
+      "undefined",
+      "0"
+    ],
+    "correctIndex": 3,
+    "explanation": "Модификатор .self игнорирует события, целью которых является потомок. Клик по span всплывает через div, но не запускает его обработчик.",
+    "docUrl": "https://vuejs.org/guide/essentials/event-handling.html",
+    "topics": [
+      "event-handling",
+      "directives"
+    ]
+  },
+  {
+    "id": 369,
+    "type": "practical",
+    "question": "Какой инлайн-стиль отрендерен?\n\n```\n<script setup>\nconst size = \"14px\"\n</script>\n<template><div :style=\"{ fontSize: size }\">x</div></template>\n```",
+    "options": [
+      "font-size: 14px",
+      "fontSize: 14px как атрибут",
+      "font-size: size",
+      "Нет стиля, строки — недопустимые значения"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ключи стилей в camelCase применяются как CSS-свойства. Поэтому fontSize рендерится как инлайн-стиль font-size со значением 14px.",
+    "docUrl": "https://vuejs.org/guide/essentials/class-and-style.html",
+    "topics": [
+      "class-style-binding",
+      "templates"
+    ]
+  },
+  {
+    "id": 370,
+    "type": "practical",
+    "question": "Что содержит picked до любого взаимодействия пользователя?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst picked = ref([\"b\"])\n</script>\n<template><select multiple v-model=\"picked\"><option value=\"a\">A</option><option value=\"b\">B</option></select></template>\n```",
+    "options": [
+      "\"b\", одна строка",
+      "[\"b\"], массив выбранных значений",
+      "2, индекс option",
+      "true, значение чекбокса по умолчанию"
+    ],
+    "correctIndex": 1,
+    "explanation": "Множественный select всегда привязывает массив выбранных значений option. Начальный массив [\"b\"] выбирает option со значением b.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "forms",
+      "v-model"
+    ]
+  },
+  {
+    "id": 371,
+    "type": "practical",
+    "question": "Два Teleport оба нацелены на body, один содержит First, а другой Second, в этом порядке в шаблоне. В каком порядке они появляются в конце body?",
+    "options": [
+      "Second, затем First",
+      "Чередуясь со своими логическими родителями",
+      "First, затем Second",
+      "Сохраняется только второй teleport"
+    ],
+    "correctIndex": 2,
+    "explanation": "Телепортированные узлы добавляются к цели в порядке рендеринга компонентов Teleport. Несколько teleport к одной цели поэтому сохраняют порядок шаблона.",
+    "docUrl": "https://vuejs.org/guide/built-ins/teleport.html",
+    "topics": [
+      "teleport",
+      "components"
+    ]
+  },
+  {
+    "id": 372,
+    "type": "practical",
+    "question": "Внешнее содержимое разрешилось, но вложенный внутренний асинхронный потомок Suspense всё ещё ожидается. Что показано?",
+    "options": [
+      "Внешний fallback заменяет всю страницу",
+      "Внешнее содержимое плюс fallback внутреннего Suspense там, где находится потомок",
+      "Пустая страница до разрешения внутреннего потомка",
+      "Внутренний потомок, отрендеренный без его данных"
+    ],
+    "correctIndex": 1,
+    "explanation": "Вложенная граница независима от внешней. Внешнее содержимое остаётся видимым, пока внутренний fallback занимает место ожидающего потомка.",
+    "docUrl": "https://vuejs.org/guide/built-ins/suspense.html",
+    "topics": [
+      "suspense",
+      "components"
+    ]
+  },
+  {
+    "id": 373,
+    "type": "practical",
+    "question": "При <KeepAlive :max=\"1\"> TabA увеличивает локальный счётчик до 5, пользователь переключается на TabB, затем обратно на TabA. Какой счётчик показывает TabA?",
+    "options": [
+      "0, поскольку кэширование TabB вытеснило TabA при max=1",
+      "5, поскольку KeepAlive кэширует навсегда",
+      "NaN, поскольку локальное состояние теряется глобально",
+      "undefined, поскольку TabA не зарегистрирован"
+    ],
+    "correctIndex": 0,
+    "explanation": "max=1 сохраняет только самый свежий закэшированный компонент. Кэширование TabB вытесняет TabA, поэтому возврат к TabA монтирует свежий экземпляр с его начальным счётчиком.",
+    "docUrl": "https://vuejs.org/guide/built-ins/keep-alive.html",
+    "topics": [
+      "keep-alive",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 374,
+    "type": "practical",
+    "question": "При <Transition mode=\"in-out\">, меняющем элементы через v-if, какая анимация выполняется первой?",
+    "options": [
+      "Старый элемент уходит, затем новый входит",
+      "Обе анимации пропускаются",
+      "Старый элемент снова входит перед уходом",
+      "Новый элемент входит, затем старый элемент уходит"
+    ],
+    "correctIndex": 3,
+    "explanation": "in-out откладывает уход до завершения входа. Поэтому входящий элемент анимируется в видимость раньше, чем уходящий элемент начнёт уходить.",
+    "docUrl": "https://vuejs.org/guide/built-ins/transition.html",
+    "topics": [
+      "transitions",
+      "v-if"
+    ]
+  },
+  {
+    "id": 375,
+    "type": "practical",
+    "question": "Что пишется в лог при монтировании?\n\n```\n<script setup>\nconst vMark = { mounted: (el, binding) => console.log(String(binding.modifiers.right)) }\n</script>\n<template><p v-mark.right>x</p></template>\n```",
+    "options": [
+      "\"right\"",
+      "undefined",
+      "true",
+      "\"x\""
+    ],
+    "correctIndex": 2,
+    "explanation": "Модификаторы собираются как булевы флаги в binding.modifiers. Модификатор .right присутствует, поэтому modifiers.right равен true.",
+    "docUrl": "https://vuejs.org/guide/reusability/custom-directives.html",
+    "topics": [
+      "custom-directives",
+      "directives"
+    ]
+  },
+  {
+    "id": 376,
+    "type": "practical",
+    "question": "Что отрендерено, когда два миксина оба определяют data x?\n\n```\n<script>\nconst a = { data: () => ({ x: 10 }) }\nconst b = { data: () => ({ x: 20 }) }\nexport default { mixins: [a, b], template: \"{{ x }}\" }\n</script>\n```",
+    "options": [
+      "10",
+      "undefined",
+      "30",
+      "20"
+    ],
+    "correctIndex": 3,
+    "explanation": "Опции data миксинов объединяются по порядку, при этом более поздние миксины переопределяют более ранние для того же ключа. Поэтому второй миксин предоставляет x как 20.",
+    "docUrl": "https://vuejs.org/api/options-composition.html",
+    "topics": [
+      "mixins",
+      "options-api"
+    ]
+  },
+  {
+    "id": 377,
+    "type": "practical",
+    "question": "Что отрендерено после монтирования?\n\n```\n<script>\nexport default {\n  data() { return { n: 0 } },\n  methods: { add() { this.n++ } },\n  mounted() { const add = this.add; add() }\n}\n</script>\n<template>{{ n }}</template>\n```",
+    "options": [
+      "1",
+      "0",
+      "undefined",
+      "Ошибка о том, что this не определён"
+    ],
+    "correctIndex": 0,
+    "explanation": "Методы Options API привязаны к экземпляру компонента. Отделение метода в переменную сохраняет работу this, поэтому add() увеличивает n до 1.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "options-api",
+      "components"
+    ]
+  },
+  {
+    "id": 378,
+    "type": "practical",
+    "question": "Что показано, пока асинхронный setup ожидается?\n\n```\n<script setup>\nconst user = await fetch(\"/api/user\").then((r) => r.json())\n</script>\n<template><p>{{ user.name }}</p></template>\n```",
+    "options": [
+      "Имя пользователя из частичного JSON",
+      "Fallback Suspense, определённый предком-границей",
+      "Пустой абзац",
+      "Сам вызов fetch, отрендеренный как текст"
+    ],
+    "correctIndex": 1,
+    "explanation": "Top-level await делает setup асинхронным, поэтому компонент — зависимость Suspense. Предки показывают свой fallback до разрешения промиса setup.",
+    "docUrl": "https://vuejs.org/guide/built-ins/suspense.html",
+    "topics": [
+      "composition-api",
+      "suspense"
+    ]
+  },
+  {
+    "id": 379,
+    "type": "practical",
+    "question": "У SFC есть <style module>.title { color: red; }</style>, и шаблон использует :class=\"$style.title\". Какой класс получает элемент?",
+    "options": [
+      "Всегда буквальный класс \"title\"",
+      "Точный класс \"module-title\"",
+      "Сгенерированное имя scoped-класса, сопоставленное с title",
+      "Никакого класса, поскольку модули работают только в обычном скрипте"
+    ],
+    "correctIndex": 2,
+    "explanation": "CSS-модули хешируют имена классов во избежание коллизий. $style.title ищет сгенерированное имя для класса title, определённого в модуле.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/sfc.html",
+    "topics": [
+      "sfc",
+      "class-style-binding"
+    ]
+  },
+  {
+    "id": 380,
+    "type": "practical",
+    "question": "Что отрендерено?\n\n```\n<script setup>\nimport { reactive, toRefs } from \"vue\"\nconst state = reactive({ n: 1 })\nconst { n } = toRefs(state)\nn.value = 6\n</script>\n<template><p>{{ state.n }}</p></template>\n```",
+    "options": [
+      "1",
+      "undefined",
+      "Строка объекта ref",
+      "6"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ref, возвращённый toRefs, пишет насквозь в реактивный источник. Установка n.value в 6 поэтому устанавливает state.n в 6.",
+    "docUrl": "https://vuejs.org/api/reactivity-utilities.html",
+    "topics": [
+      "toRefs",
+      "reactive"
+    ]
+  },
+  {
+    "id": 381,
+    "type": "practical",
+    "question": "Что отрендерено после попытки вложенной записи?\n\n```\n<script setup>\nimport { readonly } from \"vue\"\nconst ro = readonly({ nested: { n: 1 } })\nro.nested.n = 2\n</script>\n<template><p>{{ ro.nested.n }}</p></template>\n```",
+    "options": [
+      "1",
+      "2",
+      "undefined",
+      "NaN"
+    ],
+    "correctIndex": 0,
+    "explanation": "Глубокие readonly-прокси защищают вложенные объекты так же, как корень. Вложенная запись игнорируется в разработке с предупреждением, оставляя 1.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "readonly",
+      "reactive"
+    ]
+  },
+  {
+    "id": 382,
+    "type": "practical",
+    "question": "После изменения n на 1 и сброса DOM что пишет post-flush эффект?\n\n```\n<script setup>\nimport { ref, watchEffect } from \"vue\"\nconst n = ref(0)\nconst el = ref(null)\nwatchEffect(() => { if (el.value) console.log(el.value.textContent) }, { flush: \"post\" })\nn.value = 1\n</script>\n<template><p ref=\"el\">{{ n }}</p></template>\n```",
+    "options": [
+      "Только 0, поскольку post-эффекты пропускают первое обновление",
+      "1, прочитанное из DOM после обновления",
+      "Ничего, поскольку el — template ref",
+      "undefined, поскольку у watchEffect нет доступа к DOM"
+    ],
+    "correctIndex": 1,
+    "explanation": "Post-flush эффект запускается после обновления DOM компонента. К этому моменту textContent абзаца отражает новое значение 1.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "watchEffect",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 383,
+    "type": "practical",
+    "question": "Что пишется в лог по порядку?\n\n```\n<script setup>\nimport { ref, nextTick } from \"vue\"\nconst n = ref(0)\nn.value = 1\nconsole.log(\"a\")\nnextTick(() => console.log(\"b\"))\nconsole.log(\"c\")\n</script>\n```",
+    "options": [
+      "a, b, c",
+      "b, a, c",
+      "a, c, b",
+      "c, b, a"
+    ],
+    "correctIndex": 2,
+    "explanation": "Два синхронных лога выполняются первыми по порядку операторов. Колбэк nextTick ставится в очередь на после текущего сброса, поэтому b пишется в лог последним.",
+    "docUrl": "https://vuejs.org/api/general.html",
+    "topics": [
+      "nextTick",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 384,
+    "type": "practical",
+    "question": "Для текущего маршрута /posts/9/comments что отрендерено?\n\n```\n<script setup>\nimport { useRoute } from \"vue-router\"\nconst route = useRoute()\n</script>\n<template><p>{{ route.params.id }}</p></template>\n```",
+    "options": [
+      "\"posts\"",
+      "\"comments\"",
+      "undefined",
+      "\"9\""
+    ],
+    "correctIndex": 3,
+    "explanation": "Запись маршрута /posts/:id/comments захватывает средний сегмент как параметр id. Чтение route.params.id поэтому рендерит 9.",
+    "docUrl": "https://router.vuejs.org/guide/",
+    "topics": [
+      "vue-router",
+      "templates"
+    ]
+  },
+  {
+    "id": 385,
+    "type": "practical",
+    "question": "Что рендерит store.count после инкремента?\n\n```\n<script setup>\nimport { storeToRefs } from \"pinia\"\nimport { useShop } from \"./stores/shop\"\nconst store = useShop()\nconst { count } = storeToRefs(store)\ncount.value++\n</script>\n<template><p>{{ store.count }}</p></template>\n```",
+    "options": [
+      "Начальный count плюс один",
+      "Неизменённый начальный count",
+      "undefined, поскольку ref не могут писать в хранилища",
+      "NaN, поскольку count — это геттер"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ref из storeToRefs остаются связанными с состоянием хранилища. Увеличение count.value увеличивает count хранилища, поэтому шаблон читает новое значение.",
+    "docUrl": "https://pinia.vuejs.org/introduction.html",
+    "topics": [
+      "pinia",
+      "ref"
+    ]
+  },
+  {
+    "id": 386,
+    "type": "practical",
+    "question": "В Vue Devtools во время разработки разработчик редактирует ref компонента с 2 на 7 в панели состояния. Что рендерит приложение?",
+    "options": [
+      "Всё ещё 2, поскольку правки Devtools только визуальны",
+      "7, поскольку живое реактивное значение было изменено",
+      "Ничего, поскольку редактирование размонтирует компонент",
+      "Ошибку, поскольку состояние может меняться только из кода"
+    ],
+    "correctIndex": 1,
+    "explanation": "Devtools пишет насквозь в живое реактивное состояние в разработке. Компоненты, зависящие от этого ref, перерендриваются с отредактированным значением.",
+    "docUrl": "https://devtools.vuejs.org/guide/installation",
+    "topics": [
+      "devtools",
+      "ref"
+    ]
+  },
+  {
+    "id": 387,
+    "type": "practical",
+    "question": "Что возвращает wrapper.findAll(\"li\").length после монтирования?\n\n```\n<script>\nimport { mount } from \"@vue/test-utils\"\nconst wrapper = mount({ template: \"<ul><li>a</li><li>b</li><li>c</li></ul>\" })\n</script>\n```",
+    "options": [
+      "1",
+      "undefined",
+      "3",
+      "DOMNodeList длиной 0"
+    ],
+    "correctIndex": 2,
+    "explanation": "findAll возвращает массив обёрток для каждого совпадающего элемента. Шаблон содержит три элемента li, поэтому его длина равна 3.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/testing.html",
+    "topics": [
+      "testing",
+      "templates"
+    ]
+  },
+  {
+    "id": 388,
+    "type": "practical",
+    "question": "Какую строку содержит html?\n\n```\n<script>\nimport { createSSRApp } from \"vue\"\nimport { renderToString } from \"vue/server-renderer\"\nconst app = createSSRApp({ data: () => ({ msg: \"server\" }), template: \"<p>{{ msg }}</p>\" })\nconst html = await renderToString(app)\n</script>\n```",
+    "options": [
+      "\"<p></p>\"",
+      "Исходный код скомпилированной функции рендера",
+      "URL клиентского бандла",
+      "\"<p>server</p>\""
+    ],
+    "correctIndex": 3,
+    "explanation": "renderToString рендерит SSR-приложение в строку HTML на сервере. Значение данных server поэтому появляется внутри разметки абзаца.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/ssr.html",
+    "topics": [
+      "ssr",
+      "templates"
+    ]
+  },
+  {
+    "id": 389,
+    "type": "practical",
+    "question": "Какой URL обрабатывает эта страница Nuxt?\n<!-- pages/users/[id].vue -->\n\n```\n<template><p>User</p></template>\n```",
+    "options": [
+      "/users/7, где 7 — параметр id",
+      "/users/[id] буквально",
+      "/7/users как обратный путь",
+      "Никакого URL, файлы в скобках — API-маршруты"
+    ],
+    "correctIndex": 0,
+    "explanation": "Сегменты в скобках в каталоге pages становятся динамическими параметрами. pages/users/[id].vue соответствует /users/7 с id, равным 7.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt",
+      "vue-router"
+    ]
+  },
+  {
+    "id": 390,
+    "type": "practical",
+    "question": "При файле .env, содержащем VITE_TITLE=Shop, что пишется в лог в dev?\n\n```\n<script>\nconsole.log(import.meta.env.VITE_TITLE)\n</script>\n```",
+    "options": [
+      "undefined, поскольку env-файлы только для сборки",
+      "\"Shop\"",
+      "\"VITE_TITLE\"",
+      "Объект всех переменных окружения"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vite загружает значения .env для переменных с префиксом VITE_. Поэтому import.meta.env.VITE_TITLE содержит строку Shop в dev и при сборке.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/tooling.html",
+    "topics": [
+      "vite",
+      "sfc"
+    ]
+  },
+  {
+    "id": 391,
+    "type": "practical",
+    "question": "Что отрендерено после замены .value?\n\n```\n<script setup>\nimport { shallowRef } from \"vue\"\nconst list = shallowRef([{ id: 1 }, { id: 2 }])\nlist.value = [{ id: 9 }]\n</script>\n<template><p>{{ list[0].id }}</p></template>\n```",
+    "options": [
+      "1",
+      "2",
+      "9",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Замена всего массива — именно то, что отслеживает shallowRef. Новый первый элемент имеет id 9, поэтому шаблон рендерит 9.",
+    "docUrl": "https://vuejs.org/guide/best-practices/performance.html",
+    "topics": [
+      "performance",
+      "ref"
+    ]
+  },
+  {
+    "id": 392,
+    "type": "practical",
+    "question": "Что пишется в лог после монтирования?\n\n```\n<script setup>\nimport { ref, onMounted } from \"vue\"\nconst child = ref(null)\nonMounted(() => console.log(child.value.n))\n</script>\n<template><Child ref=\"child\" /></template>\n```",
+    "options": [
+      "Предупреждение Vue и undefined, всегда",
+      "\"Child\"",
+      "HTML шаблона дочернего компонента",
+      "5, значение, которое Child открыл через defineExpose"
+    ],
+    "correctIndex": 3,
+    "explanation": "Template ref даёт родителю прокси экземпляра дочернего компонента после монтирования. Значения, открытые через defineExpose, такие как n = 5, читаемы через него.",
+    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html",
+    "topics": [
+      "components",
+      "sfc"
+    ]
+  },
+  {
+    "id": 393,
+    "type": "practical",
+    "question": "Что отрендерено после вложенного изменения?\n\n```\n<script setup>\nimport { ref, computed } from \"vue\"\nconst s = ref({ n: 1 })\nconst doubled = computed(() => s.value.n * 2)\ns.value.n = 2\n</script>\n<template><p>{{ doubled }}</p></template>\n```",
+    "options": [
+      "4",
+      "2",
+      "undefined",
+      "Ошибка, ref не могут содержать объекты"
+    ],
+    "correctIndex": 0,
+    "explanation": "ref() глубоко преобразует объектные значения, поэтому s.value.n реактивен. Computed зависит от него и после вложенной записи пересчитывается в 4.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "ref",
+      "computed"
+    ]
+  },
+  {
+    "id": 394,
+    "type": "practical",
+    "question": "Какая длина отрендерена после push?\n\n```\n<script setup>\nimport { reactive } from \"vue\"\nconst list = reactive([])\nlist.push(\"a\")\nlist.push(\"b\", \"c\")\n</script>\n<template><p>{{ list.length }}</p></template>\n```",
+    "options": [
+      "1",
+      "3",
+      "2",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "push — это перехваченный метод изменения массива на реактивном прокси. Один push добавляет a, второй добавляет b и c, что даёт длину 3.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "reactive",
+      "v-for"
+    ]
+  },
+  {
+    "id": 395,
+    "type": "practical",
+    "question": "Что отрендерено?\n\n```\n<script setup>\nimport { ref, computed } from \"vue\"\nconst base = ref(2)\nconst doubled = computed(() => base.value * 2)\nconst tripled = computed(() => doubled.value * 3)\n</script>\n<template><p>{{ tripled }}</p></template>\n```",
+    "options": [
+      "2",
+      "4",
+      "12",
+      "6"
+    ],
+    "correctIndex": 2,
+    "explanation": "Вычисляемые свойства могут зависеть от других вычисляемых свойств. doubled равен 4, поэтому tripled вычисляет 4 * 3 = 12.",
+    "docUrl": "https://vuejs.org/guide/essentials/computed.html",
+    "topics": [
+      "computed",
+      "ref"
+    ]
+  },
+  {
+    "id": 396,
+    "type": "practical",
+    "question": "Что пишется в лог после изменения на 9?\n\n```\n<script setup>\nimport { ref, watch } from \"vue\"\nconst n = ref(0)\nconst stop = watch(n, (v) => console.log(v))\nstop()\nn.value = 9\n</script>\n```",
+    "options": [
+      "9",
+      "0 затем 9",
+      "Ошибка повторного вызова stop",
+      "Ничего, поскольку наблюдатель был остановлен"
+    ],
+    "correctIndex": 3,
+    "explanation": "watch возвращает стоп-хэндл, разбирающий эффект. Изменение n после этого больше не вызывает колбэк, поэтому ничего не пишется в лог.",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "topics": [
+      "watchers",
+      "ref"
+    ]
+  },
+  {
+    "id": 397,
+    "type": "practical",
+    "question": "Родитель рендерит <Child /> без count, а Child объявляет count со значением по умолчанию 5. Что отрендерено?\n\n```\n<script setup>\nconst { count } = defineProps({ count: { type: Number, default: 5 } })\n</script>\n<template><p>{{ count }}</p></template>\n```",
+    "options": [
+      "5",
+      "undefined",
+      "0",
+      "Строка \"default\""
+    ],
+    "correctIndex": 0,
+    "explanation": "Когда родитель опускает prop, Vue применяет объявленное значение по умолчанию. Поэтому count рендерится как 5.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "props",
+      "components"
+    ]
+  },
+  {
+    "id": 398,
+    "type": "practical",
+    "question": "Какой payload получает слушатель родителя после клика?\n\n```\n<script setup>\nconst emit = defineEmits([\"select\"])\n</script>\n<template><button @click=\"emit('select', { id: 3 })\">Pick</button></template>\n```",
+    "options": [
+      "Непосредственно число 3",
+      "Объект { id: 3 }",
+      "MouseEvent клика",
+      "undefined, объекты нельзя испускать"
+    ],
+    "correctIndex": 1,
+    "explanation": "Пользовательские события несут любой payload, переданный вызовом emit. Здесь слушатель получает объект { id: 3 } своим первым аргументом.",
+    "docUrl": "https://vuejs.org/guide/components/events.html",
+    "topics": [
+      "emits",
+      "event-handling"
+    ]
+  },
+  {
+    "id": 399,
+    "type": "practical",
+    "question": "Что отрендерено?\n\n```\n<script setup>\nconst u = { name: \"Ada\" }\n</script>\n<template><List v-slot=\"p\">{{ p.user.name }}</List></template>\n```",
+    "options": [
+      "\"user\"",
+      "undefined, slot props нужны defineProps",
+      "\"Ada\", прочитанное из объекта scoped-слота props",
+      "Вся разметка компонента List"
+    ],
+    "correctIndex": 2,
+    "explanation": "List передаёт свой объект user в scoped-слот. Содержимое родителя получает его как p и рендерит p.user.name, то есть Ada.",
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "topics": [
+      "slots",
+      "props"
+    ]
+  },
+  {
+    "id": 400,
+    "type": "practical",
+    "question": "Пользователь вводит начальный и конечный пробелы вокруг hi в это поле. Что содержит text?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst text = ref(\"\")\n</script>\n<template><input v-model.trim=\"text\"><p>{{ text }}</p></template>\n```",
+    "options": [
+      "\" hi \"",
+      "\"hi \"",
+      "\" hi\"",
+      "\"hi\""
+    ],
+    "correctIndex": 3,
+    "explanation": "Модификатор .trim при синхронизации значения поля с моделью удаляет окружающие пробелы. Ввод пробелов вокруг hi поэтому сохраняет только hi.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "v-model",
+      "forms"
+    ]
+  },
+  {
+    "id": 401,
+    "type": "theoretical",
+    "question": "В defineAsyncComponent({ loader, loadingComponent, delay }) что контролирует опция delay?",
+    "options": [
+      "Сколько ждать перед показом компонента загрузки, по умолчанию 200 мс",
+      "Сколько компонент остаётся смонтированным после навигации",
+      "Тайм-аут, после которого загрузчик повторяется бесконечно",
+      "Дебаунс, применяемый к обновлениям props в асинхронном компоненте"
+    ],
+    "correctIndex": 0,
+    "explanation": "delay задаёт, сколько монтирование ждёт перед отображением loadingComponent. Значение по умолчанию — 200 мс, поэтому быстрые загрузки редко показывают заглушку.",
+    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html",
+    "topics": [
+      "components",
+      "suspense"
+    ]
+  },
+  {
+    "id": 402,
+    "type": "theoretical",
+    "question": "Какой шаблон динамически привязывает имя атрибута href из переменной?",
+    "options": [
+      "<a v-bind:hrefName=\"url\">link</a>",
+      "<a v-bind:[attr]=\"url\">link</a>",
+      "<a v-bind:{attr}=\"url\">link</a>",
+      "<a href:[attr]=\"url\">link</a>"
+    ],
+    "correctIndex": 1,
+    "explanation": "Квадратные скобки вокруг аргумента делают его динамическим. v-bind:[attr] вычисляет attr, чтобы решить, какое имя атрибута получит url.",
+    "docUrl": "https://vuejs.org/api/built-in-directives.html",
+    "topics": [
+      "templates",
+      "directives"
+    ]
+  },
+  {
+    "id": 403,
+    "type": "theoretical",
+    "question": "Какова цель v-cloak, используемого вместе с CSS вида [v-cloak] { display: none }?",
+    "options": [
+      "Он шифрует выражения с двойными фигурными скобками до завершения hydration",
+      "Он рендерит элемент один раз и пропускает будущие обновления",
+      "Он скрывает элемент, пока приложение Vue не смонтируется и не удалит атрибут",
+      "Он делает элемент доступным только во время серверного рендеринга"
+    ],
+    "correctIndex": 2,
+    "explanation": "До монтирования приложения сырые двойные фигурные скобки могут мелькнуть на экране. v-cloak позволяет CSS скрыть поддерево, и Vue удаляет атрибут, когда приложение берёт управление.",
+    "docUrl": "https://vuejs.org/api/built-in-directives.html",
+    "topics": [
+      "directives",
+      "templates"
+    ]
+  },
+  {
+    "id": 404,
+    "type": "theoretical",
+    "question": "Что делает effectScope.stop() для эффектов, созданных внутри scope.run()?",
+    "options": [
+      "Ставит их на паузу до следующего тика, затем автоматически возобновляет",
+      "Преобразует их в обычные функции",
+      "Замораживает их текущие значения в свойства данных",
+      "Останавливает все эти эффекты и их дочерние области от повторного запуска"
+    ],
+    "correctIndex": 3,
+    "explanation": "Область эффектов группирует реактивные эффекты, чтобы их можно было dispose вместе. Вызов stop() разбирает каждый эффект, зарегистрированный, пока область была активна.",
+    "docUrl": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html",
+    "topics": [
+      "reactivity",
+      "watchEffect"
+    ]
+  },
+  {
+    "id": 405,
+    "type": "theoretical",
+    "question": "Что возвращает unref(someRef)?",
+    "options": [
+      "Развёрнутое значение, если передан ref, иначе аргумент без изменений",
+      "Новый ref, оборачивающий то же нижележащее значение",
+      "Readonly-прокси аргумента",
+      "Только элемент DOM, на который указывает template ref"
+    ],
+    "correctIndex": 0,
+    "explanation": "unref — программный эквивалент разворачивания в шаблоне. Он читает .value для ref и пропускает обычные значения без изменений.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "ref",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 406,
+    "type": "theoretical",
+    "question": "Что возвращает toRaw(reactiveProxy)?",
+    "options": [
+      "Глубокую клон-копию с удалённой реактивностью копированием",
+      "Исходный целевой объект за прокси",
+      "Readonly-версию прокси",
+      "Неглубокую копию, записи в которую всё ещё запускают эффекты"
+    ],
+    "correctIndex": 1,
+    "explanation": "toRaw извлекает целевой объект, хранящийся за реактивным прокси. Изменение этого сырого объекта полностью обходит уведомление зависимостей.",
+    "docUrl": "https://vuejs.org/api/reactivity-utilities.html",
+    "topics": [
+      "reactive",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 407,
+    "type": "theoretical",
+    "question": "Цепочка A зависит от B, а B зависит от ref. Ref меняется. Что происходит до следующего чтения A?",
+    "options": [
+      "A пересчитывается немедленно во время записи, даже если никогда не читается",
+      "B отбрасывается, и A читает ref напрямую",
+      "B и A оба помечаются грязными, поэтому чтение A пересчитывает через B",
+      "Цепочки computed сплющиваются в одно обычное значение"
+    ],
+    "correctIndex": 2,
+    "explanation": "Инвалидация распространяется через зависимости computed. Запись в ref делает B грязным, что делает грязным A, и следующее чтение A пересчитывает цепочку.",
+    "docUrl": "https://vuejs.org/guide/essentials/computed.html",
+    "topics": [
+      "computed",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 408,
+    "type": "theoretical",
+    "question": "В watch(source, (current, previous, onCleanup) => ...), когда вызывается колбэк onCleanup?",
+    "options": [
+      "Только при размонтировании компонента, никогда при изменениях источника",
+      "Немедленно после возврата колбэка наблюдателя",
+      "Перед первым запуском наблюдателя, чтобы сбросить его состояние",
+      "Перед повторным запуском колбэка для нового изменения или при остановке наблюдателя"
+    ],
+    "correctIndex": 3,
+    "explanation": "onCleanup регистрирует разбор для текущего запуска наблюдателя, например отмену загрузки. Vue вызывает его перед следующим запуском и при остановке наблюдателя.",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "topics": [
+      "watchers",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 409,
+    "type": "theoretical",
+    "question": "Что хук errorCaptured может сделать с ошибкой от потомка?",
+    "options": [
+      "Он получает ошибку и может вернуть false, чтобы остановить её распространение дальше вверх",
+      "Он может только писать в лог и никогда не может влиять на распространение",
+      "Он автоматически заменяет ошибку успешным результатом рендера",
+      "Он вызывается только для ошибок, брошенных во время потоковой передачи SSR"
+    ],
+    "correctIndex": 0,
+    "explanation": "errorCaptured — хук границы ошибок жизненного цикла компонента. Возврат false останавливает распространение ошибки к предкам.",
+    "docUrl": "https://vuejs.org/guide/essentials/lifecycle.html",
+    "topics": [
+      "lifecycle",
+      "components"
+    ]
+  },
+  {
+    "id": 410,
+    "type": "theoretical",
+    "question": "Prop объявлен с типом [Boolean, String] и передан как пустой статический атрибут. Какое значение получает дочерний компонент?",
+    "options": [
+      "Пустую строку, поскольку статические атрибуты всегда строки",
+      "true, поскольку Boolean стоит перед String в списке типов",
+      "undefined, поскольку значение неоднозначно",
+      "false, поскольку пустые атрибуты приводятся к false"
+    ],
+    "correctIndex": 1,
+    "explanation": "Приведение пустого атрибута к Boolean зависит от порядка типов. Когда Boolean предшествует String, пустое значение приводится к true, а не остаётся пустой строкой.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "props",
+      "components"
+    ]
+  },
+  {
+    "id": 411,
+    "type": "theoretical",
+    "question": "Родитель добавляет @click компоненту, не объявляющему click в своих emits. Куда попадает этот слушатель?",
+    "options": [
+      "Он отбрасывается с предупреждением разработки",
+      "Он становится содержимым слота по умолчанию дочернего компонента",
+      "Он проваливается как нативный слушатель на корневой элемент дочернего компонента",
+      "Он преобразуется в prop с именем click"
+    ],
+    "correctIndex": 2,
+    "explanation": "Слушатели необъявленных событий — fallthrough-атрибуты. Они прикрепляются к корневому элементу, в отличие от объявленных emits, которые дочерний компонент вызывает явно.",
+    "docUrl": "https://vuejs.org/guide/components/events.html",
+    "topics": [
+      "emits",
+      "components"
+    ]
+  },
+  {
+    "id": 412,
+    "type": "theoretical",
+    "question": "В какой области компилируется и вычисляется содержимое слота?",
+    "options": [
+      "Внутри дочернего компонента, используя привязки setup дочернего компонента",
+      "В глобальной области, общей для родителя и дочернего компонента",
+      "Только на сервере, независимо от места рендеринга",
+      "В области шаблона родителя, где было написано содержимое"
+    ],
+    "correctIndex": 3,
+    "explanation": "Содержимое слота пишется родителем, поэтому его выражения разрешаются относительно привязок родителя. Дочерний компонент только выбирает, куда помещается скомпилированное содержимое.",
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "topics": [
+      "slots",
+      "templates"
+    ]
+  },
+  {
+    "id": 413,
+    "type": "theoretical",
+    "question": "Промежуточный компонент предоставляет theme=\"blue\", пока предок предоставил theme=\"red\". Что инжектит глубокий потомок?",
+    "options": [
+      "Значение ближайшего предка, \"blue\"",
+      "Значение корневого предка, \"red\", поскольку корни побеждают",
+      "Ошибку, поскольку дублирующиеся ключи неоднозначны",
+      "Массив обоих предоставленных значений"
+    ],
+    "correctIndex": 0,
+    "explanation": "Инжекция идёт вверх от потомка и останавливается на ближайшем провайдере ключа. Поэтому промежуточное значение перекрывает значение предка.",
+    "docUrl": "https://vuejs.org/guide/components/provide-inject.html",
+    "topics": [
+      "provide-inject",
+      "components"
+    ]
+  },
+  {
+    "id": 414,
+    "type": "theoretical",
+    "question": "Два компонента каждый вызывают useCounter() из композабла, создающего ref внутри. Как соотносятся их счётчики?",
+    "options": [
+      "Они разделяют один счётчик, хранящийся на функции композабла",
+      "Каждый вызов создаёт независимое состояние для этого экземпляра компонента",
+      "Они разделяют состояние только если оба компонента — соседи",
+      "Второй вызов перезаписывает состояние первого компонента"
+    ],
+    "correctIndex": 1,
+    "explanation": "Реактивное состояние, созданное внутри тела композабла, принадлежит этому вызову. Отдельные вызовы в отдельных компонентах поэтому производят несвязанные ref.",
+    "docUrl": "https://vuejs.org/guide/reusability/composables.html",
+    "topics": [
+      "composables",
+      "ref"
+    ]
+  },
+  {
+    "id": 415,
+    "type": "theoretical",
+    "question": "У группы радио есть v-model=\"picked\", и у каждого радио есть value. Когда выбрано второе радио, что содержит picked?",
+    "options": [
+      "Логическое true",
+      "Индекс 1 выбранного радио",
+      "Атрибут value выбранного радио",
+      "Массив, содержащий выбранное значение"
+    ],
+    "correctIndex": 2,
+    "explanation": "Одиночное радио с v-model привязывает значение отмеченного радио, а не boolean. Выбор второго радио присваивает его значение в picked.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "v-model",
+      "forms"
+    ]
+  },
+  {
+    "id": 416,
+    "type": "theoretical",
+    "question": "Зачем использовать обёртку <template v-if=\"ok\"> вокруг нескольких элементов?",
+    "options": [
+      "Она создаёт div-обёртку в DOM вокруг группы",
+      "Она кэширует элементы, чтобы они никогда не перерендривались",
+      "Она откладывает рендер до следующего тика",
+      "Она группирует элементы под одним условием без добавления элемента DOM"
+    ],
+    "correctIndex": 3,
+    "explanation": "Элемент template невидим в выходном DOM. Обёртка потомков в template v-if применяет одно условие к группе без лишнего узла.",
+    "docUrl": "https://vuejs.org/guide/essentials/conditional.html",
+    "topics": [
+      "v-if",
+      "templates"
+    ]
+  },
+  {
+    "id": 417,
+    "type": "theoretical",
+    "question": "Для v-for=\"(value, key, index) in object\", в каком порядке алиасы получают значения для каждой записи?",
+    "options": [
+      "Значение записи, затем её ключ, затем её индекс",
+      "Ключ записи, затем её значение, затем её индекс",
+      "Индекс, затем ключ, затем значение",
+      "Существуют только ключ и значение; третий алиас — ошибка"
+    ],
+    "correctIndex": 0,
+    "explanation": "Итерация по объекту сначала передаёт значение, зеркально отражая порядок для массивов с приоритетом значения. Ключ и (для объектов) индекс следуют как второй и третий алиасы.",
+    "docUrl": "https://vuejs.org/guide/essentials/list.html",
+    "topics": [
+      "v-for",
+      "templates"
+    ]
+  },
+  {
+    "id": 418,
+    "type": "theoretical",
+    "question": "Что требует @keydown.enter.exact=\"save\", чтобы обработчик запустился?",
+    "options": [
+      "Любое нажатие клавиши при удерживаемой Ctrl",
+      "Клавишу Enter без нажатых других системных модификаторов",
+      "Enter только когда поле формы потеряло фокус",
+      "Keyup после Enter, никогда keydown"
+    ],
+    "correctIndex": 1,
+    "explanation": "Модификатор клавиши .enter фильтрует до клавиши Enter. Добавление .exact дополнительно требует, чтобы никакие системные модификаторы, такие как Ctrl, не были нажаты.",
+    "docUrl": "https://vuejs.org/guide/essentials/event-handling.html",
+    "topics": [
+      "event-handling",
+      "forms"
+    ]
+  },
+  {
+    "id": 419,
+    "type": "theoretical",
+    "question": "В массивном синтаксисе :class какие записи можно смешивать вместе?",
+    "options": [
+      "Только обычные строки; объекты нужно предварительно преобразовать",
+      "Только числа, которые становятся индексами классов",
+      "Строки, объекты и вложенные массивы, объединённые в один список",
+      "Ничего, кроме переменных, уже объявленных списками классов"
+    ],
+    "correctIndex": 2,
+    "explanation": "Значения классов нормализуются рекурсивно. Массив может свободно смешивать строки, условные объекты и вложенные массивы для разных частей списка классов.",
+    "docUrl": "https://vuejs.org/guide/essentials/class-and-style.html",
+    "topics": [
+      "class-style-binding",
+      "templates"
+    ]
+  },
+  {
+    "id": 420,
+    "type": "theoretical",
+    "question": "Элемент <option> в select использует :value=\"{ id: 1 }\" вместо статического значения. Что содержит выбор модели?",
+    "options": [
+      "Строку \"[object Object]\"",
+      "Индекс option 0",
+      "Предупреждение и затем undefined",
+      "Сам объект { id: 1 }, с сохранением его идентичности"
+    ],
+    "correctIndex": 3,
+    "explanation": "Привязка через :value присваивает фактическое значение JavaScript, а не его строковую форму. Выбор этого option поэтому помещает объект в v-model.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "forms",
+      "v-model"
+    ]
+  },
+  {
+    "id": 421,
+    "type": "theoretical",
+    "question": "Что Teleport рендерит на месте, когда его prop disabled равен true?",
+    "options": [
+      "Его потомков в их логическом месте в дереве родителя",
+      "Ничего вообще, содержимое подавляется",
+      "Копию содержимого в обоих местах",
+      "Только содержимое fallback-слота"
+    ],
+    "correctIndex": 0,
+    "explanation": "disabled превращает Teleport в прозрачный проход, сохраняющий потомков там, где они естественно рендерились бы. Переключение обратно снова перемещает их к цели.",
+    "docUrl": "https://vuejs.org/guide/built-ins/teleport.html",
+    "topics": [
+      "teleport",
+      "components"
+    ]
+  },
+  {
+    "id": 422,
+    "type": "theoretical",
+    "question": "Что происходит, когда асинхронная зависимость внутри Suspense отклоняется во время setup?",
+    "options": [
+      "Suspense автоматически рендерит свой fallback навсегда",
+      "Ошибка распространяется к обработке ошибок, а не ловится самим Suspense",
+      "Промис тихо повторяется до успеха",
+      "Только fallback-слот получает сообщение об ошибке как текст"
+    ],
+    "correctIndex": 1,
+    "explanation": "Suspense координирует ожидающее состояние, но не ловит ошибки. Неудавшаяся асинхронная зависимость всплывает через обычную цепочку обработки ошибок.",
+    "docUrl": "https://vuejs.org/guide/built-ins/suspense.html",
+    "topics": [
+      "suspense",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 423,
+    "type": "theoretical",
+    "question": "KeepAlive include=\"Home,Settings\" сопоставляет закэшированные компоненты по чему?",
+    "options": [
+      "По позиции DOM каждого компонента в дереве",
+      "По порядку первого монтирования компонентов",
+      "По имени компонента из опции name или имени файла SFC",
+      "По путям маршрутов из таблицы роутера"
+    ],
+    "correctIndex": 2,
+    "explanation": "include и exclude сопоставляются с именами компонентов. SFC получают выведенное имя из файла, а defineOptions может задать его явно.",
+    "docUrl": "https://vuejs.org/guide/built-ins/keep-alive.html",
+    "topics": [
+      "keep-alive",
+      "components"
+    ]
+  },
+  {
+    "id": 424,
+    "type": "theoretical",
+    "question": "При <Transition :css=\"false\"> что должны делать JS-хуки enter/leave, чтобы завершить переход?",
+    "options": [
+      "Вернуть новый элемент, чтобы Vue мог его подставить",
+      "Вызвать done() (или вернуть промис) по завершении анимации",
+      "Вручную отправить событие transitionend в DOM",
+      "Установить прозрачность элемента через ref, чтобы Vue заметил"
+    ],
+    "correctIndex": 3,
+    "explanation": "css: false отключает управляемые Vue CSS-классы. Пользовательские JS-хуки затем контролируют тайминг и сигнализируют о завершении вызовом колбэка done.",
+    "docUrl": "https://vuejs.org/guide/built-ins/transition.html",
+    "topics": [
+      "transitions",
+      "custom-directives"
+    ]
+  },
+  {
+    "id": 425,
+    "type": "theoretical",
+    "question": "Пользовательская директива определена как обычная функция: directive(el, binding) { ... }. Какие хуки покрывает эта функция?",
+    "options": [
+      "mounted и updated как сокращение для обоих",
+      "Только beforeMount на сервере",
+      "created и destroyed из имён Options API",
+      "Каждый хук, включая unmounted и getSSRProps"
+    ],
+    "correctIndex": 0,
+    "explanation": "Директива в форме функции — сокращение, которое Vue вызывает на mounted и на updated. Объектная форма нужна для других хуков жизненного цикла.",
+    "docUrl": "https://vuejs.org/guide/reusability/custom-directives.html",
+    "topics": [
+      "custom-directives",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 426,
+    "type": "theoretical",
+    "question": "Миксин определяет data как функцию, возвращающую { count: 0 }. Что получает каждый компонент, использующий миксин?",
+    "options": [
+      "Один общий объект count на всех экземплярах",
+      "Свой свежий объект data на каждый экземпляр компонента",
+      "Константу времени компиляции, скопированную в бандл",
+      "Readonly-версию возвращённого объекта"
+    ],
+    "correctIndex": 1,
+    "explanation": "Функции data миксинов выполняются на каждый экземпляр, точно как функции data компонентов. Поэтому каждый компонент получает собственный объект, а не общее состояние.",
+    "docUrl": "https://vuejs.org/api/options-composition.html",
+    "topics": [
+      "mixins",
+      "options-api"
+    ]
+  },
+  {
+    "id": 427,
+    "type": "theoretical",
+    "question": "В опции watch Options API какие аргументы получает обработчик при изменении наблюдаемого значения?",
+    "options": [
+      "Только экземпляр компонента через this",
+      "Объект события, вызвавшего изменение",
+      "Новое значение и предыдущее значение при this, привязанном к экземпляру",
+      "Один массив всех наблюдавшихся до сих пор значений"
+    ],
+    "correctIndex": 2,
+    "explanation": "Обработчики watch зеркалят сигнатуру колбэка composition watch. Они получают новое значение первым и старое значение вторым при this как экземпляре.",
+    "docUrl": "https://vuejs.org/api/options-composition.html",
+    "topics": [
+      "options-api",
+      "watchers"
+    ]
+  },
+  {
+    "id": 428,
+    "type": "theoretical",
+    "question": "При деструктуризации props в Vue 3.5, например const { count } = defineProps([\"count\"]), что остаётся верным, когда родитель обновляет count?",
+    "options": [
+      "Деструктуризация всегда ломает реактивность, поэтому props нужно использовать целиком",
+      "count становится обычным одноразовым снимком во всех сборках",
+      "Компилятор выбрасывает ошибку, поскольку деструктуризация props не поддерживается",
+      "Деструктурированная привязка остаётся реактивной и обновляется вместе с prop"
+    ],
+    "correctIndex": 3,
+    "explanation": "Современный Vue компилирует деструктурированные props так, что они остаются реактивными ссылками на объект props. Шаблон, читающий count, поэтому видит обновлённые значения.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "composition-api",
+      "props"
+    ]
+  },
+  {
+    "id": 429,
+    "type": "theoretical",
+    "question": "Что объявляет <script setup generic=\"T extends { id: number }\"> в SFC?",
+    "options": [
+      "Параметр обобщённого типа для props и слотов компонента",
+      "Глобальный тип, доступный каждому компоненту приложения",
+      "Рантайм-валидатор, запускающийся при каждом обновлении prop",
+      "Обобщённое семейство шрифтов CSS для scoped-стилей"
+    ],
+    "correctIndex": 0,
+    "explanation": "Атрибут generic добавляет параметры типа компоненту script setup. Они могут ограничивать props и emits в SFC с поддержкой TypeScript.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/sfc.html",
+    "topics": [
+      "sfc",
+      "composition-api"
+    ]
+  },
+  {
+    "id": 430,
+    "type": "theoretical",
+    "question": "С Vue 3.3 какую дополнительную форму источника принимает toRef помимо объекта и ключа?",
+    "options": [
+      "Только ссылку на элемент DOM",
+      "Функцию-геттер, создающую связанный ref только для чтения",
+      "JSON-строку, описывающую путь свойства",
+      "Прокси экземпляра компонента"
+    ],
+    "correctIndex": 1,
+    "explanation": "toRef может оборачивать геттер как свой источник, нормализуя его как toValue. Полученный ref обновляется всякий раз, когда меняются значения, прочитанные внутри геттера.",
+    "docUrl": "https://vuejs.org/api/reactivity-utilities.html",
+    "topics": [
+      "toRefs",
+      "ref"
+    ]
+  },
+  {
+    "id": 431,
+    "type": "theoretical",
+    "question": "Как код может во время выполнения проверить, является ли значение readonly-прокси?",
+    "options": [
+      "Вызвав isProxy на нём и сравнив строки",
+      "Попытавшись выполнить запись и поймав ошибку",
+      "Через isReadonly(value)",
+      "Проверив value.__readonly === true"
+    ],
+    "correctIndex": 2,
+    "explanation": "isReadonly возвращает true как для глубоких, так и для поверхностных readonly-прокси. Это поддерживаемая рантайм-проверка вместо осмотра внутренних флагов.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "readonly",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 432,
+    "type": "theoretical",
+    "question": "watchEffect читает flag.value ? a.value : b.value. После одного переключения flag какие зависимости собирает следующий запуск?",
+    "options": [
+      "Все ref в компоненте, независимо от ветви",
+      "Только ref, прочитанные до переключения, навсегда",
+      "Никаких, поскольку смена ветвей останавливает отслеживание",
+      "Только свойства, фактически прочитанные в новом запуске, отбрасывая неиспользуемую ветвь"
+    ],
+    "correctIndex": 3,
+    "explanation": "watchEffect повторно отслеживает зависимости при каждом запуске. После смены ветви только свойства, прочитанные в последнем выполнении, остаются зависимостями.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "watchEffect",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 433,
+    "type": "theoretical",
+    "question": "Непосредственно после переключения ref v-if почему новый элемент отсутствует в синхронном querySelector?",
+    "options": [
+      "Обновления DOM асинхронны и группируются, поэтому сбрасываются после текущего кода",
+      "Элементы v-if — это shadow DOM и невидимы для запросов",
+      "Переключение навсегда удаляет элемент из документа",
+      "querySelector вообще не может запускаться внутри script setup"
+    ],
+    "correctIndex": 0,
+    "explanation": "Vue планирует рендеры асинхронно и группирует изменения. Ожидание nextTick позволяет сбросу произойти до того, как код прочитает обновлённый DOM.",
+    "docUrl": "https://vuejs.org/api/general.html",
+    "topics": [
+      "nextTick",
+      "v-if"
+    ]
+  },
+  {
+    "id": 434,
+    "type": "theoretical",
+    "question": "В Vue Router что контролирует функция scrollBehavior у роутера?",
+    "options": [
+      "Использует ли страница плавную прокрутку для событий колеса",
+      "Позицию прокрутки окна, применяемую при навигации",
+      "Скорость ленивой загрузки чанков маршрутов",
+      "Порядок запуска route guards во время навигации"
+    ],
+    "correctIndex": 1,
+    "explanation": "scrollBehavior запускается при навигации и может вернуть позицию для браузера. Приложения используют её для восстановления сохранённых позиций или прокрутки наверх на новых страницах.",
+    "docUrl": "https://router.vuejs.org/guide/",
+    "topics": [
+      "vue-router",
+      "components"
+    ]
+  },
+  {
+    "id": 435,
+    "type": "theoretical",
+    "question": "Что делает store.$patch({ count: 5 }) в Pinia?",
+    "options": [
+      "Заменяет определение хранилища во время выполнения",
+      "Отправляет count на сервер как PATCH-запрос",
+      "Объединяет заданные изменения состояния в состояние хранилища",
+      "Сбрасывает хранилище к его начальному состоянию"
+    ],
+    "correctIndex": 2,
+    "explanation": "$patch применяет частичное состояние (или функцию-мутатор) к хранилищу. Это помощник изменения наряду с прямым присваиванием и типизированными действиями.",
+    "docUrl": "https://pinia.vuejs.org/introduction.html",
+    "topics": [
+      "pinia",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 436,
+    "type": "theoretical",
+    "question": "Что временная шкала Vue Devtools обычно может записывать во время работы приложения в разработке?",
+    "options": [
+      "Продакшн-ошибки, сообщаемые конечными пользователями",
+      "Сетевые пакеты между браузером и сервером",
+      "Вывод сборки из конвейера плагина Vite",
+      "События компонентов и навигации роутера в хронологическом порядке"
+    ],
+    "correctIndex": 3,
+    "explanation": "Вкладка временной шкалы перечисляет события фреймворка приложения со временем, включая emits компонентов и активность роутера. Клик по записи показывает её payload для отладки.",
+    "docUrl": "https://devtools.vuejs.org/guide/installation",
+    "topics": [
+      "devtools",
+      "vue-router"
+    ]
+  },
+  {
+    "id": 437,
+    "type": "theoretical",
+    "question": "В тесте Vue Test Utils почему await wrapper.trigger(\"click\") обычно ожидают перед утверждениями?",
+    "options": [
+      "trigger возвращает промис, который разрешается после сброса обновлений Vue",
+      "Обработчики клика запускаются только после фиксированной задержки в одну секунду",
+      "Утверждения не могут запускаться, пока существует обёртка",
+      "trigger лениво монтирует компонент при первом await"
+    ],
+    "correctIndex": 0,
+    "explanation": "Помощники событий возвращают промисы, связанные с nextTick Vue. Их ожидание гарантирует, что реактивные обновления DOM сброшены перед утверждением по отрендеренному выводу.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/testing.html",
+    "topics": [
+      "testing",
+      "event-handling"
+    ]
+  },
+  {
+    "id": 438,
+    "type": "theoretical",
+    "question": "Что происходит, когда клиентская hydration создаёт DOM, отличающийся от серверного HTML?",
+    "options": [
+      "Vue тихо сохраняет серверный DOM и игнорирует клиентское приложение",
+      "Vue предупреждает о несоответствии и перерендеривает/заменяет затронутое содержимое на клиенте",
+      "Сервер уведомляется и перерендеривает страницу",
+      "Hydration всегда удаётся, поскольку шаблоны идентичны"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hydration ожидает, что клиентский виртуальный DOM совпадает с серверным выводом. Несоответствия порождают предупреждения, и клиент исправляет DOM рендером собственного дерева.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/ssr.html",
+    "topics": [
+      "ssr",
+      "components"
+    ]
+  },
+  {
+    "id": 439,
+    "type": "theoretical",
+    "question": "Что useFetch предназначен обрабатывать в Nuxt сверх обычного вызова fetch?",
+    "options": [
+      "Извлечение CSS для серверно отрендеренных стилей",
+      "Компиляцию серверных маршрутов в клиентские острова",
+      "Загрузку данных с учётом SSR с кэшированием payload и реактивными ref",
+      "Создание хранилищ Pinia из параметров маршрута"
+    ],
+    "correctIndex": 2,
+    "explanation": "useFetch запускается на сервере и клиенте, сохраняет результаты в payload Nuxt и возвращает для страницы реактивные ref data, pending и error.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt",
+      "ssr"
+    ]
+  },
+  {
+    "id": 440,
+    "type": "theoretical",
+    "question": "Что делает @vitejs/plugin-vue в типовой связке Vite плюс Vue?",
+    "options": [
+      "Он заменяет рантайм Vue серверным рендерером",
+      "Он минифицирует CSS-модули в продакшн-сборках",
+      "Он генерирует таблицы маршрутов из папки pages",
+      "Он компилирует SFC .vue и обеспечивает для них hot module replacement"
+    ],
+    "correctIndex": 3,
+    "explanation": "Официальный плагин Vite для Vue преобразует однофайловые компоненты в исполняемые модули. Во время разработки он также подключает HMR-обновления с учётом SFC.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/tooling.html",
+    "topics": [
+      "vite",
+      "sfc"
+    ]
+  },
+  {
+    "id": 441,
+    "type": "theoretical",
+    "question": "Как статическое поднятие компилятора Vue помогает производительности?",
+    "options": [
+      "Он выносит vnode, которые никогда не меняются, из функции рендера, чтобы они создавались один раз",
+      "Он перемещает весь CSS в JS-бандлы во время сборки",
+      "Он поднимает обработчики событий на window-объект",
+      "Он загружает статические ресурсы до загрузки любого JavaScript"
+    ],
+    "correctIndex": 0,
+    "explanation": "Компилятор обнаруживает деревья vnode без динамических привязок и кэширует их вне рендера. Работа создателя для этих статических поддеревьев затем происходит только один раз.",
+    "docUrl": "https://vuejs.org/guide/best-practices/performance.html",
+    "topics": [
+      "performance",
+      "templates"
+    ]
+  },
+  {
+    "id": 442,
+    "type": "theoretical",
+    "question": "Компонент script setup рендерит себя рекурсивно для узла дерева. Какое имя он должен нести, чтобы рекурсия разрешалась?",
+    "options": [
+      "Он должен быть глобально зарегистрирован в приложении",
+      "Ему нужно имя через defineOptions или имя файла SFC, совпадающее с его тегом",
+      "Рекурсия невозможна внутри компонентов script setup",
+      "Он должен быть обёрнут в границу Suspense"
+    ],
+    "correctIndex": 1,
+    "explanation": "Компонент может ссылаться на себя по имени в собственном шаблоне. В SFC имя файла поставляет это имя, либо defineOptions задаёт его явно.",
+    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html",
+    "topics": [
+      "components",
+      "sfc"
+    ]
+  },
+  {
+    "id": 443,
+    "type": "theoretical",
+    "question": "Для создания чего полезна фабрика customRef?",
+    "options": [
+      "Ref на основе localStorage с автоматической сериализацией",
+      "Ref, которые можно читать только на сервере",
+      "Ref с пользовательским поведением get/set, например отложенные значения",
+      "Компонентов, рендерящихся без элемента DOM"
+    ],
+    "correctIndex": 2,
+    "explanation": "customRef передаёт фабрике функции track и trigger. Разработчики используют его для эффектов вроде отложенных полей ввода, где обычное присваивание ref не подходит.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "reactivity",
+      "ref"
+    ]
+  },
+  {
+    "id": 444,
+    "type": "theoretical",
+    "question": "Дочерний компонент напрямую присваивает объявленному prop. Что Vue делает в разработке?",
+    "options": [
+      "Он автоматически обновляет состояние родителя",
+      "Он тихо преобразует prop в локальные данные",
+      "Он блокирует всё дерево рендера до исправления",
+      "Он предупреждает, что props — это односторонние данные только для чтения, при этом локальное изменение не рекомендуется"
+    ],
+    "correctIndex": 3,
+    "explanation": "Props текут в одну сторону от родителя к потомку. Их локальное изменение ломает этот контракт, поэтому Vue предупреждает в разработке и рекомендует вместо этого испускать событие.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "props",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 445,
+    "type": "theoretical",
+    "question": "Внутри v-for дочерний компонент рендерит <slot :item=\"entry\" /> один раз на итерацию. Что получает содержимое родителя?",
+    "options": [
+      "Один вызов слота на итерацию, каждый с областью entry этой итерации",
+      "Один вызов только с последней записью",
+      "Сырой массив записей как обычный текст",
+      "Ничего, слоты не могут появляться внутри областей v-for"
+    ],
+    "correctIndex": 0,
+    "explanation": "Функции scoped-слотов запускаются на каждую позицию рендера. Каждая итерация цикла снова вызывает содержимое слота с объектом props этой итерации.",
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "topics": [
+      "slots",
+      "v-for"
+    ]
+  },
+  {
+    "id": 446,
+    "type": "theoretical",
+    "question": "Что делает watch(source, cb, { once: true }) в Vue 3.4 и позже?",
+    "options": [
+      "Запускает cb не чаще одного раза за тик, группируя более поздние изменения",
+      "Автоматически останавливает наблюдатель после его первого вызова",
+      "Отключает наблюдатель до ручного перезапуска",
+      "Запускает cb только во время серверного рендеринга"
+    ],
+    "correctIndex": 1,
+    "explanation": "Опция once делает наблюдатель одноразовым. После первого вызова колбэка Vue останавливает его, поэтому более поздние изменения источника игнорируются.",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "topics": [
+      "watchers",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 447,
+    "type": "theoretical",
+    "question": "Для компонента, только что закэшированного KeepAlive, когда onActivated запускается относительно onMounted?",
+    "options": [
+      "Вместо onMounted, который никогда не запускается для закэшированных компонентов",
+      "Только после вытеснения компонента из кэша",
+      "Сразу после onMounted при первом показе и снова при каждой реактивации",
+      "Никогда, поскольку активация — это концепция только роутера"
+    ],
+    "correctIndex": 2,
+    "explanation": "onActivated сопровождает каждую активацию потомка KeepAlive, включая его первое появление сразу после монтирования. Более поздние возвраты вызывают его без перемонтирования.",
+    "docUrl": "https://vuejs.org/guide/essentials/lifecycle.html",
+    "topics": [
+      "lifecycle",
+      "keep-alive"
+    ]
+  },
+  {
+    "id": 448,
+    "type": "theoretical",
+    "question": "Список дочерних компонентов v-for переупорядочивается, и каждый потомок сохраняет своё локальное состояние в позиции DOM, куда он переместился. Какая стратегия ключей это предотвращает?",
+    "options": [
+      "Использование индекса массива как ключа, закрепляющего состояние по позиции",
+      "Пропуск ключей, чтобы Vue всегда пересоздавал каждого потомка",
+      "Ключование случайным значением, перегенерируемым при каждом рендере",
+      "Ключование стабильным уникальным id каждого элемента, чтобы состояние следовало за элементом"
+    ],
+    "correctIndex": 3,
+    "explanation": "Идентичность для повторного использования следует за ключом. Стабильный id элемента заставляет Vue перемещать существующий экземпляр вместе с его элементом, сохраняя локальное состояние на новой позиции.",
+    "docUrl": "https://vuejs.org/guide/essentials/list.html",
+    "topics": [
+      "v-for",
+      "components"
+    ]
+  },
+  {
+    "id": 449,
+    "type": "theoretical",
+    "question": "Для <textarea v-model=\"bio\">bio text</textarea> что показывает привязанный элемент?",
+    "options": [
+      "Значение v-model, поскольку внутренняя интерполяция в textarea игнорируется",
+      "Всегда буквальный внутренний текст, поскольку v-model не может его привязать",
+      "Оба текста, соединённые пробелом",
+      "Атрибут placeholder вместо любого содержимого"
+    ],
+    "correctIndex": 0,
+    "explanation": "Vue привязывает значение textarea через v-model, поэтому написанное вручную внутреннее содержимое не действует как интерполяция. Поле показывает значение модели.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "forms",
+      "v-model"
+    ]
+  },
+  {
+    "id": 450,
+    "type": "theoretical",
+    "question": "При v-model.number пользователь вводит 12px в текстовое поле. Какое значение сохраняет разбор .number?",
+    "options": [
+      "NaN, поскольку вся строка нечисловая",
+      "12, поскольку parseFloat сохраняет ведущий числовой префикс",
+      "Нетронутую строку \"12px\"",
+      "12000, масштабированное числом конечных символов"
+    ],
+    "correctIndex": 1,
+    "explanation": "Модификатор .number использует parseFloat и возвращается к исходной строке только когда результат NaN. Поэтому parseFloat(\"12px\") сохраняет 12.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "v-model",
+      "forms"
+    ]
+  },
+  {
+    "id": 451,
+    "type": "practical",
+    "question": "Что отрендерено, когда view содержит Beta?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst view = ref(\"Beta\")\n</script>\n<template><component :is=\"view\" /></template>\n```",
+    "options": [
+      "Alpha",
+      "Ничего, динамическим именам нужны импорты",
+      "Компонент Beta",
+      "Буквальный текст Beta"
+    ],
+    "correctIndex": 2,
+    "explanation": "Атрибут is выбирает компонент, зарегистрированный под именем Beta. Рендер динамического компонента поэтому показывает содержимое Beta.",
+    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html",
+    "topics": [
+      "components",
+      "templates"
+    ]
+  },
+  {
+    "id": 452,
+    "type": "practical",
+    "question": "С какими атрибутами рендерится якорь?\n\n```\n<script setup>\nconst attr = \"href\"\nconst url = \"/docs\"\n</script>\n<template><a v-bind:[attr]=\"url\">Docs</a></template>\n```",
+    "options": [
+      "attr=\"href\" и url=\"/docs\"",
+      "href=\"[attr]\"",
+      "Никаких атрибутов, динамическим аргументам нужны методы",
+      "href=\"/docs\""
+    ],
+    "correctIndex": 3,
+    "explanation": "Аргумент в скобках вычисляет attr в строку href. Затем атрибут href привязывается к url, что даёт href=\"/docs\".",
+    "docUrl": "https://vuejs.org/api/built-in-directives.html",
+    "topics": [
+      "templates",
+      "directives"
+    ]
+  },
+  {
+    "id": 453,
+    "type": "practical",
+    "question": "Что видит посетитель до монтирования приложения от <p v-cloak>{{ msg }}</p>, когда CSS задаёт [v-cloak] { display: none }?",
+    "options": [
+      "Ничего, абзац скрыт CSS плаща",
+      "Сырой текст с двойными фигурными скобками {{ msg }}",
+      "msg без стилей",
+      "Контур пустого абзаца"
+    ],
+    "correctIndex": 0,
+    "explanation": "Правило display: none применяется, пока v-cloak присутствует до монтирования. Vue удаляет атрибут после монтирования, раскрывая отрендеренный абзац.",
+    "docUrl": "https://vuejs.org/api/built-in-directives.html",
+    "topics": [
+      "directives",
+      "templates"
+    ]
+  },
+  {
+    "id": 454,
+    "type": "practical",
+    "question": "Что пишется в лог после scope.stop() и n.value = 2?\n\n```\n<script setup>\nimport { ref, watchEffect, effectScope } from \"vue\"\nconst n = ref(0)\nconst scope = effectScope()\nscope.run(() => watchEffect(() => console.log(n.value)))\nscope.stop()\nn.value = 2\n</script>\n```",
+    "options": [
+      "0 затем 2",
+      "только 0",
+      "только 2",
+      "Вообще ничего"
+    ],
+    "correctIndex": 1,
+    "explanation": "Эффект писал 0 в лог во время первого запуска внутри области. Остановка области разбирает его, поэтому более позднее изменение на 2 ничего не пишет в лог.",
+    "docUrl": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html",
+    "topics": [
+      "reactivity",
+      "watchEffect"
+    ]
+  },
+  {
+    "id": 455,
+    "type": "practical",
+    "question": "Что пишется в лог?\n\n```\n<script setup>\nimport { ref, unref } from \"vue\"\nconst n = ref(7)\nconsole.log(unref(n))\n</script>\n```",
+    "options": [
+      "Представление объекта ref",
+      "undefined",
+      "7",
+      "Ошибка о приватном доступе к .value"
+    ],
+    "correctIndex": 2,
+    "explanation": "unref читает .value, когда его аргумент — ref. Его лог поэтому печатает нижележащее число 7.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "ref",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 456,
+    "type": "practical",
+    "question": "Что отрендерено после сырого изменения?\n\n```\n<script setup>\nimport { reactive, toRaw } from \"vue\"\nconst s = reactive({ n: 1 })\nconst raw = toRaw(s)\nraw.n = 5\n</script>\n<template><p>{{ s.n }}</p></template>\n```",
+    "options": [
+      "5, поскольку raw и прокси разделяют хранилище и обновляются",
+      "undefined, поскольку сырые объекты не могут рендериться",
+      "NaN, поскольку прокси теряет свою цель",
+      "1 в закэшированном рендере, поскольку сырая запись не запустила эффект"
+    ],
+    "correctIndex": 3,
+    "explanation": "Сырой объект и прокси разделяют одни и те же данные, но только записи через прокси уведомляют эффекты. Обновление не запланировано, поэтому отрендеренный абзац всё ещё показывает предыдущую 1 до реактивного изменения.",
+    "docUrl": "https://vuejs.org/api/reactivity-utilities.html",
+    "topics": [
+      "reactive",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 457,
+    "type": "practical",
+    "question": "Что отрендерено?\n\n```\n<script setup>\nimport { ref, computed } from \"vue\"\nconst base = ref(3)\nconst doubled = computed(() => base.value * 2)\nconst quadrupled = computed(() => doubled.value * 2)\n</script>\n<template><p>{{ quadrupled }}</p></template>\n```",
+    "options": [
+      "12",
+      "6",
+      "3",
+      "24"
+    ],
+    "correctIndex": 0,
+    "explanation": "Цепочка вычисляет base умножить на два, затем этот результат снова умножить на два. При base 3 quadrupled рендерит 12.",
+    "docUrl": "https://vuejs.org/guide/essentials/computed.html",
+    "topics": [
+      "computed",
+      "ref"
+    ]
+  },
+  {
+    "id": 458,
+    "type": "practical",
+    "question": "Что пишется в лог по порядку?\n\n```\n<script setup>\nimport { ref, watch } from \"vue\"\nconst n = ref(0)\nwatch(n, (v, _old, onCleanup) => { onCleanup(() => console.log(\"clean\")); console.log(\"run\" + v) })\nn.value = 1\nn.value = 2\n</script>\n```",
+    "options": [
+      "run1, run2, clean",
+      "run1, clean, run2",
+      "clean, run1, run2",
+      "только run2"
+    ],
+    "correctIndex": 1,
+    "explanation": "Первое изменение запускает колбэк и регистрирует его очистку. Перед вторым запуском Vue вызывает эту очистку, поэтому за run1 следует clean, затем run2.",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "topics": [
+      "watchers",
+      "ref"
+    ]
+  },
+  {
+    "id": 459,
+    "type": "practical",
+    "question": "Потомок бросает ошибку в mounted. Родитель errorCaptured пишет \"parent\" в лог и возвращает false; дедушка errorCaptured написал бы \"grand\" в лог. Что пишется в лог?",
+    "options": [
+      "только grand",
+      "parent и grand",
+      "только parent",
+      "Ничего, ошибки в mounted проглатываются"
+    ],
+    "correctIndex": 2,
+    "explanation": "Возврат false из errorCaptured останавливает распространение. Родитель пишет в лог и обрабатывает ошибку, поэтому хук дедушки не вызывается.",
+    "docUrl": "https://vuejs.org/guide/essentials/lifecycle.html",
+    "topics": [
+      "lifecycle",
+      "components"
+    ]
+  },
+  {
+    "id": 460,
+    "type": "practical",
+    "question": "Потомок объявляет flag с типом [Boolean, String]. Родитель пишет <Child flag />. Что потомок рендерит для flag?",
+    "options": [
+      "\"\"",
+      "undefined",
+      "false",
+      "true"
+    ],
+    "correctIndex": 3,
+    "explanation": "Пустой атрибут приводится к boolean, когда Boolean стоит перед String в объявлении типа. Поэтому flag получает true.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "props",
+      "components"
+    ]
+  },
+  {
+    "id": 461,
+    "type": "practical",
+    "question": "Корень дочернего компонента — <button>Hi</button>, и он не объявляет emits. Родитель помещает @click=\"n++\" на Child при n равном 0. После клика что рендерится?",
+    "options": [
+      "1",
+      "0",
+      "undefined",
+      "Обработчик клика вместо этого становится prop"
+    ],
+    "correctIndex": 0,
+    "explanation": "click не является объявленным emit, поэтому слушатель проваливается к корневому button дочернего компонента. Клик по нему запускает обработчик родителя и увеличивает n до 1.",
+    "docUrl": "https://vuejs.org/guide/components/events.html",
+    "topics": [
+      "emits",
+      "event-handling"
+    ]
+  },
+  {
+    "id": 462,
+    "type": "practical",
+    "question": "У родителя label = \"P\", у потомка собственный label = \"C\", а содержимое слота родителя — {{ label }}. Что рендерится в слоте?",
+    "options": [
+      "C, поскольку содержимое слота использует область потомка",
+      "P, поскольку содержимое слота компилируется в области родителя",
+      "PC, обе привязки объединены",
+      "undefined, поскольку label не является slot prop"
+    ],
+    "correctIndex": 1,
+    "explanation": "Содержимое слота компилируется там, где оно написано. Двойные фигурные скобки читают привязку label родителя, рендеря P независимо от состояния потомка.",
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "topics": [
+      "slots",
+      "templates"
+    ]
+  },
+  {
+    "id": 463,
+    "type": "practical",
+    "question": "Корень предоставляет theme \"red\", средний компонент предоставляет theme \"blue\", а листовой делает inject theme. Что рендерит листовой?",
+    "options": [
+      "\"red\"",
+      "Ошибка неоднозначного провайдера",
+      "\"blue\"",
+      "Оба значения соединены"
+    ],
+    "correctIndex": 2,
+    "explanation": "Инжекция разрешается к ближайшему предку-провайдеру. blue среднего компонента перекрывает red корня для потомков ниже него.",
+    "docUrl": "https://vuejs.org/guide/components/provide-inject.html",
+    "topics": [
+      "provide-inject",
+      "components"
+    ]
+  },
+  {
+    "id": 464,
+    "type": "practical",
+    "question": "Компоненты A и B каждый вызывают useCounter(), создающий собственный ref. A увеличивает один раз. Что рендерят A и B?",
+    "options": [
+      "A рендерит 1 и B рендерит 1",
+      "A рендерит 0 и B рендерит 1",
+      "A рендерит 1 и B рендерит 0",
+      "Оба рендерят undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Каждый вызов композабла создаёт свежее реактивное состояние с областью этого вызова. Увеличение счётчика A оставляет счётчик B в его начальном 0.",
+    "docUrl": "https://vuejs.org/guide/reusability/composables.html",
+    "topics": [
+      "composables",
+      "ref"
+    ]
+  },
+  {
+    "id": 465,
+    "type": "practical",
+    "question": "Что рендерится для picked, когда отмечено радио со значением \"b\"?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst picked = ref(\"b\")\n</script>\n<template><label><input type=\"radio\" value=\"a\" v-model=\"picked\"> A</label><label><input type=\"radio\" value=\"b\" v-model=\"picked\"> B</label><p>{{ picked }}</p></template>\n```",
+    "options": [
+      "b",
+      "true",
+      "1",
+      "[\"b\"]"
+    ],
+    "correctIndex": 0,
+    "explanation": "Группа радио привязывает значение отмеченного радио, а не boolean. Поэтому picked рендерит b.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "v-model",
+      "forms"
+    ]
+  },
+  {
+    "id": 466,
+    "type": "practical",
+    "question": "Что отрендерено, когда ok равно true?\n\n```\n<script setup>\nconst ok = true\n</script>\n<template><template v-if=\"ok\"><span>A</span><span>B</span></template></template>\n```",
+    "options": [
+      "Только A",
+      "A и B без элемента-обёртки",
+      "Элемент template, содержащий оба",
+      "Ничего, template v-if нужен key"
+    ],
+    "correctIndex": 1,
+    "explanation": "Template v-if группирует span под одним условием без создания DOM-обёртки. Оба span рендерятся на месте.",
+    "docUrl": "https://vuejs.org/guide/essentials/conditional.html",
+    "topics": [
+      "v-if",
+      "templates"
+    ]
+  },
+  {
+    "id": 467,
+    "type": "practical",
+    "question": "Какой текст отрендерен?\n\n```\n<script setup>\n</script>\n<template><span v-for=\"(v, k) in { a: 1, b: 2 }\" :key=\"k\">{{ k }}={{ v }} </span></template>\n```",
+    "options": [
+      "1=a 2=b ",
+      "a b ",
+      "a=1 b=2 ",
+      "b=2 a=1 "
+    ],
+    "correctIndex": 2,
+    "explanation": "Итерация по объекту сначала алиасит значение, вторым — ключ. Поэтому каждая запись рендерит свой ключ с последующим значением в порядке вставки.",
+    "docUrl": "https://vuejs.org/guide/essentials/list.html",
+    "topics": [
+      "v-for",
+      "templates"
+    ]
+  },
+  {
+    "id": 468,
+    "type": "practical",
+    "question": "Пользователь нажимает Ctrl+Enter в поле. Что отрендерено?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\n</script>\n<template><input @keydown.enter.exact=\"n++\"><p>{{ n }}</p></template>\n```",
+    "options": [
+      "1",
+      "2",
+      "Enter полностью игнорируется",
+      "0, поскольку .exact отклоняет дополнительный модификатор Ctrl"
+    ],
+    "correctIndex": 3,
+    "explanation": "Модификатор .exact требует, чтобы никакие системные клавиши не нажимались вместе с Enter. Поэтому Ctrl+Enter не запускает обработчик.",
+    "docUrl": "https://vuejs.org/guide/essentials/event-handling.html",
+    "topics": [
+      "event-handling",
+      "forms"
+    ]
+  },
+  {
+    "id": 469,
+    "type": "practical",
+    "question": "Какой атрибут class отрендерен?\n\n```\n<script setup>\n</script>\n<template><div :class=\"[\"base\", { on: true }, { off: false }]\">x</div></template>\n```",
+    "options": [
+      "base on",
+      "base on off",
+      "on",
+      "base [object Object]"
+    ],
+    "correctIndex": 0,
+    "explanation": "Записи массива нормализуются вместе: строка всегда включается, и каждый объект добавляет ключи с истинными значениями. off равно false, поэтому class равен base on.",
+    "docUrl": "https://vuejs.org/guide/essentials/class-and-style.html",
+    "topics": [
+      "class-style-binding",
+      "templates"
+    ]
+  },
+  {
+    "id": 470,
+    "type": "practical",
+    "question": "Опции используют :value с объектами { id: 1 } и { id: 2 }, а picked начинается как второй объект. Что отрендерено?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst picked = ref({ id: 2 })\n</script>\n<template><select v-model=\"picked\"><option :value=\"{ id: 1 }\">One</option><option :value=\"{ id: 2 }\">Two</option></select><p>{{ picked.id }}</p></template>\n```",
+    "options": [
+      "1",
+      "2",
+      "undefined",
+      "\"[object Object]\""
+    ],
+    "correctIndex": 1,
+    "explanation": "Объектные значения option сопоставляются по идентичности в модели. Поэтому picked.id рендерит 2 для выбранного второго option.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "forms",
+      "v-model"
+    ]
+  },
+  {
+    "id": 471,
+    "type": "practical",
+    "question": "Где span появляется в DOM, когда disabled равно true?\n\n```\n<script setup>\n</script>\n<template><div><Teleport to=\"body\" disabled><span>Here</span></Teleport></div></template>\n```",
+    "options": [
+      "Добавлен к body",
+      "Полностью удалён из DOM",
+      "Внутри div в его логическом месте",
+      "Дублирован в обоих местах"
+    ],
+    "correctIndex": 2,
+    "explanation": "Отключённый Teleport рендерит своих потомков на месте. Поэтому span остаётся внутри окружающего div вместо перемещения к body.",
+    "docUrl": "https://vuejs.org/guide/built-ins/teleport.html",
+    "topics": [
+      "teleport",
+      "components"
+    ]
+  },
+  {
+    "id": 472,
+    "type": "practical",
+    "question": "Асинхронный потомок под Suspense бросает ошибку во время setup, и предок errorCaptured пишет \"caught\" в лог. Что показано вместо fallback?",
+    "options": [
+      "Fallback-слот навсегда",
+      "Потомок отрендерен с пустыми данными",
+      "Пустая граница Suspense",
+      "Запускается путь обработки ошибок, при этом предок пишет \"caught\" в лог"
+    ],
+    "correctIndex": 3,
+    "explanation": "Suspense обрабатывает ожидающее состояние, а не сбои. Отклонение распространяется к обработке ошибок, где запускается хук errorCaptured предка.",
+    "docUrl": "https://vuejs.org/guide/built-ins/suspense.html",
+    "topics": [
+      "suspense",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 473,
+    "type": "practical",
+    "question": "При <KeepAlive include=\"Alpha\"> Alpha устанавливает локальный текст, пользователь переключается на Beta и обратно. Что происходит с текстом Alpha?",
+    "options": [
+      "Он сохраняется, поскольку Alpha был закэширован",
+      "Он сбрасывается, поскольку Beta заменил его",
+      "Он становится undefined",
+      "Он копируется в Beta"
+    ],
+    "correctIndex": 0,
+    "explanation": "include сопоставляет Alpha по имени, поэтому KeepAlive кэширует его экземпляр. Возврат к Alpha реактивирует его с сохранённым локальным текстом.",
+    "docUrl": "https://vuejs.org/guide/built-ins/keep-alive.html",
+    "topics": [
+      "keep-alive",
+      "components"
+    ]
+  },
+  {
+    "id": 474,
+    "type": "practical",
+    "question": "При :css=\"false\" и хуке ухода, ещё не вызвавшем done, что происходит с уходящим элементом?",
+    "options": [
+      "Он всё равно удаляется немедленно",
+      "Он остаётся до вызова хуком done()",
+      "Он переключается обратно во вход",
+      "Vue ждёт один тик, затем удаляет его"
+    ],
+    "correctIndex": 1,
+    "explanation": "При отключённых CSS-переходах время удаления принадлежит хукам. Vue оставляет элемент на месте, пока done() не просигнализирует о завершении ухода.",
+    "docUrl": "https://vuejs.org/guide/built-ins/transition.html",
+    "topics": [
+      "transitions",
+      "custom-directives"
+    ]
+  },
+  {
+    "id": 475,
+    "type": "practical",
+    "question": "После изменения n с 0 на 1 что пишет директива в лог?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(0)\nconst vLog = (el, binding) => console.log(\"updated \" + binding.value)\n</script>\n<template><p v-log=\"n\">{{ n }}</p></template>\n```",
+    "options": [
+      "\"updated 0\" только",
+      "Ничего, директивы-функции никогда не запускаются после монтирования",
+      "\"updated 1\"",
+      "\"mounted 1\""
+    ],
+    "correctIndex": 2,
+    "explanation": "Директива в форме функции вызывается на mounted и updated. Поэтому обновление после того, как n становится 1, пишет updated 1 в лог.",
+    "docUrl": "https://vuejs.org/guide/reusability/custom-directives.html",
+    "topics": [
+      "custom-directives",
+      "watchers"
+    ]
+  },
+  {
+    "id": 476,
+    "type": "practical",
+    "question": "Что отрендерено?\n\n```\n<script>\nconst mixin = { methods: { label() { return \"from mixin\" } } }\nexport default {\n  mixins: [mixin],\n  template: \"{{ label() }}\"\n}\n</script>\n```",
+    "options": [
+      "undefined",
+      "Ошибка, миксины не могут добавлять методы",
+      "\"component\"",
+      "\"from mixin\""
+    ],
+    "correctIndex": 3,
+    "explanation": "Опции из миксинов объединяются в компонент, включая методы, которые компонент не переопределяет. Поэтому label() возвращает строку миксина.",
+    "docUrl": "https://vuejs.org/api/options-composition.html",
+    "topics": [
+      "mixins",
+      "options-api"
+    ]
+  },
+  {
+    "id": 477,
+    "type": "practical",
+    "question": "Что пишется в лог, когда n меняется с 2 на 5?\n\n```\n<script>\nexport default {\n  data() { return { n: 2 } },\n  watch: { n(now, before) { console.log(now, before, this.n) } }\n}\n</script>\n```",
+    "options": [
+      "5 2 5",
+      "2 5 2",
+      "5 5 5",
+      "Ничего, обработчики watch не получают this"
+    ],
+    "correctIndex": 0,
+    "explanation": "Обработчики Options watch получают новое и старое значения при this, привязанном к экземпляру. После изменения они пишут 5, 2 и текущее this.n, равное 5.",
+    "docUrl": "https://vuejs.org/api/options-composition.html",
+    "topics": [
+      "options-api",
+      "watchers"
+    ]
+  },
+  {
+    "id": 478,
+    "type": "practical",
+    "question": "Родитель меняет count с 3 на 8. Что рендерит потомок?\n\n```\n<script setup>\nconst { count } = defineProps([\"count\"])\n</script>\n<template><p>{{ count }}</p></template>\n```",
+    "options": [
+      "3, замороженное в момент деструктуризации",
+      "8, поскольку деструктурированные props остаются реактивными",
+      "undefined",
+      "Предупреждение и никакого вывода"
+    ],
+    "correctIndex": 1,
+    "explanation": "В текущих сборках Vue деструктурированные props компилируются в реактивные обращения. Поэтому шаблон потомка перерендеривается с новым count 8.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "composition-api",
+      "props"
+    ]
+  },
+  {
+    "id": 479,
+    "type": "practical",
+    "question": "SFC с <style module> определяет .title { color: red; }. Что :class=\"$style.title\" помещает на элемент?",
+    "options": [
+      "Буквальную строку title",
+      "Никакого класса, модулям нужна глобальная регистрация",
+      "Сгенерированное хешированное имя класса для title",
+      "Текст селектора \".title\""
+    ],
+    "correctIndex": 2,
+    "explanation": "Обработка CSS-модулей переписывает имена классов во избежание коллизий. $style.title предоставляет сгенерированное имя, соответствующее написанному вручную классу title.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/sfc.html",
+    "topics": [
+      "sfc",
+      "class-style-binding"
+    ]
+  },
+  {
+    "id": 480,
+    "type": "practical",
+    "question": "Что отрендерено после однократного увеличения source.value?\n\n```\n<script setup>\nimport { ref, toRef } from \"vue\"\nconst source = ref(2)\nconst doubled = toRef(() => source.value * 2)\nsource.value++\n</script>\n<template><p>{{ doubled }}</p></template>\n```",
+    "options": [
+      "4",
+      "undefined",
+      "2",
+      "6"
+    ],
+    "correctIndex": 3,
+    "explanation": "toRef с геттером создаёт связанный ref только для чтения. После того как source становится 3, doubled пересчитывается в 6.",
+    "docUrl": "https://vuejs.org/api/reactivity-utilities.html",
+    "topics": [
+      "toRefs",
+      "ref"
+    ]
+  },
+  {
+    "id": 481,
+    "type": "practical",
+    "question": "Что пишется в лог?\n\n```\n<script setup>\nimport { readonly, isReadonly } from \"vue\"\nconst ro = readonly({ n: 1 })\nconsole.log(isReadonly(ro), isReadonly({ n: 1 }))\n</script>\n```",
+    "options": [
+      "true false",
+      "false false",
+      "true true",
+      "undefined undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "isReadonly специально обнаруживает readonly-прокси. Оборачиваемый объект сообщает true, а обычный объект сообщает false.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "readonly",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 482,
+    "type": "practical",
+    "question": "flag переключается в false, затем меняется a, затем меняется b. Что пишет эффект в лог после переключения?\n\n```\n<script setup>\nimport { ref, watchEffect } from \"vue\"\nconst flag = ref(true)\nconst a = ref(0)\nconst b = ref(0)\nwatchEffect(() => console.log(flag.value ? a.value : b.value))\nflag.value = false\na.value = 1\nb.value = 1\n</script>\n```",
+    "options": [
+      "Два лога, для a затем b",
+      "Только изменение b пишет 1 в лог, поскольку a больше не читается",
+      "Ничего после переключения",
+      "Ошибка об условных зависимостях"
+    ],
+    "correctIndex": 1,
+    "explanation": "Каждый запуск повторно собирает зависимости из фактически прочитанного. Когда flag равен false, эффект читает b вместо a, поэтому изменение a больше его не запускает.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "watchEffect",
+      "watchers"
+    ]
+  },
+  {
+    "id": 483,
+    "type": "practical",
+    "question": "Что пишется в лог после одного клика?\n\n```\n<script setup>\nimport { ref, nextTick } from \"vue\"\nconst show = ref(false)\nasync function go() { show.value = true; await nextTick(); console.log(document.querySelector(\"p\").textContent) }\n</script>\n<template><div><button @click=\"go\">go</button><p v-if=\"show\">New</p></div></template>\n```",
+    "options": [
+      "null",
+      "Ошибка, элемент ещё не в DOM",
+      "\"New\", поскольку nextTick дождался сброса",
+      "undefined, всегда"
+    ],
+    "correctIndex": 2,
+    "explanation": "Переключение show планирует рендер, который сбрасывается асинхронно. Ожидание nextTick продолжает работу после сброса, поэтому запрос находит новый абзац.",
+    "docUrl": "https://vuejs.org/api/general.html",
+    "topics": [
+      "nextTick",
+      "v-if"
+    ]
+  },
+  {
+    "id": 484,
+    "type": "practical",
+    "question": "При scrollBehavior, возвращающем { top: 0 } у роутера, что происходит при навигации на новую страницу?",
+    "options": [
+      "Смена маршрута задерживается на один тик",
+      "Предыдущая страница остаётся прокрученной на месте",
+      "Новая запись истории блокируется",
+      "Окно прокручивается наверх для новой страницы"
+    ],
+    "correctIndex": 3,
+    "explanation": "scrollBehavior решает позицию прокрутки для каждой навигации. Возврат top 0 сбрасывает окно наверх при рендере нового маршрута.",
+    "docUrl": "https://router.vuejs.org/guide/",
+    "topics": [
+      "vue-router",
+      "components"
+    ]
+  },
+  {
+    "id": 485,
+    "type": "practical",
+    "question": "Что рендерит хранилище после $patch?\n\n```\n<script setup>\nimport { useShop } from \"./stores/shop\"\nconst store = useShop()\nstore.$patch({ count: 5 })\n</script>\n<template><p>{{ store.count }}</p></template>\n```",
+    "options": [
+      "5",
+      "Неизменённый предыдущий count",
+      "undefined, $patch нужна функция",
+      "Объект результата PATCH-запроса"
+    ],
+    "correctIndex": 0,
+    "explanation": "$patch объединяет объект частичного состояния в хранилище. Поэтому count становится 5, и шаблон рендерит новое значение.",
+    "docUrl": "https://pinia.vuejs.org/introduction.html",
+    "topics": [
+      "pinia",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 486,
+    "type": "practical",
+    "question": "Разработчик кликает событие компонента во временной шкале Devtools. Какая дополнительная информация показана?",
+    "options": [
+      "Размер продакшн-бандла для этого события",
+      "Payload, с которым было испущено это событие",
+      "Заголовки ответа сервера",
+      "Ничего, записи временной шкалы — только метки"
+    ],
+    "correctIndex": 1,
+    "explanation": "Записи временной шкалы раскрываются в детали, записанные для события. Для emits компонентов это включает аргументы payload, что помогает отслеживать поток данных.",
+    "docUrl": "https://devtools.vuejs.org/guide/installation",
+    "topics": [
+      "devtools",
+      "emits"
+    ]
+  },
+  {
+    "id": 487,
+    "type": "practical",
+    "question": "Что утверждает этот тест?\n\n```\nimport { mount } from \"@vue/test-utils\"\nimport { ref } from \"vue\"\ntest(\"increments\", async () => {\n  const w = mount({ setup() { const n = ref(0); return { n } }, template: \"<button @click=\\\"n++\\\">{{ n }}</button>\" })\n  await w.get(\"button\").trigger(\"click\")\n  expect(w.text()).toBe(\"1\")\n})\n```",
+    "options": [
+      "Текст кнопки остаётся 0 до перемонтирования",
+      "Тест не находит элемент button",
+      "Что отрендеренный текст стал \"1\" после сброса обновления",
+      "Что trigger бросает ошибку для нативных кликов"
+    ],
+    "correctIndex": 2,
+    "explanation": "trigger возвращает промис, разрешающийся после сброса обновлений Vue. Его ожидание позволяет инкременту отрендериться, поэтому утверждение читает текст 1.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/testing.html",
+    "topics": [
+      "testing",
+      "event-handling"
+    ]
+  },
+  {
+    "id": 488,
+    "type": "practical",
+    "question": "Серверный HTML рендерит метку времени, отличную от той, что клиент рендерил бы при hydration. Что делает Vue?",
+    "options": [
+      "Он навсегда тихо сохраняет серверный текст",
+      "Он повторно загружает серверную страницу",
+      "Он преобразует страницу в CSR перезагрузкой",
+      "Он предупреждает о несоответствии hydration и обновляет DOM до клиентского рендера"
+    ],
+    "correctIndex": 3,
+    "explanation": "Hydration сравнивает клиентское дерево с серверным DOM. Несоответствие сообщается в разработке, и клиентский DOM исправляется до его отрендеренного вывода.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/ssr.html",
+    "topics": [
+      "ssr",
+      "components"
+    ]
+  },
+  {
+    "id": 489,
+    "type": "practical",
+    "question": "Страница Nuxt использует useFetch для своего заголовка на сервере. Что происходит при hydration этой страницы клиентом?",
+    "options": [
+      "useFetch повторно использует сериализованные данные payload вместо повторной загрузки",
+      "Клиент отбрасывает серверный HTML",
+      "useFetch запускается только на клиенте после hydration",
+      "Заголовок загружается заново при каждой смене маршрута"
+    ],
+    "correctIndex": 0,
+    "explanation": "useFetch сохраняет серверные результаты в payload, встроенном в страницу. Hydrated-страницы поэтому повторно используют эти данные без дублирующего запроса.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt",
+      "ssr"
+    ]
+  },
+  {
+    "id": 490,
+    "type": "practical",
+    "question": "Во время разработки Vite разработчик редактирует шаблон открытого SFC. Что делает HMR через плагин Vue?",
+    "options": [
+      "Перезапускает dev-сервер с нуля",
+      "Обновляет только этот компонент в браузере без полной перезагрузки",
+      "Пересобирает весь продакшн-бандл",
+      "Применяет изменения только после ручного обновления"
+    ],
+    "correctIndex": 1,
+    "explanation": "Плагин Vue для Vite отслеживает SFC-модули для горячих обновлений. Редактирование шаблона горячо патчит запущенную страницу вместо её полной перезагрузки.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/tooling.html",
+    "topics": [
+      "vite",
+      "sfc"
+    ]
+  },
+  {
+    "id": 491,
+    "type": "practical",
+    "question": "Страница много раз перерендеривается, пока полностью статический блок заголовка никогда не меняется. При статическом поднятии что происходит с этим блоком?",
+    "options": [
+      "Он пересоздаётся с нуля при каждом рендере",
+      "Он перемещается в web worker",
+      "Его vnode создаётся один раз и повторно используется между рендерами",
+      "Он становится только серверно рендерящимся"
+    ],
+    "correctIndex": 2,
+    "explanation": "Компилятор выносит создание статического vnode из функции рендера. Более поздние рендеры повторно используют закэшированный vnode вместо перестройки этого поддерева.",
+    "docUrl": "https://vuejs.org/guide/best-practices/performance.html",
+    "topics": [
+      "performance",
+      "templates"
+    ]
+  },
+  {
+    "id": 492,
+    "type": "practical",
+    "question": "Рекурсивный TreeNode рендерит своих потомков самим собой, названным по имени файла SFC. Для узла a с потомком b какой текст рендерится?",
+    "options": [
+      "Только a, рекурсия останавливается на одном уровне",
+      "Ошибка бесконечного цикла",
+      "Undefined, самоссылке нужна глобальная регистрация",
+      "a с последующим b, вложенным рекурсией"
+    ],
+    "correctIndex": 3,
+    "explanation": "Компонент разрешает собственное имя в своём шаблоне и рендерится один раз на узел. Поэтому узел a показывает себя с последующим своим потомком b.",
+    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html",
+    "topics": [
+      "components",
+      "sfc"
+    ]
+  },
+  {
+    "id": 493,
+    "type": "practical",
+    "question": "Сеттер customRef использует setTimeout перед присваиванием и вызовом trigger. Ввод двух быстрых значений заканчивается последним после задержки. Что в итоге рендерится?",
+    "options": [
+      "Последнее введённое значение после отложенного trigger",
+      "Только первое введённое значение",
+      "Ничего, customRef нельзя использовать в шаблонах",
+      "undefined до перемонтирования компонента"
+    ],
+    "correctIndex": 0,
+    "explanation": "Пользовательский сеттер откладывает и сохранение, и запуск. Только когда таймер срабатывает, trigger уведомляет эффекты, рендеря финальное устоявшееся значение.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "reactivity",
+      "ref"
+    ]
+  },
+  {
+    "id": 494,
+    "type": "practical",
+    "question": "Потомок объявляет disabled как Boolean. Родитель пишет <Child disabled />. Что {{ disabled }} рендерит в потомке?",
+    "options": [
+      "\"\"",
+      "true",
+      "false",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Голый атрибут boolean-prop приводится к true. Поэтому потомок получает и рендерит true для disabled.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "props",
+      "components"
+    ]
+  },
+  {
+    "id": 495,
+    "type": "practical",
+    "question": "Что отрендерено?\n\n```\n<script setup>\nconst items = [1, 2]\n</script>\n<template><List v-for=\"item in items\" :key=\"item\" v-slot=\"p\">{{ p.item }}</List></template>\n```",
+    "options": [
+      "Только 2, побеждает последний вызов слота",
+      "undefined для обоих слотов",
+      "1 затем 2, один scoped-слот на List",
+      "Весь массив items дважды"
+    ],
+    "correctIndex": 2,
+    "explanation": "Каждый экземпляр List рендерит свой scoped-слот со своим prop item. Две итерации поэтому рендерят 1 затем 2.",
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "topics": [
+      "slots",
+      "v-for"
+    ]
+  },
+  {
+    "id": 496,
+    "type": "practical",
+    "question": "Что пишется в лог в итоге?\n\n```\n<script setup>\nimport { ref, watch } from \"vue\"\nconst n = ref(0)\nwatch(n, (v) => console.log(v), { once: true })\nn.value = 1\nn.value = 2\n</script>\n```",
+    "options": [
+      "1 и 2",
+      "только 2",
+      "Ошибка, once не является опцией watch",
+      "только 1"
+    ],
+    "correctIndex": 3,
+    "explanation": "При once: true наблюдатель останавливается после первого вызова. Изменение n на 1 пишет 1 в лог, а более позднее изменение на 2 игнорируется.",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "topics": [
+      "watchers",
+      "ref"
+    ]
+  },
+  {
+    "id": 497,
+    "type": "practical",
+    "question": "Для потомка KeepAlive, появляющегося впервые, в каком порядке эти хуки пишут в лог?\n\n```\n<script setup>\nimport { onMounted, onActivated } from \"vue\"\nonMounted(() => console.log(\"mounted\"))\nonActivated(() => console.log(\"activated\"))\n</script>\n<template><p>x</p></template>\n```",
+    "options": [
+      "mounted, activated",
+      "activated, mounted",
+      "только activated",
+      "только mounted"
+    ],
+    "correctIndex": 0,
+    "explanation": "Только что закэшированный компонент сначала монтируется, затем активируется для показа. Только более поздние реактивации пишут activated в лог без нового mounted.",
+    "docUrl": "https://vuejs.org/guide/essentials/lifecycle.html",
+    "topics": [
+      "lifecycle",
+      "keep-alive"
+    ]
+  },
+  {
+    "id": 498,
+    "type": "practical",
+    "question": "Элементы [A, B] со стабильными ключами id развёрнуты, и у A было локальное состояние счётчика 3. Где это состояние после разворота?",
+    "options": [
+      "Потеряно, поскольку переупорядочение сбрасывает компоненты",
+      "С элементом A на его новой позиции, поскольку ключ следует за элементом",
+      "Закреплено на первой позиции независимо от элемента",
+      "Скопировано в оба A и B"
+    ],
+    "correctIndex": 1,
+    "explanation": "Повторное использование сопоставляется по ключу, поэтому экземпляр, несущий состояние, перемещается со своим элементом. После разворота состояние счётчика A следует за A.",
+    "docUrl": "https://vuejs.org/guide/essentials/list.html",
+    "topics": [
+      "v-for",
+      "components"
+    ]
+  },
+  {
+    "id": 499,
+    "type": "practical",
+    "question": "Что показывает textarea?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst bio = ref(\"from model\")\n</script>\n<template><textarea v-model=\"bio\">inner text</textarea></template>\n```",
+    "options": [
+      "\"inner text\"",
+      "Оба текста соединены",
+      "\"from model\"",
+      "Пустое поле"
+    ],
+    "correctIndex": 2,
+    "explanation": "v-model привязывает значение textarea из модели, перекрывая написанное вручную внутреннее содержимое. Поэтому поле показывает from model.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "forms",
+      "v-model"
+    ]
+  },
+  {
+    "id": 500,
+    "type": "practical",
+    "question": "Пользователь вводит / набирает 12px в это поле, смоделированное через v-model.number. Что отрендерено?\n\n```\n<script setup>\nimport { ref } from \"vue\"\nconst n = ref(\"\")\n</script>\n<template><input v-model.number=\"n\"><p>{{ n }}</p></template>\n```",
+    "options": [
+      "\"12px\"",
+      "NaN",
+      "Пустой абзац",
+      "12"
+    ],
+    "correctIndex": 3,
+    "explanation": "Модификатор .number разбирает через parseFloat, который читает ведущий числовой префикс. Ввод 12px поэтому сохраняет и рендерит 12.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "v-model",
+      "forms"
     ]
   }
 ];
