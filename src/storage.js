@@ -6,6 +6,7 @@ export const STORAGE_KEYS = {
   questionMode: 'vue-test-game-question-mode',
   questionTopics: 'vue-test-game-question-topics',
   gameMode: 'vue-test-game-game-mode',
+  timer: 'vue-test-game-timer',
 };
 
 export function readStoredValue(key) {
