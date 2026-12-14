@@ -8886,5 +8886,14347 @@ export const questions = [
       "v-model",
       "forms"
     ]
+  },
+  {
+    "id": 501,
+    "type": "theoretical",
+    "question": "Dans un template, quelle balise résout un composant importé sous le nom `UserCard` dans un SFC ?",
+    "options": [
+      "<UserCard /> ou <user-card />",
+      "<usercard> uniquement, en minuscules et sans trait d'union",
+      "<user_card />",
+      "<div data-component=\"UserCard\">"
+    ],
+    "correctIndex": 0,
+    "explanation": "Vue résout les noms en PascalCase et en kebab-case vers le même composant importé, donc les deux orthographes fonctionnent, tandis qu'un mot simple en minuscules est traité comme un élément natif.",
+    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html",
+    "topics": [
+      "components"
+    ]
+  },
+  {
+    "id": 502,
+    "type": "theoretical",
+    "question": "Pourquoi `<input>` compte-t-il comme un élément natif plutôt que comme un composant dans un template ?",
+    "options": [
+      "Parce que les inputs ne peuvent pas avoir d'événements",
+      "Parce qu'il est en minuscules, sans trait d'union et non enregistré",
+      "Parce que les composants doivent être écrits en TypeScript",
+      "Parce que le navigateur interdit les balises enfants sur cet élément"
+    ],
+    "correctIndex": 1,
+    "explanation": "La résolution cherche une liaison enregistrée ou importée dont la forme PascalCase/kebab correspond ; une balise ordinaire en minuscules retombe sur un élément HTML natif.",
+    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html",
+    "topics": [
+      "components",
+      "templates"
+    ]
+  },
+  {
+    "id": 503,
+    "type": "theoretical",
+    "question": "Que change `defineOptions({ name: \"UserCard\" })` dans `<script setup>` ?",
+    "options": [
+      "Il enregistre le composant globalement",
+      "Il style l'élément racine du composant",
+      "Il donne au SFC un nom de composant explicite pour les devtools, la récursivité et la correspondance KeepAlive",
+      "Il rend toutes les props obligatoires"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'option name définit le nom du composant utilisé par Vue Devtools, par include/exclude de KeepAlive et par la résolution récursive, sans changer le rendu.",
+    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html",
+    "topics": [
+      "components",
+      "sfc"
+    ]
+  },
+  {
+    "id": 504,
+    "type": "theoretical",
+    "question": "Deux instances du même composant sont montées. Quel est le rapport entre leur état local par défaut ?",
+    "options": [
+      "Elles partagent un seul objet de données",
+      "Elles partagent leur état uniquement si on leur donne la même key",
+      "La deuxième instance copie la première après le montage",
+      "Chaque instance obtient son propre état, car data/setup s'exécute par instance"
+    ],
+    "correctIndex": 3,
+    "explanation": "Chaque instance de composant exécute son propre setup/data, donc l'état local mutable est isolé, sauf si le parent partage délibérément un objet réactif.",
+    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html",
+    "topics": [
+      "components",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 505,
+    "type": "theoretical",
+    "question": "Dans `<component :is=\"current\" />`, que contrôle la liaison `is` ?",
+    "options": [
+      "La définition du composant à rendre dynamiquement",
+      "Si le composant est visible",
+      "Uniquement la key de l'élément pour le diffing des listes",
+      "Le mode d'affichage CSS"
+    ],
+    "correctIndex": 0,
+    "explanation": "La prop `is` sélectionne le composant (nom, définition ou balise native) que le composant dynamique rend, ce qui permet à un seul placeholder d'échanger des types de composants.",
+    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html",
+    "topics": [
+      "components"
+    ]
+  },
+  {
+    "id": 506,
+    "type": "theoretical",
+    "question": "Pourquoi les templates SFC peuvent-ils utiliser des balises auto-fermantes comme `<Child />`, même pour des composants avec des enfants dans les templates DOM ?",
+    "options": [
+      "L'auto-fermeture est toujours analysée comme void dans les chaînes HTML",
+      "Dans les SFC, le template est précompilé, donc les balises de composant auto-fermantes sont autorisées",
+      "Vue ignore la balise fermante, donc toute balise peut s'auto-fermer",
+      "Seuls les éléments natifs peuvent s'auto-fermer"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les templates SFC précompilés ne sont pas soumis à l'analyse des éléments void du HTML, donc `<Child />` est sûr ; dans les templates in-DOM, il faut utiliser une balise fermante explicite.",
+    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html",
+    "topics": [
+      "components",
+      "sfc"
+    ]
+  },
+  {
+    "id": 507,
+    "type": "theoretical",
+    "question": "Un parent passe `class=\"wide\"` à un enfant multi-root. Où va la classe ?",
+    "options": [
+      "Elle est abandonnée avec un avertissement",
+      "Elle est appliquée à chaque élément racine",
+      "Elle est appliquée à tous les éléments racines par héritage",
+      "Elle devient automatiquement une prop"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les attributs de fallthrough sont hérités par toutes les racines du fragment d'un composant multi-root, contrairement à un composant single-root où la cible est unique et claire.",
+    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html",
+    "topics": [
+      "components",
+      "props"
+    ]
+  },
+  {
+    "id": 508,
+    "type": "theoretical",
+    "question": "Que devient un listener comme `@click` sur un composant qui ne le déclare pas dans emits ?",
+    "options": [
+      "Il est abandonné",
+      "Vue génère toujours une erreur en production",
+      "Il devient une prop nommée click",
+      "Il retombe sur l'élément racine comme listener natif"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les listeners non déclarés retombent sur l'élément racine, car emits ne retire leur nom du fallthrough que lorsqu'ils sont déclarés.",
+    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html",
+    "topics": [
+      "components",
+      "emits"
+    ]
+  },
+  {
+    "id": 509,
+    "type": "theoretical",
+    "question": "Pourquoi le PascalCase est-il recommandé pour les balises de composants dans les SFC ?",
+    "options": [
+      "Le HTML met les noms de balises en minuscules dans les templates précompilés, donc le PascalCase reste sans ambiguïté",
+      "Vue rejette le kebab-case dans les SFC",
+      "Les navigateurs exigent des custom elements en majuscules",
+      "Le PascalCase active le scoping CSS"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les templates précompilés préservent la casse, donc le PascalCase signale clairement un composant et évite la confusion avec des éléments minuscules natifs ou inconnus.",
+    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html",
+    "topics": [
+      "components",
+      "sfc"
+    ]
+  },
+  {
+    "id": 510,
+    "type": "theoretical",
+    "question": "Quel est le rôle du `name` d'un composant dans la correspondance include/exclude de KeepAlive ?",
+    "options": [
+      "Il doit être égal au chemin du fichier",
+      "Il est comparé au nom du composant, qui peut venir de defineOptions ou du nom de fichier du SFC",
+      "Il est comparé à la première classe CSS",
+      "Il ne compte qu'en production"
+    ],
+    "correctIndex": 1,
+    "explanation": "KeepAlive fait correspondre des noms, donc un nom de composant explicite ou inféré détermine si une instance est mise en cache ou exclue.",
+    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html",
+    "topics": [
+      "components",
+      "keep-alive"
+    ]
+  },
+  {
+    "id": 511,
+    "type": "theoretical",
+    "question": "Que peut être une expression JavaScript à l'intérieur de `{{ ... }}` dans un template ?",
+    "options": [
+      "N'importe quelle instruction, y compris `if`",
+      "Uniquement le nom d'un ref réactif",
+      "Une seule expression, appelant éventuellement des fonctions ou utilisant un ternaire",
+      "Uniquement des littéraux de chaîne"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le contenu des moustaches doit être une seule expression, car il est évalué en une valeur ; des instructions comme `if` ne peuvent pas produire directement cette valeur.",
+    "docUrl": "https://vuejs.org/guide/essentials/template-syntax.html",
+    "topics": [
+      "templates"
+    ]
+  },
+  {
+    "id": 512,
+    "type": "theoretical",
+    "question": "Où `v-html` peut-il être utilisé en sécurité vu son risque XSS ?",
+    "options": [
+      "Partout où une entrée utilisateur est affichée",
+      "Il échappe automatiquement les scripts",
+      "Uniquement dans une balise <script>",
+      "Uniquement avec du HTML de confiance ou assaini, car il insère du balisage brut"
+    ],
+    "correctIndex": 3,
+    "explanation": "v-html analyse la chaîne comme du HTML plutôt que comme du texte, donc une entrée non fiable devient du balisage et peut exécuter un contenu injecté si elle n'est pas assainie.",
+    "docUrl": "https://vuejs.org/guide/essentials/template-syntax.html",
+    "topics": [
+      "templates"
+    ]
+  },
+  {
+    "id": 513,
+    "type": "theoretical",
+    "question": "Que fait `v-text` différemment de `{{ value }}` ?",
+    "options": [
+      "Il définit textContent, en remplaçant tout contenu enfant",
+      "Il rend du HTML",
+      "Il évalue le nom de l'attribut",
+      "Il ne fonctionne que sur les éléments <input>"
+    ],
+    "correctIndex": 0,
+    "explanation": "v-text assigne textContent, donc le balisage de la valeur reste littéral et les enfants existants sont remplacés par la valeur texte unique.",
+    "docUrl": "https://vuejs.org/guide/essentials/template-syntax.html",
+    "topics": [
+      "templates"
+    ]
+  },
+  {
+    "id": 514,
+    "type": "theoretical",
+    "question": "L'interpolation `{{ ... }}` peut-elle être utilisée pour la valeur d'un attribut ?",
+    "options": [
+      "Oui, partout où un attribut apparaît",
+      "Non, les attributs exigent `v-bind`, car les moustaches sont réservées au texte",
+      "Uniquement pour les attributs class",
+      "Uniquement si l'attribut est déjà dynamique"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les moustaches ne fonctionnent que dans les nœuds texte ; les valeurs d'attributs doivent utiliser `:attr=\"expr\"` pour que Vue puisse définir l'attribut comme une liaison.",
+    "docUrl": "https://vuejs.org/guide/essentials/template-syntax.html",
+    "topics": [
+      "templates"
+    ]
+  },
+  {
+    "id": 515,
+    "type": "theoretical",
+    "question": "Que se passe-t-il si une expression de template lève une erreur pendant le rendu ?",
+    "options": [
+      "Vue rend silencieusement un texte vide",
+      "Vue réessaie avec le rendu serveur",
+      "L'erreur se propage à la gestion d'erreurs et le rendu de ce sous-arbre échoue",
+      "Seul un avertissement est affiché en production"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les expressions de template sont du JavaScript ordinaire évalué pendant le rendu, donc une exception suit la propagation normale des erreurs jusqu'aux handlers app/errorCaptured.",
+    "docUrl": "https://vuejs.org/guide/essentials/template-syntax.html",
+    "topics": [
+      "templates"
+    ]
+  },
+  {
+    "id": 516,
+    "type": "theoretical",
+    "question": "En quoi se compile le raccourci `:title=\"msg\"` ?",
+    "options": [
+      "Un slot nommé title",
+      "`v-on:title=\"msg\"`",
+      "Un attribut littéralement nommé `:title`",
+      "`v-bind:title=\"msg\"`"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le deux-points est le raccourci de v-bind, donc la valeur de l'expression est liée à l'attribut title plutôt qu'écrite comme texte statique.",
+    "docUrl": "https://vuejs.org/guide/essentials/template-syntax.html",
+    "topics": [
+      "templates",
+      "directives"
+    ]
+  },
+  {
+    "id": 517,
+    "type": "theoretical",
+    "question": "En quoi se compile le raccourci `@click=\"save\"` ?",
+    "options": [
+      "`v-on:click=\"save\"`",
+      "`v-bind:click=\"save\"`",
+      "Une classe dynamique nommée click",
+      "`v-if:click=\"save\"`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le préfixe @ est le raccourci de v-on, qui attache save comme handler de l'événement click.",
+    "docUrl": "https://vuejs.org/guide/essentials/template-syntax.html",
+    "topics": [
+      "templates",
+      "event-handling"
+    ]
+  },
+  {
+    "id": 518,
+    "type": "theoretical",
+    "question": "Pourquoi les expressions de template ont-elles accès aux liaisons setup de premier niveau sans préfixe ?",
+    "options": [
+      "Les templates s'exécutent dans le scope global",
+      "Le template est compilé dans le scope de setup",
+      "Vue les copie dans window",
+      "`<script setup>` expose automatiquement ses liaisons de premier niveau à son propre template"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le compilateur SFC expose les liaisons de premier niveau de setup au scope du template, donc les refs et les fonctions peuvent être référencés directement par leur nom.",
+    "docUrl": "https://vuejs.org/guide/essentials/template-syntax.html",
+    "topics": [
+      "templates",
+      "composition-api"
+    ]
+  },
+  {
+    "id": 519,
+    "type": "theoretical",
+    "question": "Lequel n'est PAS valide comme expression de template ?",
+    "options": [
+      "`count + 1`",
+      "`user.name.toUpperCase()`",
+      "`count++` comme bloc d'instructions",
+      "`ok ? \"yes\" : \"no\"`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les affectations avec ++ peuvent apparaître, mais un bloc d'instructions ne peut pas produire la valeur unique dont une interpolation a besoin ; les expressions s'évaluent en un seul résultat.",
+    "docUrl": "https://vuejs.org/guide/essentials/template-syntax.html",
+    "topics": [
+      "templates"
+    ]
+  },
+  {
+    "id": 520,
+    "type": "theoretical",
+    "question": "Comment Vue traite-t-il une valeur `null` ou `undefined` dans `{{ value }}` ?",
+    "options": [
+      "Il affiche le mot \"undefined\"",
+      "Il rend la valeur précédente",
+      "Il lève une erreur de rendu",
+      "Il ne rend rien (texte vide)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les valeurs interpolées nullish sont normalisées en texte vide, donc une valeur optionnelle absente laisse un nœud texte vide.",
+    "docUrl": "https://vuejs.org/guide/essentials/template-syntax.html",
+    "topics": [
+      "templates"
+    ]
+  },
+  {
+    "id": 521,
+    "type": "theoretical",
+    "question": "Qu'est-ce qu'une directive dans les templates Vue ?",
+    "options": [
+      "Un attribut spécial préfixé par `v-` qui applique un comportement réactif quand sa valeur change",
+      "Un sélecteur CSS",
+      "Un hook de cycle de vie",
+      "Un type de prop de composant"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les directives réagissent à leur expression liée et à l'élément du DOM, en appliquant un comportement comme une liaison, un rendu conditionnel ou un effet personnalisé.",
+    "docUrl": "https://vuejs.org/api/built-in-directives.html",
+    "topics": [
+      "directives"
+    ]
+  },
+  {
+    "id": 522,
+    "type": "theoretical",
+    "question": "Que fait `v-bind` quand sa valeur est `false` pour un attribut booléen comme `disabled` ?",
+    "options": [
+      "Il définit disabled=\"false\", ce qui désactive quand même",
+      "Il retire/omet l'attribut",
+      "Il définit l'attribut à la chaîne \"false\"",
+      "Il collecte l'attribut sur le parent"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les liaisons d'attributs booléens sont omises quand elles valent false, pour que l'élément ne soit pas désactivé par la simple présence de l'attribut.",
+    "docUrl": "https://vuejs.org/api/built-in-directives.html",
+    "topics": [
+      "directives"
+    ]
+  },
+  {
+    "id": 523,
+    "type": "theoretical",
+    "question": "Que reçoit la valeur de `v-on` quand elle est utilisée avec des modificateurs comme `.prevent` ?",
+    "options": [
+      "Uniquement une chaîne d'instruction inline",
+      "Un flag booléen",
+      "Une fonction handler d'événement avec le comportement du modificateur appliqué",
+      "Un slot"
+    ],
+    "correctIndex": 2,
+    "explanation": "v-on enveloppe le handler pour que des modificateurs comme preventDefault ou stopPropagation s'exécutent autour du handler/de l'expression fourni.",
+    "docUrl": "https://vuejs.org/api/built-in-directives.html",
+    "topics": [
+      "directives",
+      "event-handling"
+    ]
+  },
+  {
+    "id": 524,
+    "type": "theoretical",
+    "question": "Quelle est la différence entre `v-if` et `v-show` au niveau du DOM ?",
+    "options": [
+      "v-if bascule display ; v-show retire",
+      "Aucun des deux n'affecte le DOM",
+      "Les deux retirent l'élément",
+      "v-if crée/retire l'élément ; v-show bascule display:none"
+    ],
+    "correctIndex": 3,
+    "explanation": "v-if est structurel et détruit/recrée le DOM, tandis que v-show rend toujours et ne change que le style display.",
+    "docUrl": "https://vuejs.org/api/built-in-directives.html",
+    "topics": [
+      "directives",
+      "v-if"
+    ]
+  },
+  {
+    "id": 525,
+    "type": "theoretical",
+    "question": "Que fait `v-for` à son élément hôte ?",
+    "options": [
+      "Il répète l'élément (ou son sous-arbre) une fois par élément de la source",
+      "Il le rend une fois avec une prop liste",
+      "Il le masque quand la liste est vide",
+      "Il trie le DOM par ordre alphabétique"
+    ],
+    "correctIndex": 0,
+    "explanation": "v-for rend une copie de l'élément par valeur itérée, ce qui explique pourquoi l'identité par key compte quand les éléments se déplacent.",
+    "docUrl": "https://vuejs.org/api/built-in-directives.html",
+    "topics": [
+      "directives",
+      "v-for"
+    ]
+  },
+  {
+    "id": 526,
+    "type": "theoretical",
+    "question": "Que fournit `v-model` sur un élément de formulaire ?",
+    "options": [
+      "Une liaison unidirectionnelle extérieur-vers-intérieur uniquement",
+      "Uniquement une liaison bidirectionnelle par défaut (valeur/input plus modificateurs)",
+      "La soumission automatique du formulaire",
+      "Un slot pour les messages de validation"
+    ],
+    "correctIndex": 1,
+    "explanation": "v-model maintient la valeur de l'input et l'état du modèle synchronisés via la valeur de l'élément et son événement input, les modificateurs modifiant le nettoyage/l'analyse/le timing.",
+    "docUrl": "https://vuejs.org/api/built-in-directives.html",
+    "topics": [
+      "directives",
+      "forms"
+    ]
+  },
+  {
+    "id": 527,
+    "type": "theoretical",
+    "question": "De quoi `v-else` peut-il dépendre ?",
+    "options": [
+      "N'importe quel élément précédent, n'importe où",
+      "Uniquement d'une propriété computed",
+      "D'un frère v-if/v-else-if immédiatement précédent",
+      "Du nom du composant parent"
+    ],
+    "correctIndex": 2,
+    "explanation": "v-else fait partie d'une chaîne de frères, donc, à blanc/commentaires près, il doit suivre directement la branche conditionnelle qu'il nie.",
+    "docUrl": "https://vuejs.org/api/built-in-directives.html",
+    "topics": [
+      "directives",
+      "v-if"
+    ]
+  },
+  {
+    "id": 528,
+    "type": "theoretical",
+    "question": "Que garantit la directive `v-once` ?",
+    "options": [
+      "L'élément se met à jour une fois de plus, puis se fige pour toujours",
+      "Il s'exécute une fois par seconde",
+      "Il se monte uniquement côté serveur",
+      "Le sous-arbre est rendu une fois et ignore les mises à jour ultérieures"
+    ],
+    "correctIndex": 3,
+    "explanation": "v-once met en cache le sous-arbre rendu, donc les changements réactifs ultérieurs ne re-rendent pas cette partie du template.",
+    "docUrl": "https://vuejs.org/api/built-in-directives.html",
+    "topics": [
+      "directives",
+      "performance"
+    ]
+  },
+  {
+    "id": 529,
+    "type": "theoretical",
+    "question": "Que fait `v-pre` à un élément et à ses enfants ?",
+    "options": [
+      "Il ignore la compilation et laisse les moustaches et directives en texte littéral",
+      "Il les pré-rend côté serveur",
+      "Il empêche uniquement les handlers d'événements",
+      "Il masque l'élément jusqu'au montage"
+    ],
+    "correctIndex": 0,
+    "explanation": "v-pre désactive la compilation du template pour ce sous-arbre, ce qui est utile pour documenter la syntaxe de Vue elle-même.",
+    "docUrl": "https://vuejs.org/api/built-in-directives.html",
+    "topics": [
+      "directives",
+      "templates"
+    ]
+  },
+  {
+    "id": 530,
+    "type": "theoretical",
+    "question": "Quand Vue retire-t-il `v-cloak` d'un élément ?",
+    "options": [
+      "Après le premier clic",
+      "Quand le composant se monte et prend en charge le DOM",
+      "Jamais ; le CSS doit le retirer",
+      "Côté serveur, pendant renderToString"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'attribut sert à masquer un balisage non compilé avant le montage ; Vue le retire une fois l'application montée sur cet élément.",
+    "docUrl": "https://vuejs.org/api/built-in-directives.html",
+    "topics": [
+      "directives",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 531,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui enregistre une dépendance pendant l'exécution d'un effet réactif ?",
+    "options": [
+      "L'écriture dans une propriété",
+      "L'appel d'une fonction nommée track",
+      "La lecture d'une propriété réactive suivie (trap get)",
+      "Le montage d'un composant"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les proxies de Vue 3 enregistrent les lectures dans le trap get, reliant l'effet actif à cette propriété pour que des écritures ultérieures puissent le ré-exécuter.",
+    "docUrl": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html",
+    "topics": [
+      "reactivity"
+    ]
+  },
+  {
+    "id": 532,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui déclenche les effets dépendants quand l'état réactif change ?",
+    "options": [
+      "La relecture de la propriété",
+      "Un timer de polling",
+      "La reconstruction de toute l'application",
+      "Le trap set, qui notifie les effets abonnés"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les écritures via le trap set du proxy notifient les effets suivis, qui sont mis en file ou exécutés immédiatement selon le timing de flush.",
+    "docUrl": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html",
+    "topics": [
+      "reactivity"
+    ]
+  },
+  {
+    "id": 533,
+    "type": "theoretical",
+    "question": "Pourquoi déstructurer `const { n } = reactiveObj` fait-il perdre la réactivité dans un script ordinaire ?",
+    "options": [
+      "La valeur déstructurée est une valeur ordinaire détachée, pas une lecture via proxy",
+      "Les objets réactifs ne peuvent pas être déstructurés",
+      "Vue interdit la déstructuration",
+      "Seule la première propriété perd sa réactivité"
+    ],
+    "correctIndex": 0,
+    "explanation": "La réactivité est l'accès aux propriétés sur le proxy ; copier une valeur dehors rompt la connexion, sauf si toRefs/toRef crée des refs.",
+    "docUrl": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html",
+    "topics": [
+      "reactivity",
+      "toRefs"
+    ]
+  },
+  {
+    "id": 534,
+    "type": "theoretical",
+    "question": "Que retourne `toRaw(proxy)` ?",
+    "options": [
+      "Un clone profond",
+      "L'objet cible d'origine situé derrière le proxy",
+      "Une copie readonly",
+      "Un ref enveloppant le proxy"
+    ],
+    "correctIndex": 1,
+    "explanation": "toRaw déballe un proxy réactif vers sa cible sous-jacente, ce qui sert aux vérifications d'identité ou à passer l'objet ordinaire à des bibliothèques.",
+    "docUrl": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html",
+    "topics": [
+      "reactivity"
+    ]
+  },
+  {
+    "id": 535,
+    "type": "theoretical",
+    "question": "Qu'est-ce que `markRaw(obj)` empêche ?",
+    "options": [
+      "L'utilisation de l'objet comme prop",
+      "Le ramasse-miettes",
+      "Que l'objet devienne jamais réactif (son identité est marquée non réactive)",
+      "Le rendu côté serveur"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les objets marqués raw ne sont jamais convertis en proxies réactifs, ce qui est pratique pour de gros données immuables ou des instances de classes tierces.",
+    "docUrl": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html",
+    "topics": [
+      "reactivity",
+      "performance"
+    ]
+  },
+  {
+    "id": 536,
+    "type": "theoretical",
+    "question": "Qu'est-ce qu'un effet réactif dans le système de Vue ?",
+    "options": [
+      "N'importe quel listener d'événement DOM",
+      "Un getter computed qui ne peut pas se ré-exécuter",
+      "Uniquement un hook de cycle de vie",
+      "Une fonction dont les lectures réactives sont suivies et qui se ré-exécute quand ses dépendances changent"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les effets (rendu, watchEffect, internes des computed) collectent leurs dépendances pendant leur exécution et sont replanifiés quand ces lectures changent.",
+    "docUrl": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html",
+    "topics": [
+      "reactivity",
+      "watchEffect"
+    ]
+  },
+  {
+    "id": 537,
+    "type": "theoretical",
+    "question": "Pourquoi les effets doivent-ils s'arrêter au démontage de leur composant ?",
+    "options": [
+      "Pour empêcher des effets obsolètes de mettre à jour un arbre mort et de fuir des abonnements",
+      "Vue les conserve automatiquement pour toujours pour réutilisation",
+      "Les arrêter casserait le montage suivant",
+      "Les effets ne peuvent pas être arrêtés"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les effets liés à un composant sont nettoyés au démontage pour ne pas continuer à cibler un DOM supprimé ni retenir de la mémoire.",
+    "docUrl": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html",
+    "topics": [
+      "reactivity",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 538,
+    "type": "theoretical",
+    "question": "Que regroupe `effectScope` ?",
+    "options": [
+      "Des classes CSS",
+      "Les effets réactifs créés pendant son exécution, pour une suppression collective",
+      "Des guards de route",
+      "Des slots de template"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un scope d'effets est une frontière de suppression : les effets créés dans run() peuvent tous être arrêtés par un seul appel stop(), par exemple pour un composable utilisé hors composant.",
+    "docUrl": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html",
+    "topics": [
+      "reactivity"
+    ]
+  },
+  {
+    "id": 539,
+    "type": "theoretical",
+    "question": "Que se passe-t-il quand une propriété réactive est lue hors de tout effet ?",
+    "options": [
+      "Elle enregistre une dépendance globale",
+      "Elle crée un computed",
+      "Rien n'est suivi ; la valeur est simplement retournée",
+      "Elle planifie immédiatement un re-rendu"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le suivi ne compte que pendant qu'un effet est actif ; des lectures ordinaires hors effets retournent simplement la valeur actuelle.",
+    "docUrl": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html",
+    "topics": [
+      "reactivity"
+    ]
+  },
+  {
+    "id": 540,
+    "type": "theoretical",
+    "question": "Pourquoi ajouter une nouvelle propriété à un objet réactif notifie-t-il les effets qui l'ont itéré ?",
+    "options": [
+      "Seuls les tableaux peuvent notifier",
+      "Chaque écriture ré-exécute tout",
+      "Vue sonde les nouvelles clés",
+      "L'itération suit l'ensemble des clés, et l'ajout notifie les dépendants d'itération"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'itération (for..in, Object.keys, spread) s'abonne à l'ensemble des clés de l'objet, donc les opérations add/delete ré-exécutent ces effets.",
+    "docUrl": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html",
+    "topics": [
+      "reactivity"
+    ]
+  },
+  {
+    "id": 541,
+    "type": "theoretical",
+    "question": "Que retourne `isRef(value)` pour un ref créé par `ref(0)` ?",
+    "options": [
+      "true",
+      "false",
+      "undefined",
+      "La valeur brute 0"
+    ],
+    "correctIndex": 0,
+    "explanation": "isRef vérifie le marqueur de ref sur l'objet, ce qui permet aux helpers génériques de traiter refs et valeurs ordinaires uniformément.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "ref"
+    ]
+  },
+  {
+    "id": 542,
+    "type": "theoretical",
+    "question": "Quand l'assignation de la même primitive à un ref déclenche-t-elle les effets ?",
+    "options": [
+      "Toujours, à chaque assignation",
+      "Jamais quand la nouvelle valeur est égale selon Object.is à l'ancienne",
+      "Uniquement en production",
+      "Uniquement pour les chaînes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les refs suppriment la notification quand la valeur ne change pas réellement (Object.is), ce qui évite des ré-exécutions d'effets inutiles.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "ref",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 543,
+    "type": "theoretical",
+    "question": "Que fait `triggerRef(someRef)` ?",
+    "options": [
+      "Il déballe le ref",
+      "Il supprime le ref",
+      "Il notifie manuellement les effets dépendant du ref sans changer sa valeur",
+      "Il le convertit en reactive()"
+    ],
+    "correctIndex": 2,
+    "explanation": "triggerRef force la notification, ce qui s'associe à shallowRef quand une mutation imbriquée doit être annoncée manuellement après des modifications en place.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "ref",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 544,
+    "type": "theoretical",
+    "question": "Comment les refs sont-ils déballés quand ils sont stockés dans un objet réactif ?",
+    "options": [
+      "Ils restent des refs et les templates doivent utiliser .value",
+      "Ils deviennent readonly",
+      "Seule la première propriété est déballée",
+      "Les lectures de propriétés les déballent automatiquement vers leur valeur actuelle"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les proxies réactifs déballent les refs imbriqués à l'accès, donc state.countRef se lit comme le nombre, et non comme l'objet ref.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "ref",
+      "reactive"
+    ]
+  },
+  {
+    "id": 545,
+    "type": "theoretical",
+    "question": "Que se passe-t-il avec un ref imbriqué dans un objet ordinaire (non réactif) utilisé dans un template ?",
+    "options": [
+      "Il n'est pas déballé ; l'objet ref lui-même est la valeur",
+      "Il est déballé automatiquement partout",
+      "Vue lève un avertissement",
+      "Il devient un computed"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le déballage concerne les refs de template de premier niveau et les refs dans des objets réactifs ; les conteneurs ordinaires conservent l'objet ref tel quel.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "ref",
+      "templates"
+    ]
+  },
+  {
+    "id": 546,
+    "type": "theoretical",
+    "question": "Que change `shallowRef` par rapport à `ref` pour des valeurs objets ?",
+    "options": [
+      "Il convertit profondément les objets imbriqués",
+      "Seul le remplacement de .value au premier niveau déclenche ; les mutations imbriquées non",
+      "Il rend la valeur readonly",
+      "Il désactive le déballage dans les templates"
+    ],
+    "correctIndex": 1,
+    "explanation": "shallowRef stocke l'objet tel quel, donc la réactivité suit le remplacement de .value lui-même plutôt que les lectures profondes de propriétés.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "ref",
+      "performance"
+    ]
+  },
+  {
+    "id": 547,
+    "type": "theoretical",
+    "question": "Pourquoi `arrayRef.value.push(x)` peut-il re-rendre un v-for sur la valeur du ref ?",
+    "options": [
+      "push remplace .value",
+      "v-for sonde le tableau",
+      "ref convertit profondément les tableaux, donc push notifie les dépendants de length/itération",
+      "push déclenche automatiquement un nextTick"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un ref profond enveloppe son tableau dans un proxy réactif, donc les méthodes de mutation notifient les effets qui ont lu length ou itéré le tableau.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "ref",
+      "v-for"
+    ]
+  },
+  {
+    "id": 548,
+    "type": "theoretical",
+    "question": "À quoi `unref(x)` sert-il dans un helper qui accepte `number | Ref<number>` ?",
+    "options": [
+      "Il convertit des valeurs ordinaires en refs",
+      "Il clone la valeur",
+      "Il déclenche le ref",
+      "Il retourne x.value pour les refs et x lui-même sinon"
+    ],
+    "correctIndex": 3,
+    "explanation": "unref normalise des entrées ref-ou-valeur en valeur ordinaire, ce qui explique pourquoi les composables acceptent les deux formes sans que les appelants aient à s'en soucier.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "ref",
+      "composables"
+    ]
+  },
+  {
+    "id": 549,
+    "type": "theoretical",
+    "question": "Qu'est-ce que le code TypeScript doit éviter en annotant un ref qui contiendra plus tard une autre forme d'objet ?",
+    "options": [
+      "Laisser l'inférence s'élargir en union puis assigner des formes incompatibles",
+      "Utiliser `ref<Shape>(...)` générique pour fixer le type attendu",
+      "Utiliser Ref<Shape> comme type de prop",
+      "Annoter le type de retour de setup"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sans générique explicite, l'inférence peut élargir le type de la valeur, donc des assignations ultérieures de la forme prévue peuvent échouer à la vérification de types.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "ref",
+      "composition-api"
+    ]
+  },
+  {
+    "id": 550,
+    "type": "theoretical",
+    "question": "Un ref peut-il contenir une valeur fonction sans être appelé automatiquement ?",
+    "options": [
+      "Non, ref invoque immédiatement les fonctions",
+      "Oui, ref stocke n'importe quelle valeur, y compris des fonctions, telle quelle",
+      "Seul shallowRef le peut",
+      "Les fonctions doivent être enveloppées dans reactive"
+    ],
+    "correctIndex": 1,
+    "explanation": "ref est un conteneur générique ; une valeur fonction est stockée, et seul un appel explicite (ou une API de type getter comme toRef) l'invoquerait.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "ref"
+    ]
+  },
+  {
+    "id": 551,
+    "type": "theoretical",
+    "question": "Quel type de valeur `reactive()` peut-il envelopper ?",
+    "options": [
+      "N'importe quelle primitive",
+      "Uniquement des instances de classe",
+      "Un objet ou un tableau (non primitif)",
+      "Uniquement des refs"
+    ],
+    "correctIndex": 2,
+    "explanation": "reactive retourne un Proxy, donc les primitives ne peuvent pas être proxifiées ; utilisez ref pour une valeur primitive unique.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "reactive"
+    ]
+  },
+  {
+    "id": 552,
+    "type": "theoretical",
+    "question": "Quand un objet imbriqué dans un objet réactif est-il converti en proxy ?",
+    "options": [
+      "Impatientement à l'appel de reactive() pour tout l'arbre",
+      "Jamais ; les objets imbriqués restent ordinaires",
+      "Uniquement lors du rendu côté serveur",
+      "Paresseusement, quand cette propriété imbriquée est accédée"
+    ],
+    "correctIndex": 3,
+    "explanation": "La conversion imbriquée est paresseuse : lire la propriété via le proxy l'enveloppe alors, donc les branches inutilisées ne coûtent rien.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "reactive",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 553,
+    "type": "theoretical",
+    "question": "Que vérifie `isReactive(proxy)` ?",
+    "options": [
+      "Si une valeur est un proxy réactif (valeurs déballées de refs exclues)",
+      "Si un objet est profondément gelé",
+      "Si la valeur d'un ref a changé",
+      "Si un composant est monté"
+    ],
+    "correctIndex": 0,
+    "explanation": "isReactive identifie les proxies réactifs (y compris ceux enveloppés en readonly), à distinguer de isRef pour les conteneurs ref.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "reactive"
+    ]
+  },
+  {
+    "id": 554,
+    "type": "theoretical",
+    "question": "Que retourne un nouvel appel à `reactive()` sur un proxy déjà réactif ?",
+    "options": [
+      "Un nouveau proxy séparé",
+      "Le même proxy",
+      "Un proxy readonly",
+      "La cible brute"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vue met les proxies en cache par cible brute, donc ré-envelopper retourne le proxy identique et les comparaisons d'identité restent stables.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "reactive",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 555,
+    "type": "theoretical",
+    "question": "En quoi `shallowReactive` diffère-t-il de `reactive` ?",
+    "options": [
+      "Il convertit les refs en valeurs",
+      "Le premier niveau est readonly",
+      "Seules les propriétés du premier niveau sont réactives ; les objets imbriqués sont ordinaires",
+      "Il exige des tableaux"
+    ],
+    "correctIndex": 2,
+    "explanation": "shallowReactive ne proxifie que l'objet racine, échangeant la réactivité profonde contre de la performance avec de gros données imbriquées immuables.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "reactive",
+      "performance"
+    ]
+  },
+  {
+    "id": 556,
+    "type": "theoretical",
+    "question": "Pourquoi `reactive({ list: [1] }).list.push(2)` notifie-t-il un v-for sur list ?",
+    "options": [
+      "push est spécialement traité pour re-rendre",
+      "push remplace l'objet parent",
+      "Vue observe les tableaux par polling",
+      "Le tableau imbriqué est accédé via le proxy et devient réactif, donc push notifie"
+    ],
+    "correctIndex": 3,
+    "explanation": "Lire .list retourne un proxy de tableau réactif ; les méthodes de mutation passent alors par des traps qui notifient les dépendants d'itération/length.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "reactive",
+      "v-for"
+    ]
+  },
+  {
+    "id": 557,
+    "type": "theoretical",
+    "question": "Quelle hypothèse erronée passer une primitive à `reactive(0)` expose-t-elle ?",
+    "options": [
+      "reactive attend un objet ; une primitive est retournée/avertie comme inutilisable comme cible de proxy",
+      "reactive l'enveloppera en objet",
+      "Il ne lève une erreur que dans les tests",
+      "Il crée automatiquement un ref"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un proxy a besoin d'une cible objet, donc un état réactif pour une primitive isolée doit être modélisé avec ref.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "reactive",
+      "ref"
+    ]
+  },
+  {
+    "id": 558,
+    "type": "theoretical",
+    "question": "Que vise à fournir l'utilitaire plus récent `toReactive(obj)` ?",
+    "options": [
+      "Un ref vers l'objet",
+      "Un proxy réactif pour un objet qui peut déjà être la valeur d'un ref ou un objet ordinaire",
+      "Un instantané readonly",
+      "Un clone profond"
+    ],
+    "correctIndex": 1,
+    "explanation": "toReactive normalise une entrée objet-ou-ref en proxy réactif pour que les helpers travaillent uniformément avec les deux formes.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "reactive",
+      "ref"
+    ]
+  },
+  {
+    "id": 559,
+    "type": "theoretical",
+    "question": "Que se passe-t-il lors d'un `delete state.key` via un proxy réactif ?",
+    "options": [
+      "Rien ne notifie",
+      "La clé réapparaît au rendu suivant",
+      "Les dépendants de delete-property (effets has/iterate/read) sont notifiés",
+      "Seuls les tableaux supportent delete"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le trap deleteProperty reflète le trap set et notifie les effets qui ont lu la clé, vérifié son existence ou l'ont itérée.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "reactive",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 560,
+    "type": "theoretical",
+    "question": "Pourquoi une instance de classe stockée dans un état réactif doit-elle garder ses méthodes fonctionnelles via le proxy ?",
+    "options": [
+      "Les méthodes sont copiées comme fonctions ordinaires",
+      "Les instances de classe ne peuvent pas être réactives",
+      "Vue lie toutes les méthodes à la création",
+      "L'accès aux propriétés sur le proxy préserve `this` quand les méthodes sont appelées via celui-ci"
+    ],
+    "correctIndex": 3,
+    "explanation": "Appeler instance.method() via le proxy garde le proxy comme récepteur, donc les lectures/écritures dans la méthode restent suivies.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "reactive",
+      "composition-api"
+    ]
+  },
+  {
+    "id": 561,
+    "type": "theoretical",
+    "question": "Quand le getter d'un computed est-il évalué pour la première fois ?",
+    "options": [
+      "Paresseusement à la première lecture, puis mis en cache jusqu'à ce qu'une dépendance change",
+      "Immédiatement à la création, toujours",
+      "Uniquement pendant le rendu côté serveur",
+      "À chaque nextTick, quelles que soient les lectures"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les valeurs computed sont paresseuses : le getter s'exécute au premier accès et le résultat est mis en cache jusqu'à ce qu'une dépendance suivie l'invalide.",
+    "docUrl": "https://vuejs.org/guide/essentials/computed.html",
+    "topics": [
+      "computed"
+    ]
+  },
+  {
+    "id": 562,
+    "type": "theoretical",
+    "question": "Qu'est-ce qu'un getter computed doit éviter de faire ?",
+    "options": [
+      "Lire des refs",
+      "Provoquer des effets de bord comme muter l'état ou faire du travail asynchrone",
+      "Retourner une primitive",
+      "Être lu dans un template"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les getters computed doivent être des dérivations pures ; les effets de bord appartiennent aux watchers, et le travail asynchrone ne peut pas être mis en cache comme valeur synchrone.",
+    "docUrl": "https://vuejs.org/guide/essentials/computed.html",
+    "topics": [
+      "computed",
+      "watchers"
+    ]
+  },
+  {
+    "id": 563,
+    "type": "theoretical",
+    "question": "Que se passe-t-il quand on assigne à un computed readonly (getter uniquement) ?",
+    "options": [
+      "Il écrit silencieusement dans la source",
+      "Il le convertit en writable",
+      "Il avertit en dev et n'a aucun effet sur la source",
+      "Il lève une erreur en production"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un computed getter uniquement n'a pas de setter, donc l'assignation est sans effet avec un avertissement en développement plutôt qu'une mise à jour de la source.",
+    "docUrl": "https://vuejs.org/guide/essentials/computed.html",
+    "topics": [
+      "computed"
+    ]
+  },
+  {
+    "id": 564,
+    "type": "theoretical",
+    "question": "Comment un computed réagit-il à une dépendance qu'il a cessé de lire (branche conditionnelle) ?",
+    "options": [
+      "Il conserve la dépendance obsolète pour toujours",
+      "Il met le résultat ancien en cache définitivement",
+      "Il se désabonne de toutes les sources",
+      "Les dépendances sont recolletées à chaque exécution, donc les branches non lues ne l'invalident plus"
+    ],
+    "correctIndex": 3,
+    "explanation": "Chaque évaluation re-suit les lectures, donc après un basculement de branche, les changements de la source désormais non lue n'invalident plus le computed.",
+    "docUrl": "https://vuejs.org/guide/essentials/computed.html",
+    "topics": [
+      "computed",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 565,
+    "type": "theoretical",
+    "question": "Pourquoi une méthode est-elle moins bonne qu'un computed pour une chaîne dérivée coûteuse dans un template ?",
+    "options": [
+      "Le computed met en cache jusqu'au changement des dépendances ; une méthode se ré-exécute à chaque rendu",
+      "Les méthodes ne peuvent pas être utilisées dans les templates",
+      "Le computed ne s'exécute que côté serveur",
+      "Les méthodes ne peuvent pas prendre d'arguments"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les méthodes s'exécutent à chaque appel de rendu, alors que le computed met son résultat en cache et ne se recalcule qu'après le changement d'une dépendance suivie.",
+    "docUrl": "https://vuejs.org/guide/essentials/computed.html",
+    "topics": [
+      "computed",
+      "performance"
+    ]
+  },
+  {
+    "id": 566,
+    "type": "theoretical",
+    "question": "Que fait couramment le setter d'un computed writable ?",
+    "options": [
+      "Il retourne une promesse",
+      "Il mute le(s) ref(s) source sous-jacent(s) à partir de la valeur assignée",
+      "Il crée un nouveau composant",
+      "Il marque le computed readonly"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le pattern computed bidirectionnel utilise set pour traduire une assignation en écritures sur l'état source, gardant une seule source de vérité.",
+    "docUrl": "https://vuejs.org/guide/essentials/computed.html",
+    "topics": [
+      "computed"
+    ]
+  },
+  {
+    "id": 567,
+    "type": "theoretical",
+    "question": "Un computed peut-il dépendre d'un autre computed ?",
+    "options": [
+      "Non, uniquement de refs",
+      "Uniquement avec un watcher entre les deux",
+      "Oui ; l'invalidation se propage dans la chaîne quand la source de base change",
+      "Uniquement côté serveur"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les refs computed sont eux-mêmes suivables, donc un computed dépendant est invalidé transitivement quand sa valeur amont change.",
+    "docUrl": "https://vuejs.org/guide/essentials/computed.html",
+    "topics": [
+      "computed"
+    ]
+  },
+  {
+    "id": 568,
+    "type": "theoretical",
+    "question": "Quelle identité un computed retournant un objet neuf expose-t-il lors de lectures répétées sans changement de dépendances ?",
+    "options": [
+      "Un nouvel objet à chaque lecture",
+      "L'objet source",
+      "undefined",
+      "Le même objet en cache jusqu'à ce qu'une dépendance change"
+    ],
+    "correctIndex": 3,
+    "explanation": "La mise en cache retourne la référence d'objet identique jusqu'à l'invalidation, ce qui compte pour les vérifications === dans les effets en aval.",
+    "docUrl": "https://vuejs.org/guide/essentials/computed.html",
+    "topics": [
+      "computed",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 569,
+    "type": "theoretical",
+    "question": "Comment Vue sait-il qu'un computed est dirty avant sa relecture ?",
+    "options": [
+      "Un changement de dépendance le marque dirty et notifie ses dépendants ; le recalcul a lieu à la lecture suivante",
+      "Il sonde les dépendances",
+      "Il se recalcule immédiatement pendant l'écriture",
+      "Le template le recrée"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'invalidation est push-based (marquage dirty) tandis que l'évaluation reste paresseuse, combinant une notification prompte et un calcul à la demande.",
+    "docUrl": "https://vuejs.org/guide/essentials/computed.html",
+    "topics": [
+      "computed",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 570,
+    "type": "theoretical",
+    "question": "Quel cas d'usage convient mieux au computed qu'au watch ?",
+    "options": [
+      "Récupérer des données après un changement de route",
+      "Dériver un total formaté depuis l'état actuel du panier pour affichage",
+      "Débouncer une saisie de recherche",
+      "Journaliser chaque frappe en analytics"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le computed dérive une valeur synchrone depuis l'état ; les watchers servent aux effets de bord comme récupérer des données, journaliser ou exécuter un travail débouncé.",
+    "docUrl": "https://vuejs.org/guide/essentials/computed.html",
+    "topics": [
+      "computed",
+      "watchers"
+    ]
+  },
+  {
+    "id": 571,
+    "type": "theoretical",
+    "question": "Avec `watch([a, b], cb)`, à quoi ressemblent les arguments de valeur de cb ?",
+    "options": [
+      "Uniquement la nouvelle valeur de b",
+      "Un seul objet fusionné",
+      "Des tableaux de nouvelles valeurs et de valeurs précédentes, dans l'ordre des sources",
+      "L'instance du composant"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un watch multi-sources passe des tableaux alignés pour que le callback compare positionnellement l'ancienne et la nouvelle valeur de chaque source.",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "topics": [
+      "watchers"
+    ]
+  },
+  {
+    "id": 572,
+    "type": "theoretical",
+    "question": "Que fait le handle retourné par `watch(...)` quand on l'appelle ?",
+    "options": [
+      "Il met en pause pendant un tick",
+      "Il flush uniquement ses jobs en attente",
+      "Il le redémarre immédiatement",
+      "Il arrête le watcher pour que son callback ne s'exécute plus jamais"
+    ],
+    "correctIndex": 3,
+    "explanation": "watch retourne un handle d'arrêt ; l'appeler détache l'effet, le nettoyage manuel standard pour des watchers hors cycle de vie d'un composant.",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "topics": [
+      "watchers"
+    ]
+  },
+  {
+    "id": 573,
+    "type": "theoretical",
+    "question": "Pourquoi préférer `watch(() => state.count, cb)` à `watch(state, cb)` pour un seul champ primitif ?",
+    "options": [
+      "Une source getter ne suit que les lectures de count, donc des mutations profondes sans rapport ne déclenchent pas cb, sauf avec deep:true",
+      "watch(state) lève une erreur pour les objets",
+      "Les getters contournent la réactivité",
+      "watch(state) est déprécié"
+    ],
+    "correctIndex": 0,
+    "explanation": "Observer l'objet réactif lui-même implique une observation profonde ; un getter restreint le suivi à la propriété exacte lue.",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "topics": [
+      "watchers",
+      "reactive"
+    ]
+  },
+  {
+    "id": 574,
+    "type": "theoretical",
+    "question": "Que change `flush: \"post\"` sur watch ?",
+    "options": [
+      "Le callback s'exécute avant que les effets de rendu lisent la nouvelle valeur",
+      "Le callback s'exécute après la mise à jour du composant (post-rendu)",
+      "Le watcher devient sync",
+      "Le callback est débouncé de 200ms"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les watchers post-flush s'exécutent après les mises à jour du DOM, donc lire le DOM dans le callback voit la nouvelle sortie rendue.",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "topics": [
+      "watchers"
+    ]
+  },
+  {
+    "id": 575,
+    "type": "theoretical",
+    "question": "Quand faut-il choisir `watchEffect` plutôt que `watch` ?",
+    "options": [
+      "Quand les valeurs ancienne/nouvelle sont nécessaires explicitement",
+      "Quand on observe un paramètre de route par nom",
+      "Quand les dépendances sont dynamiques et que seul le corps de l'effet compte",
+      "Quand la source est une clé de chaîne"
+    ],
+    "correctIndex": 2,
+    "explanation": "watchEffect suit automatiquement ce que l'effet lit et n'a pas besoin d'une ancienne valeur explicite, ce qui convient aux ensembles de dépendances dynamiques.",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "topics": [
+      "watchers",
+      "watchEffect"
+    ]
+  },
+  {
+    "id": 576,
+    "type": "theoretical",
+    "question": "Que fait `watchEffect` différemment à l'installation par rapport à `watch` sans immediate ?",
+    "options": [
+      "Les deux sont identiques",
+      "watchEffect ne s'exécute jamais avant un changement de dépendance",
+      "watch s'exécute immédiatement par défaut",
+      "watchEffect s'exécute immédiatement ; watch ordinaire attend un changement"
+    ],
+    "correctIndex": 3,
+    "explanation": "watchEffect exécute sa fonction une fois tout de suite pour collecter ses dépendances, tandis que watch ne se déclenche qu'après un changement ultérieur de source, sauf avec immediate:true.",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "topics": [
+      "watchers",
+      "watchEffect"
+    ]
+  },
+  {
+    "id": 577,
+    "type": "theoretical",
+    "question": "Que devient le travail asynchrone d'un watcher quand sa précédente exécution a enregistré un nettoyage via onCleanup ?",
+    "options": [
+      "Le nettoyage s'exécute avant la prochaine invocation du callback",
+      "Le nettoyage ne s'exécute qu'au démontage",
+      "Le nettoyage est ignoré pour les callbacks asynchrones",
+      "Le nettoyage annule le composant"
+    ],
+    "correctIndex": 0,
+    "explanation": "onCleanup s'exécute avant la ré-exécution du watcher (et à l'arrêt), ce qui permet d'avorter des requêtes en vol ou d'effacer des timers.",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "topics": [
+      "watchers"
+    ]
+  },
+  {
+    "id": 578,
+    "type": "theoretical",
+    "question": "`watch(() => state.obj, cb, { deep: true })` reçoit-il une ancienne valeur réellement nouvelle pour l'objet ?",
+    "options": [
+      "Oui, un clone instantané",
+      "Non ; nouvelle et ancienne sont la même référence d'objet, car l'objet a muté en place",
+      "L'ancienne est le composant parent",
+      "L'ancienne est undefined jusqu'au deuxième changement"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'observation profonde observe la mutation d'un seul objet, donc précédente et actuelle sont la même référence et les comparaisons d'instantanés exigent un clonage manuel.",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "topics": [
+      "watchers",
+      "reactive"
+    ]
+  },
+  {
+    "id": 579,
+    "type": "theoretical",
+    "question": "Qu'affectent `pause()`/`resume()` sur un handle de watcher (Vue plus récent) ?",
+    "options": [
+      "resume() force un callback immédiat avec des valeurs obsolètes",
+      "La pause supprime le ref source",
+      "La pause suspend le déclenchement du callback jusqu'à la reprise ; les changements en file ne sont pas délivrés pendant la pause",
+      "Aucun des deux n'existe dans l'API Composition"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les handles de watcher peuvent mettre en pause/reprendre la délivrance du suivi, ce qui sert quand on ignore temporairement des changements pendant une transaction plus large.",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "topics": [
+      "watchers"
+    ]
+  },
+  {
+    "id": 580,
+    "type": "theoretical",
+    "question": "Pourquoi un callback watcher peut-il provoquer une boucle infinie s'il écrit dans sa propre source ?",
+    "options": [
+      "Vue interdit les écritures dans les watchers",
+      "Le getter source est réécrit",
+      "Les watchers s'exécutent dans un thread séparé",
+      "L'écriture re-déclenche le watcher, qui écrit à nouveau"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un callback qui mute sa source observée se replanifie lui-même, donc des garde-fous ou des sources différentes sont nécessaires pour converger.",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "topics": [
+      "watchers",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 581,
+    "type": "theoretical",
+    "question": "Dans quel scope les composables de cycle de vie comme `onMounted` doivent-ils être appelés pour s'enregistrer sur un composant ?",
+    "options": [
+      "De façon synchrone pendant setup (ou un autre contexte de cycle de vie/effet)",
+      "Dans un callback asynchrone après setup",
+      "Toute fonction appelée plus tard depuis un handler de clic fonctionne toujours",
+      "Uniquement dans le template"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'enregistrement exige que l'instance actuelle soit active pendant setup ; appeler onMounted plus tard depuis un événement perd le contexte d'instance.",
+    "docUrl": "https://vuejs.org/guide/essentials/lifecycle.html",
+    "topics": [
+      "lifecycle",
+      "composables"
+    ]
+  },
+  {
+    "id": 582,
+    "type": "theoretical",
+    "question": "Quel est l'ordre parent/enfant des appels onMounted au montage initial ?",
+    "options": [
+      "Le parent d'abord, puis les enfants",
+      "Les enfants se montent avant que le onMounted du parent ne s'exécute",
+      "Seule la racine exécute onMounted",
+      "L'ordre est aléatoire à chaque rendu"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les enfants terminent leur montage en premier, donc un onMounted parent voit un sous-arbre entièrement monté dans le DOM.",
+    "docUrl": "https://vuejs.org/guide/essentials/lifecycle.html",
+    "topics": [
+      "lifecycle",
+      "components"
+    ]
+  },
+  {
+    "id": 583,
+    "type": "theoretical",
+    "question": "Quand `onBeforeUpdate` s'exécute-t-il par rapport au patch du DOM ?",
+    "options": [
+      "Après le patch, pour lire le nouveau DOM",
+      "Uniquement au démontage",
+      "Avant le patch du DOM, pendant qu'il affiche encore l'ancienne sortie",
+      "Uniquement pendant le SSR"
+    ],
+    "correctIndex": 2,
+    "explanation": "onBeforeUpdate se déclenche quand un re-rendu est provoqué mais avant que Vue patche le DOM, donc le DOM reflète encore l'état précédent.",
+    "docUrl": "https://vuejs.org/guide/essentials/lifecycle.html",
+    "topics": [
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 584,
+    "type": "theoretical",
+    "question": "Quand `onUpdated` s'exécute-t-il ?",
+    "options": [
+      "Après le changement de données, avant le re-rendu",
+      "Après la suppression du composant",
+      "Uniquement pendant setup",
+      "Après que le composant s'est re-rendu et a patché le DOM"
+    ],
+    "correctIndex": 3,
+    "explanation": "onUpdated est post-patch, ce qui le rend adapté aux mesures du DOM après l'application d'une mise à jour.",
+    "docUrl": "https://vuejs.org/guide/essentials/lifecycle.html",
+    "topics": [
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 585,
+    "type": "theoretical",
+    "question": "Que rapportent les hooks dev-only `onRenderTracked` et `onRenderTriggered` ?",
+    "options": [
+      "Quelles dépendances réactives un rendu a collectées / quelle dépendance a déclenché un re-rendu",
+      "Le timing serveur",
+      "Les changements de route",
+      "Les changements de classes CSS"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ces hooks de débogage exposent le suivi et les événements de déclenchement de l'effet de rendu, ce qui aide à expliquer pourquoi un composant s'est re-rendu.",
+    "docUrl": "https://vuejs.org/guide/essentials/lifecycle.html",
+    "topics": [
+      "lifecycle",
+      "devtools"
+    ]
+  },
+  {
+    "id": 586,
+    "type": "theoretical",
+    "question": "Que deviennent les hooks de cycle de vie enregistrés dans un composable appelé depuis setup ?",
+    "options": [
+      "Ils sont ignorés",
+      "Ils s'attachent à l'instance du composant appelant",
+      "Ils exigent un enregistrement manuel",
+      "Ils ne s'exécutent que côté serveur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le composable s'exécutant de façon synchrone dans setup, les hooks qu'il enregistre se lient à la même instance actuelle qu'un appel direct.",
+    "docUrl": "https://vuejs.org/guide/essentials/lifecycle.html",
+    "topics": [
+      "lifecycle",
+      "composables"
+    ]
+  },
+  {
+    "id": 587,
+    "type": "theoretical",
+    "question": "Que garantit `onUnmounted` que `onBeforeUnmount` ne garantit pas ?",
+    "options": [
+      "Le DOM du composant est encore présent",
+      "Les props sont encore mutables",
+      "Le DOM a été retiré et l'instance a fini d'observer son sous-arbre",
+      "Les effets peuvent encore être recréés"
+    ],
+    "correctIndex": 2,
+    "explanation": "onBeforeUnmount s'exécute pendant que le DOM subsiste ; onUnmounted s'exécute après le démontage, dernier point pour les effets de nettoyage finaux.",
+    "docUrl": "https://vuejs.org/guide/essentials/lifecycle.html",
+    "topics": [
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 588,
+    "type": "theoretical",
+    "question": "Comment le retour de `false` par errorCaptured change-t-il la propagation ?",
+    "options": [
+      "Il réessaie le rendu",
+      "Il monte automatiquement un composant de secours",
+      "Il journalise deux fois",
+      "Il empêche l'erreur de se propager aux ancêtres ultérieurs"
+    ],
+    "correctIndex": 3,
+    "explanation": "Retourner false stoppe la propagation vers le haut après la gestion, pour que les ancêtres supérieurs ne traitent pas aussi la même erreur.",
+    "docUrl": "https://vuejs.org/guide/essentials/lifecycle.html",
+    "topics": [
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 589,
+    "type": "theoretical",
+    "question": "Quel hook est l'équivalent Composition API, en timing, du `created` de l'Options API ?",
+    "options": [
+      "setup lui-même tient lieu de beforeCreate/created",
+      "onMounted",
+      "onBeforeUnmount",
+      "onUpdated"
+    ],
+    "correctIndex": 0,
+    "explanation": "setup() s'exécute avant que le contexte de rendu soit prêt, occupant la même phase précoce que beforeCreate/created combinés.",
+    "docUrl": "https://vuejs.org/guide/essentials/lifecycle.html",
+    "topics": [
+      "lifecycle",
+      "composition-api"
+    ]
+  },
+  {
+    "id": 590,
+    "type": "theoretical",
+    "question": "Pourquoi éviter l'accès au DOM dans setup() ? ",
+    "options": [
+      "L'accès au DOM est interdit dans setup",
+      "Le propre DOM du composant n'existe pas encore pendant setup ; attendez onMounted ou utilisez un template ref après le montage",
+      "setup ne s'exécute que côté serveur",
+      "Les refs ne peuvent pas être déclarés dans setup"
+    ],
+    "correctIndex": 1,
+    "explanation": "Setup précède le rendu, donc les refs d'éléments sont encore null ; le travail dépendant du DOM appartient à onMounted.",
+    "docUrl": "https://vuejs.org/guide/essentials/lifecycle.html",
+    "topics": [
+      "lifecycle",
+      "ref"
+    ]
+  },
+  {
+    "id": 591,
+    "type": "theoretical",
+    "question": "Pour la valeur par défaut d'une prop objet/tableau, quelle forme évite des défauts mutables partagés entre instances ?",
+    "options": [
+      "`default: {}`",
+      "`default: []`",
+      "Une fonction factory `default: () => ({})`",
+      "Aucun défaut ; mutez la prop"
+    ],
+    "correctIndex": 2,
+    "explanation": "Une factory s'exécute par instance, donc chaque enfant obtient son propre objet/tableau au lieu de partager un seul défaut littéral.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "props"
+    ]
+  },
+  {
+    "id": 592,
+    "type": "theoretical",
+    "question": "Que se passe-t-il en dev quand un validateur de prop retourne false ?",
+    "options": [
+      "Vue lève une erreur et démonte",
+      "Le parent est re-rendu automatiquement",
+      "La prop est convertie en undefined",
+      "Un avertissement console décrit l'échec de validation ; le rendu continue"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les validateurs sont des diagnostics de développement : des valeurs invalides avertissent mais atteignent quand même l'enfant, donc ils ne constituent pas une garde à l'exécution.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "props"
+    ]
+  },
+  {
+    "id": 593,
+    "type": "theoretical",
+    "question": "Comment une prop camelCase `maxCount` se passe-t-elle depuis un template ?",
+    "options": [
+      "`max-count` (kebab-case) dans les templates",
+      "`maxCount` est obligatoire dans les templates",
+      "`MAXCOUNT`",
+      "Elle ne peut pas être passée, uniquement via un objet v-bind"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les noms d'attributs HTML sont insensibles à la casse, donc les templates utilisent le kebab-case et Vue le mappe vers la déclaration camelCase.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "props",
+      "templates"
+    ]
+  },
+  {
+    "id": 594,
+    "type": "theoretical",
+    "question": "Qu'y a-t-il de spécial dans une prop déclarée `required: true` avec un `default` ?",
+    "options": [
+      "Le défaut l'emporte et required est ignoré dans tous les builds",
+      "required sans valeur passée avertit en dev ; ne comptez pas sur un défaut pour faire taire cet avertissement",
+      "Elle devient optionnelle",
+      "Elle doit être une factory"
+    ],
+    "correctIndex": 1,
+    "explanation": "required déclare que le parent doit la passer ; un défaut compte surtout pour les props optionnelles, et des props required manquantes avertissent en développement.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "props"
+    ]
+  },
+  {
+    "id": 595,
+    "type": "theoretical",
+    "question": "Que change `inheritAttrs: false` sur un composant ?",
+    "options": [
+      "Les props cessent de circuler",
+      "Les slots sont désactivés",
+      "Les attributs de fallthrough ne sont pas appliqués à la racine et sont disponibles via $attrs",
+      "Les événements cessent de remonter dans les templates"
+    ],
+    "correctIndex": 2,
+    "explanation": "Désactiver l'héritage permet à un composant de placer manuellement $attrs (et les listeners) sur un élément intérieur plutôt que sur sa racine.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "props",
+      "components"
+    ]
+  },
+  {
+    "id": 596,
+    "type": "theoretical",
+    "question": "Dans les props déstructurées de Vue 3.5 (`const { count = 0 } = defineProps(...)`), qu'est-ce qui est vrai pour les mises à jour ?",
+    "options": [
+      "Les valeurs déstructurées se figent à setup",
+      "Les défauts ne s'appliquent que côté serveur",
+      "Elles deviennent des refs nécessitant .value",
+      "Elles restent réactives aux mises à jour du parent ; la réassignation locale n'est pas le chemin de mise à jour de la prop"
+    ],
+    "correctIndex": 3,
+    "explanation": "La déstructuration 3.5 préserve la réactivité via des transformations du compilateur ; changer une prop exige toujours que le parent passe une nouvelle valeur (ou émette un événement).",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "props",
+      "composition-api"
+    ]
+  },
+  {
+    "id": 597,
+    "type": "theoretical",
+    "question": "Quel est le moyen recommandé pour un enfant de demander un changement de prop ?",
+    "options": [
+      "Émettre un événement update et laisser le parent posséder la nouvelle valeur",
+      "Muter profondément l'objet prop",
+      "Assigner directement à la prop",
+      "Appeler une méthode du parent trouvée via des requêtes DOM"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les props sont un flux de données unidirectionnel ; le parent met à jour son état en réponse à un emit pour garder la source de vérité chez lui.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "props",
+      "emits"
+    ]
+  },
+  {
+    "id": 598,
+    "type": "theoretical",
+    "question": "Comment un parent peut-il passer plusieurs props à la fois dans un template ?",
+    "options": [
+      "Uniquement `v-bind:props=\"obj\"`",
+      "`v-bind=\"propsObject\"` répand les attributs sur le composant",
+      "Uniquement via un slot nommé",
+      "En les listant dans class"
+    ],
+    "correctIndex": 1,
+    "explanation": "v-bind avec un objet répand chaque clé comme attribut/prop, correspondant aux noms de props déclarés après normalisation de la casse.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "props",
+      "directives"
+    ]
+  },
+  {
+    "id": 599,
+    "type": "theoretical",
+    "question": "Quel contrôle de type `type: Number` effectue-t-il sur un `count=\"5\"` passé en statique ?",
+    "options": [
+      "Il l'analyse en nombre",
+      "Il rejette le rendu",
+      "Les attributs statiques sont des chaînes ; les props numériques exigent une valeur liée comme `:count=\"5\"`",
+      "Il ne convertit qu'en production"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les attributs ordinaires arrivent comme chaînes ; les props numériques exigent une liaison pour que la valeur de l'expression garde son type number.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "props"
+    ]
+  },
+  {
+    "id": 600,
+    "type": "theoretical",
+    "question": "Un validateur de prop s'exécute-t-il dans les builds de production ?",
+    "options": [
+      "Oui, il lève toujours une erreur en cas d'échec",
+      "Uniquement côté serveur",
+      "Uniquement pour les props required",
+      "Non, les avertissements de validation/vérifications de types sont des diagnostics réservés au développement"
+    ],
+    "correctIndex": 3,
+    "explanation": "La validation de props est une aide au développement et est retirée en production, donc le code d'exécution ne doit pas en dépendre pour son exactitude.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "props",
+      "performance"
+    ]
+  },
+  {
+    "id": 601,
+    "type": "theoretical",
+    "question": "Que permet en plus, pour les listeners, la déclaration des emits dans `defineEmits([...])` ?",
+    "options": [
+      "Les événements déclarés sont retirés des attributs de fallthrough et utilisables comme emits typés/signature appelable en TS",
+      "Ils retombent sur l'élément racine",
+      "Ils deviennent des props",
+      "Ils sont automatiquement débouncés"
+    ],
+    "correctIndex": 0,
+    "explanation": "La déclaration réserve les noms d'événements : les listeners du parent se lient à l'emit plutôt que de retomber, et TypeScript peut typer les payloads.",
+    "docUrl": "https://vuejs.org/guide/components/events.html",
+    "topics": [
+      "emits"
+    ]
+  },
+  {
+    "id": 602,
+    "type": "theoretical",
+    "question": "Comment les événements personnalisés d'un composant sont-ils reçus par le parent, comparés aux événements DOM natifs ?",
+    "options": [
+      "Même propagation dans le DOM",
+      "Les événements personnalisés ne remontent pas ; le parent écoute directement sur la balise du composant",
+      "Ils remontent d'abord jusqu'à window",
+      "Ils doivent être déclarés avec v-once"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les événements de composants sont une communication directe composant-vers-parent, contrairement aux événements natifs qui se propagent dans l'arbre DOM.",
+    "docUrl": "https://vuejs.org/guide/components/events.html",
+    "topics": [
+      "emits",
+      "event-handling"
+    ]
+  },
+  {
+    "id": 603,
+    "type": "theoretical",
+    "question": "Quelle forme valide les payloads d'emit en développement avec `defineEmits<{...}>()` ou des validateurs objet ?",
+    "options": [
+      "Le validateur doit retourner le payload",
+      "Tout payload est accepté silencieusement",
+      "Un décalage de type du payload avertit en dev ; la forme objet retourne un booléen depuis le validateur",
+      "Les payloads sont clonés pour satisfaire les types"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les validateurs d'emit reflètent les validateurs de props : avertissements dev pour des payloads invalides, sans application ni conversion en production.",
+    "docUrl": "https://vuejs.org/guide/components/events.html",
+    "topics": [
+      "emits"
+    ]
+  },
+  {
+    "id": 604,
+    "type": "theoretical",
+    "question": "Avec quoi `emit(\"update:modelValue\", v)` s'apparie-t-il par convention ?",
+    "options": [
+      "Une prop booléenne nommée update",
+      "Un slot nommé update",
+      "Uniquement un listener d'événement input natif",
+      "Une prop nommée `modelValue` liée via v-model sur le composant"
+    ],
+    "correctIndex": 3,
+    "explanation": "La convention update:<prop> est l'autre moitié de v-model : l'enfant demande une nouvelle valeur et le parent l'assigne.",
+    "docUrl": "https://vuejs.org/guide/components/events.html",
+    "topics": [
+      "emits",
+      "v-model"
+    ]
+  },
+  {
+    "id": 605,
+    "type": "theoretical",
+    "question": "Un composant peut-il émettre un événement qu'il n'a pas déclaré dans emits ?",
+    "options": [
+      "Oui à l'exécution ; il avertit en dev que l'événement n'est pas déclaré",
+      "Non, emit lève une erreur",
+      "Uniquement côté serveur",
+      "Uniquement si le parent utilise v-model"
+    ],
+    "correctIndex": 0,
+    "explanation": "Des emits non déclarés se déclenchent quand même mais provoquent un avertissement dev, car c'est la déclaration qui retire le fallthrough et documente le contrat.",
+    "docUrl": "https://vuejs.org/guide/components/events.html",
+    "topics": [
+      "emits"
+    ]
+  },
+  {
+    "id": 606,
+    "type": "theoretical",
+    "question": "Comment un parent écoute-t-il avec des modificateurs un emit de composant, par ex. `@save.once` ?",
+    "options": [
+      "Les modificateurs sur les listeners de composants n'existent pas",
+      "Des modificateurs d'événements comme .once/.prevent s'appliquent aussi aux listeners de composants (quand c'est pertinent)",
+      "Il faut un élément natif enveloppant",
+      "C'est une syntaxe invalide"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les modificateurs v-on fonctionnent aussi sur les listeners de composants, donc .once peut créer un abonnement unique à un événement personnalisé.",
+    "docUrl": "https://vuejs.org/guide/components/events.html",
+    "topics": [
+      "emits",
+      "event-handling"
+    ]
+  },
+  {
+    "id": 607,
+    "type": "theoretical",
+    "question": "Que retourne `defineEmits` dans `<script setup>` quand il est appelé sans arguments ?",
+    "options": [
+      "Un objet props",
+      "undefined",
+      "Une fonction emit proxy acceptant n'importe quel événement",
+      "Une instance de composant"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un defineEmits() nu retourne une fonction emit permissive ; les déclarations n'ajoutent que la documentation, la gestion du fallthrough et la sûreté de types.",
+    "docUrl": "https://vuejs.org/guide/components/events.html",
+    "topics": [
+      "emits",
+      "composition-api"
+    ]
+  },
+  {
+    "id": 608,
+    "type": "theoretical",
+    "question": "Dans l'Options API, où `this.$emit` est-il disponible et que fait-il ?",
+    "options": [
+      "Uniquement dans les templates",
+      "Il retourne la nouvelle valeur de prop",
+      "Uniquement pour les événements DOM natifs",
+      "Dans les méthodes/cycle de vie du composant, émettant un événement personnalisé déclaré vers le parent"
+    ],
+    "correctIndex": 3,
+    "explanation": "$emit est l'émetteur de l'Options API sur l'instance, l'équivalent de la fonction emit de setup.",
+    "docUrl": "https://vuejs.org/guide/components/events.html",
+    "topics": [
+      "emits",
+      "options-api"
+    ]
+  },
+  {
+    "id": 609,
+    "type": "theoretical",
+    "question": "Pourquoi émettre un payload objet entier plutôt que de nombreux arguments positionnels depuis un enfant ?",
+    "options": [
+      "Un payload objet unique documente les champs et survit à l'ajout de champs",
+      "Les emits ne supportent sémantiquement qu'un seul argument (des arguments supplémentaires sont possibles mais maladroits)",
+      "Les objets sont toujours réactifs",
+      "Vue clone automatiquement les payloads"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un seul objet payload descriptif garde le contrat de l'événement lisible et extensible sans changer les sites d'appel de façon positionnelle.",
+    "docUrl": "https://vuejs.org/guide/components/events.html",
+    "topics": [
+      "emits"
+    ]
+  },
+  {
+    "id": 610,
+    "type": "theoretical",
+    "question": "Que se passe-t-il si un parent déclare `@save` sur un composant et que l'emit n'est pas déclaré ?",
+    "options": [
+      "Le listener retombe sur la racine et reçoit aussi l'emit via le DOM",
+      "Il est traité comme un listener natif de fallthrough sur l'élément racine plutôt que comme un handler d'événement de composant",
+      "Vue l'enregistre deux fois",
+      "Il devient une prop"
+    ],
+    "correctIndex": 1,
+    "explanation": "Non déclaré, le listener n'est pas réservé comme événement de composant, donc il atterrit sur l'élément racine comme un listener de fallthrough ordinaire.",
+    "docUrl": "https://vuejs.org/guide/components/events.html",
+    "topics": [
+      "emits",
+      "components"
+    ]
+  },
+  {
+    "id": 611,
+    "type": "theoretical",
+    "question": "Le template enfant est <slot name=\"footer\">Default footer</slot><slot>Body fallback</slot>. Le parent ne fournit que le contenu simple \"Hello\" et aucun #footer. Qu'est-ce qui est rendu ?",
+    "options": [
+      "Hello plus Default footer",
+      "Default footer uniquement",
+      "Hello dans le slot par défaut, plus Default footer dans le slot nommé vide",
+      "Erreur : slot nommé sans contenu"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le contenu simple remplit le slot par défaut ; le slot nommé footer retombe sur son propre texte Default footer, faute de #footer fourni.",
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "topics": [
+      "slots"
+    ]
+  },
+  {
+    "id": 612,
+    "type": "theoretical",
+    "question": "Que rend `<slot name=\"footer\">Fallback</slot>` quand le parent ne fournit aucun footer ?",
+    "options": [
+      "Rien (vide)",
+      "Une erreur de build",
+      "Le slot par défaut du parent",
+      "Fallback, car les enfants d'un slot sont le contenu de secours"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les enfants d'un élément slot sont son contenu de secours, utilisés uniquement quand le parent ne fournit aucun contenu pour ce slot.",
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "topics": [
+      "slots"
+    ]
+  },
+  {
+    "id": 613,
+    "type": "theoretical",
+    "question": "Que passe un slot scopé de l'enfant au contenu du parent ?",
+    "options": [
+      "Des slot props liées sur l'élément `<slot>`, reçues comme argument du slot par défaut",
+      "L'instance du composant enfant",
+      "Uniquement des nœuds DOM",
+      "Les props du parent"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les liaisons sur `<slot :item=\"...\">` deviennent des propriétés de l'argument que reçoit la fonction/le contenu du slot du parent.",
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "topics": [
+      "slots"
+    ]
+  },
+  {
+    "id": 614,
+    "type": "theoretical",
+    "question": "Dans quel scope le contenu de slot (fourni par le parent) est-il compilé ?",
+    "options": [
+      "Le scope de l'enfant, avec les données de l'enfant",
+      "Le scope du parent, avec les données du parent disponibles",
+      "Le scope global",
+      "Uniquement le scope des slot props scopées"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le contenu de slot est écrit et évalué là où le parent l'écrit, donc il voit l'état du parent plus d'éventuelles slot props scopées.",
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "topics": [
+      "slots"
+    ]
+  },
+  {
+    "id": 615,
+    "type": "theoretical",
+    "question": "Que fait `v-slot` sur un élément ordinaire dans un composant (par rapport à sur un template) ?",
+    "options": [
+      "Il est ignoré",
+      "Il crée un teleport",
+      "Il n'est valide que sur `<template>` (ou un composant pour son slot par défaut)",
+      "Il lie une class"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les directives de slot appartiennent aux éléments template (ou directement à un composant pour le slot par défaut), car les slots sont des fragments de contenu, pas des éléments DOM.",
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "topics": [
+      "slots",
+      "directives"
+    ]
+  },
+  {
+    "id": 616,
+    "type": "theoretical",
+    "question": "Comment un enfant peut-il rendre deux fois le même contenu de slot par défaut ?",
+    "options": [
+      "En téléportant le point de sortie",
+      "Les slots ne rendent qu'une fois ; dupliquer avec v-for sur slot est impossible",
+      "En utilisant v-html",
+      "En écrivant deux points de sortie `<slot />`"
+    ],
+    "correctIndex": 3,
+    "explanation": "Chaque point de sortie rend le contenu fourni indépendamment, donc deux points de sortie dupliquent le contenu (avec ses propres instances/effets).",
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "topics": [
+      "slots"
+    ]
+  },
+  {
+    "id": 617,
+    "type": "theoretical",
+    "question": "À quoi la prop `name` de `<slot>` vaut-elle par défaut ?",
+    "options": [
+      "\"default\"",
+      "\"content\"",
+      "Le nom du composant",
+      "Sans nom, uniquement le fallback"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les slots sans nom sont le slot par défaut, que remplit le contenu enfant ordinaire du composant.",
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "topics": [
+      "slots"
+    ]
+  },
+  {
+    "id": 618,
+    "type": "theoretical",
+    "question": "Comment le contenu de slot scopé typé fonctionne-t-il avec TypeScript dans les SFC ?",
+    "options": [
+      "Le parent ne peut pas typer les slot props",
+      "`defineSlots<{ item(props: { id: number }): any }>()` type les props qu'un slot reçoit",
+      "Les slots ignorent les types au runtime, compilé uniquement en dev",
+      "Les slot props doivent être déclarées comme props"
+    ],
+    "correctIndex": 1,
+    "explanation": "defineSlots déclare la signature des props de chaque slot pour que le contenu de slot du parent soit vérifié par rapport à ce que l'enfant passe.",
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "topics": [
+      "slots",
+      "sfc"
+    ]
+  },
+  {
+    "id": 619,
+    "type": "theoretical",
+    "question": "Quand le contenu de secours d'un slot est-il évalué/rendu comme DOM ?",
+    "options": [
+      "Toujours, caché derrière le contenu fourni",
+      "Uniquement côté serveur",
+      "Uniquement quand aucun contenu n'est fourni pour ce slot",
+      "Uniquement dans les devtools"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le fallback est rendu à la place du contenu fourni quand celui-ci est absent ; quand un contenu existe, le sous-arbre de fallback n'est pas utilisé.",
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "topics": [
+      "slots"
+    ]
+  },
+  {
+    "id": 620,
+    "type": "theoretical",
+    "question": "Le contenu d'un slot peut-il contenir un autre composant avec ses propres slots ?",
+    "options": [
+      "Non, les slots sont réservés au texte",
+      "Uniquement un niveau de profondeur",
+      "Uniquement des éléments natifs",
+      "Oui, le contenu de slot est un contenu de template parent ordinaire et peut imbriquer composants/slots"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le contenu de slot vivant dans le template parent, il peut contenir des composants, directives et slots imbriqués arbitraires.",
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "topics": [
+      "slots",
+      "components"
+    ]
+  },
+  {
+    "id": 621,
+    "type": "theoretical",
+    "question": "Quel est l'objectif principal de provide/inject comparé aux props ?",
+    "options": [
+      "L'injection de dépendances dans l'arbre sans prop drilling via les intermédiaires",
+      "Remplacer les props partout",
+      " styler les descendants",
+      "L'état de rendu côté serveur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Provide/inject permet à un ancêtre de fournir des valeurs directement à des descendants profonds, évitant de transmettre des props dans chaque composant intermédiaire.",
+    "docUrl": "https://vuejs.org/guide/components/provide-inject.html",
+    "topics": [
+      "provide-inject"
+    ]
+  },
+  {
+    "id": 622,
+    "type": "theoretical",
+    "question": "Les données injectées sont-elles réactives par défaut ?",
+    "options": [
+      "Toujours un instantané",
+      "Uniquement si la valeur fournie est réactive (ref/reactive) ; les valeurs ordinaires restent statiques",
+      "inject rend tout réactif",
+      "Seuls les objets sont réactifs"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'injection passe la valeur telle quelle ; la réactivité vient du fait de fournir un ref/objet réactif que les descendants lisent.",
+    "docUrl": "https://vuejs.org/guide/components/provide-inject.html",
+    "topics": [
+      "provide-inject",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 623,
+    "type": "theoretical",
+    "question": "Que se passe-t-il quand `inject(key)` ne trouve aucun fournisseur et qu'aucun défaut n'est donné ?",
+    "options": [
+      "Il cherche dans window",
+      "Il lève toujours une erreur à l'exécution",
+      "Il retourne undefined et avertit en développement",
+      "Il retourne le composant lui-même"
+    ],
+    "correctIndex": 2,
+    "explanation": "Des injections manquantes se résolvent en undefined (avec un avertissement dev), donc un argument par défaut ou un fournisseur garanti est le pattern sûr.",
+    "docUrl": "https://vuejs.org/guide/components/provide-inject.html",
+    "topics": [
+      "provide-inject"
+    ]
+  },
+  {
+    "id": 624,
+    "type": "theoretical",
+    "question": "Pourquoi un fournisseur pourrait-il passer un ref readonly via provide ?",
+    "options": [
+      "Pour laisser les descendants muter silencieusement l'état partagé",
+      "Les refs ne peuvent pas être fournis autrement",
+      "inject exige readonly",
+      "Pour exposer un état partagé en lecture tout en gardant les écritures chez le fournisseur"
+    ],
+    "correctIndex": 3,
+    "explanation": "Fournir une vue readonly partage les mises à jour en direct avec les descendants, tandis que l'ancêtre propriétaire reste le seul écrivain.",
+    "docUrl": "https://vuejs.org/guide/components/provide-inject.html",
+    "topics": [
+      "provide-inject",
+      "readonly"
+    ]
+  },
+  {
+    "id": 625,
+    "type": "theoretical",
+    "question": "Où commence la résolution d'inject ?",
+    "options": [
+      "L'ancêtre le plus proche (y compris soi-même ? non — les ancêtres) qui a fourni cette clé",
+      "Window/global",
+      "Uniquement l'application racine",
+      "Les props du parent du composant"
+    ],
+    "correctIndex": 0,
+    "explanation": "La recherche remonte la chaîne des ancêtres et utilise le fournisseur le plus proche, ce qui explique pourquoi un provide plus proche masque un provide plus éloigné.",
+    "docUrl": "https://vuejs.org/guide/components/provide-inject.html",
+    "topics": [
+      "provide-inject"
+    ]
+  },
+  {
+    "id": 626,
+    "type": "theoretical",
+    "question": "Un composant peut-il injecter une valeur qu'il a lui-même fournie dans le même setup ?",
+    "options": [
+      "Oui, il se trouve lui-même",
+      "Non ; inject se résout depuis les ancêtres, donc provide/inject de la même clé dans un composant ne s'auto-injecte pas",
+      "Uniquement avec des clés Symbol",
+      "Uniquement dans l'Options API"
+    ],
+    "correctIndex": 1,
+    "explanation": "provide enregistre pour les descendants ; l'inject du fournisseur lui-même regarde vers le haut et manquerait son propre enregistrement.",
+    "docUrl": "https://vuejs.org/guide/components/provide-inject.html",
+    "topics": [
+      "provide-inject"
+    ]
+  },
+  {
+    "id": 627,
+    "type": "theoretical",
+    "question": "Quel pattern est plus sûr que muter un objet ordinaire injecté depuis de nombreux descendants ?",
+    "options": [
+      "Utiliser des événements DOM",
+      "Injecter le même objet partout et muter librement",
+      "Fournir un objet réactif plus des fonctions de mise à jour explicites",
+      "Fournir de nouveaux objets à chaque rendu"
+    ],
+    "correctIndex": 2,
+    "explanation": "Fournir l'état avec des actions de mutation (ou un état readonly) garde les changements centralisés et suivables.",
+    "docUrl": "https://vuejs.org/guide/components/provide-inject.html",
+    "topics": [
+      "provide-inject",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 628,
+    "type": "theoretical",
+    "question": "Comment s'appelle l'équivalent au niveau application de provide ?",
+    "options": [
+      "defineProvide",
+      "app.inject(...)",
+      "app.use(key)",
+      "app.provide(key, value)"
+    ],
+    "correctIndex": 3,
+    "explanation": "app.provide enregistre des valeurs disponibles pour chaque composant de l'application, le même mécanisme que le provide de composant mais au scope application.",
+    "docUrl": "https://vuejs.org/guide/components/provide-inject.html",
+    "topics": [
+      "provide-inject"
+    ]
+  },
+  {
+    "id": 629,
+    "type": "theoretical",
+    "question": "Pourquoi utiliser des clés Symbol pour provide/inject dans des bibliothèques ?",
+    "options": [
+      "Elles évitent les collisions avec les clés utilisateur et ne sont pas converties en chaîne accidentellement",
+      "Les Symbols sont plus rapides",
+      "Vue exige des Symbols",
+      "Les chaînes ne peuvent pas être des clés d'inject"
+    ],
+    "correctIndex": 0,
+    "explanation": "Des Symbols uniques garantissent que la clé d'injection d'une bibliothèque ne peut pas entrer en collision avec une clé d'application du même nom de chaîne.",
+    "docUrl": "https://vuejs.org/guide/components/provide-inject.html",
+    "topics": [
+      "provide-inject"
+    ]
+  },
+  {
+    "id": 630,
+    "type": "theoretical",
+    "question": "inject fonctionne-t-il dans un composant qui n'est pas un descendant du fournisseur (un sous-arbre frère) ?",
+    "options": [
+      "Oui, provide est global",
+      "Non, la résolution ne remonte que les ancêtres du composant injecteur",
+      "Uniquement si la clé est un Symbol",
+      "Uniquement après le montage"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'injection suit la chaîne des ancêtres du composant, donc des sous-arbres frères ne peuvent pas voir les provides les uns des autres.",
+    "docUrl": "https://vuejs.org/guide/components/provide-inject.html",
+    "topics": [
+      "provide-inject",
+      "components"
+    ]
+  },
+  {
+    "id": 631,
+    "type": "theoretical",
+    "question": "Quelle convention nomme une fonction composable ?",
+    "options": [
+      "N'importe quel nom ; la convention est sans effet sur le comportement",
+      "Suffixe `withX`",
+      "Préfixe `useX`, par ex. `useCounter()`",
+      "Uniquement `getX`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le préfixe use* signale un helper à scope setup et avec état, et c'est la convention de la communauté, bien que Vue n'impose pas le nom.",
+    "docUrl": "https://vuejs.org/guide/reusability/composables.html",
+    "topics": [
+      "composables"
+    ]
+  },
+  {
+    "id": 632,
+    "type": "theoretical",
+    "question": "Que doit retourner un composable pour exposer son état à un composant ?",
+    "options": [
+      "Uniquement des valeurs ordinaires copiées",
+      "L'instance du composant",
+      "Une chaîne rendue",
+      "Des refs/objets réactifs (et des fonctions), pour que le template de l'appelant reste réactif"
+    ],
+    "correctIndex": 3,
+    "explanation": "Retourner des refs garde le déballage et le suivi intacts chez l'appelant ; retourner des valeurs ordinaires déréférencées les figerait.",
+    "docUrl": "https://vuejs.org/guide/reusability/composables.html",
+    "topics": [
+      "composables",
+      "ref"
+    ]
+  },
+  {
+    "id": 633,
+    "type": "theoretical",
+    "question": "Quand un composable est-il dit \"stateful\" plutôt que \"utility\" ?",
+    "options": [
+      "Les composables stateful encapsulent un état réactif par appel ; les utilitaires sont surtout des fonctions pures",
+      "Stateful signifie qu'il stocke des données dans localStorage",
+      "Les composables utilitaires doivent être asynchrones",
+      "Vue ne fait aucune distinction"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un composable stateful crée ses propres refs à chaque invocation, tandis qu'un composable utilitaire enveloppe de la logique sans posséder d'état partagé par appel.",
+    "docUrl": "https://vuejs.org/guide/reusability/composables.html",
+    "topics": [
+      "composables"
+    ]
+  },
+  {
+    "id": 634,
+    "type": "theoretical",
+    "question": "Que permet à un composable d'accepter un paramètre `MaybeRefOrGetter` ?",
+    "options": [
+      "N'accepter que des valeurs ordinaires",
+      "Accepter une valeur, un ref ou un getter et normaliser avec toValue() pour que les appelants restent réactifs",
+      "Sauter TypeScript",
+      "Éviter les props"
+    ],
+    "correctIndex": 1,
+    "explanation": "Des entrées MaybeRefOrGetter laissent les appelants passer des sources réactives (getters dérivés de props) que le composable lit de façon réactive via toValue.",
+    "docUrl": "https://vuejs.org/guide/reusability/composables.html",
+    "topics": [
+      "composables",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 635,
+    "type": "theoretical",
+    "question": "Pourquoi le travail asynchrone dans un composable doit-il gérer le nettoyage/les réponses obsolètes ?",
+    "options": [
+      "Vue annule automatiquement les promesses",
+      "Les promesses ne peuvent pas être utilisées dans setup",
+      "Sans nettoyage, des réponses désordonnées d'appels rapides peuvent écraser un état plus récent",
+      "Le nettoyage ne sert qu'aux timers"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les effets de composables se ré-exécutent quand les entrées changent, donc avorter ou ignorer des résultats fetch obsolètes empêche des données anciennes de l'emporter.",
+    "docUrl": "https://vuejs.org/guide/reusability/composables.html",
+    "topics": [
+      "composables",
+      "watchers"
+    ]
+  },
+  {
+    "id": 636,
+    "type": "theoretical",
+    "question": "Un composable peut-il être utilisé par de nombreux composants pour partager une seule instance d'état ?",
+    "options": [
+      "Uniquement avec Pinia",
+      "Non, chaque appel clone toujours l'état du module",
+      "Uniquement via provide/inject",
+      "Oui si les refs sont créés hors de la fonction au scope module"
+    ],
+    "correctIndex": 3,
+    "explanation": "Des refs au scope module dans le fichier du composable sont partagées entre appels, tandis que des refs créés dans le corps de la fonction sont par appelant.",
+    "docUrl": "https://vuejs.org/guide/reusability/composables.html",
+    "topics": [
+      "composables",
+      "provide-inject"
+    ]
+  },
+  {
+    "id": 637,
+    "type": "theoretical",
+    "question": "Quel est l'endroit recommandé pour appeler des composables basés sur inject ?",
+    "options": [
+      "Pendant le setup du composant consommateur",
+      "Partout, y compris dans des timers",
+      "Dans des expressions de template",
+      "Uniquement dans un guard de routeur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Comme les autres composables sensibles au cycle de vie, inject se résout contre l'instance actuelle, donc des appels au moment de setup sont requis.",
+    "docUrl": "https://vuejs.org/guide/reusability/composables.html",
+    "topics": [
+      "composables",
+      "provide-inject"
+    ]
+  },
+  {
+    "id": 638,
+    "type": "theoretical",
+    "question": "Comment un composable nommé `useMouse` expose-t-il typiquement la position à plusieurs composants ?",
+    "options": [
+      "Tous les appels partagent automatiquement un seul listener",
+      "Chaque appel suit ses propres listeners, sauf si l'état est partagé au niveau module",
+      "Il écrit dans des globals de window",
+      "Il exige du prop drilling"
+    ],
+    "correctIndex": 1,
+    "explanation": "Des refs/listeners par appel isolent les composants ; le partage n'a lieu que si le composable garde délibérément son état hors de la fonction.",
+    "docUrl": "https://vuejs.org/guide/reusability/composables.html",
+    "topics": [
+      "composables",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 639,
+    "type": "theoretical",
+    "question": "Que doit faire un composable avec les listeners d'événements ajoutés dans onMounted ?",
+    "options": [
+      "Les laisser pour toujours",
+      "Les ré-ajouter à chaque rendu",
+      "Les retirer dans onUnmounted pour éviter des fuites après la mort du composant",
+      "Les stocker sur document"
+    ],
+    "correctIndex": 2,
+    "explanation": "La symétrie du cycle de vie (ajouter au montage, retirer au démontage) empêche des listeners orphelins d'instances de composants mortes.",
+    "docUrl": "https://vuejs.org/guide/reusability/composables.html",
+    "topics": [
+      "composables",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 640,
+    "type": "theoretical",
+    "question": "Quel pattern rend les options d'un composable réactives au lieu d'un instantané unique ?",
+    "options": [
+      "Déstructurer un objet options réactif chez l'appelant",
+      "Passer les options via localStorage",
+      "Copier les options avec spread au moment de l'appel",
+      "Accepter un getter/ref pour les options et lire via toValue() dans les effets"
+    ],
+    "correctIndex": 3,
+    "explanation": "Lire les options via un ref/getter dans watch/computed garde le composable réactif quand les options de l'appelant changent.",
+    "docUrl": "https://vuejs.org/guide/reusability/composables.html",
+    "topics": [
+      "composables",
+      "watchers"
+    ]
+  },
+  {
+    "id": 641,
+    "type": "theoretical",
+    "question": "Que retourne `defineModel()` dans `<script setup>` par défaut ?",
+    "options": [
+      "Un ref synchronisé avec la valeur v-model du parent",
+      "L'objet props",
+      "Une fonction emit",
+      "Un point de sortie de slot"
+    ],
+    "correctIndex": 0,
+    "explanation": "defineModel crée un ref local dont la valeur est la valeur modèle du parent et dont les écritures émettent update:modelValue.",
+    "docUrl": "https://vuejs.org/guide/components/v-model.html",
+    "topics": [
+      "v-model"
+    ]
+  },
+  {
+    "id": 642,
+    "type": "theoretical",
+    "question": "Avec plusieurs modèles via `v-model:first` et `v-model:second`, comment defineModel les nomme-t-il ?",
+    "options": [
+      "Les deux partagent modelValue",
+      "`defineModel(\"first\")` et `defineModel(\"second\")`",
+      "Un seul modèle par composant est autorisé",
+      "Ce sont des props, pas des modèles"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les modèles nommés correspondent à des appels defineModel(name), chacun avec son propre événement update:<name>.",
+    "docUrl": "https://vuejs.org/guide/components/v-model.html",
+    "topics": [
+      "v-model"
+    ]
+  },
+  {
+    "id": 643,
+    "type": "theoretical",
+    "question": "Que fait le modificateur `.trim` utilisé sur un v-model de composant ?",
+    "options": [
+      "Rien ; trim ne concerne que les inputs",
+      "Il nettoie les noms de props",
+      "Il est passé à l'enfant via modelModifiers pour que l'enfant l'applique",
+      "Il débounce les emits en nettoyant des événements"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sur les composants, les modificateurs arrivent dans la prop `modelModifiers`, pour que l'enfant implémente lui-même le nettoyage/l'analyse.",
+    "docUrl": "https://vuejs.org/guide/components/v-model.html",
+    "topics": [
+      "v-model",
+      "forms"
+    ]
+  },
+  {
+    "id": 644,
+    "type": "theoretical",
+    "question": "Comment un input personnalisé enfant implémente-t-il v-model sans defineModel ?",
+    "options": [
+      "Les slots portent la valeur",
+      "Lire directement la valeur DOM dans le parent",
+      "Utiliser uniquement v-bind:value",
+      "Déclarer la prop modelValue, émettre update:modelValue à la saisie"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le pattern manuel est le contrat documenté : la valeur entre via la prop, les changements tapés sortent via update:modelValue.",
+    "docUrl": "https://vuejs.org/guide/components/v-model.html",
+    "topics": [
+      "v-model",
+      "emits"
+    ]
+  },
+  {
+    "id": 645,
+    "type": "theoretical",
+    "question": "Quel défaut `defineModel({ default: 0 })` fournit-il ?",
+    "options": [
+      "Quand le parent omet le modèle, le modèle local démarre à 0",
+      "Le parent doit toujours passer une valeur",
+      "Il rend le modèle readonly",
+      "Il désactive les mises à jour"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les options du modèle acceptent un défaut utilisé quand le parent ne lie pas ce v-model, reflétant les défauts de props.",
+    "docUrl": "https://vuejs.org/guide/components/v-model.html",
+    "topics": [
+      "v-model",
+      "props"
+    ]
+  },
+  {
+    "id": 646,
+    "type": "theoretical",
+    "question": "Sur les inputs natifs, quel événement v-model écoute-t-il par défaut (inputs texte) ?",
+    "options": [
+      "click",
+      "input",
+      "change uniquement (c'est .lazy)",
+      "submit"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les inputs texte se synchronisent à chaque événement input ; .lazy bascule la synchronisation sur l'événement change.",
+    "docUrl": "https://vuejs.org/guide/components/v-model.html",
+    "topics": [
+      "v-model",
+      "forms"
+    ]
+  },
+  {
+    "id": 647,
+    "type": "theoretical",
+    "question": "Que lie `v-model` sur un `<select multiple>` ?",
+    "options": [
+      "Une seule chaîne",
+      "Un objet d'options",
+      "Un tableau des valeurs d'options sélectionnées",
+      "Rien sans formulaire"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les selects multiples collectent chaque valeur d'option sélectionnée dans un tableau lié au modèle.",
+    "docUrl": "https://vuejs.org/guide/components/v-model.html",
+    "topics": [
+      "v-model",
+      "forms"
+    ]
+  },
+  {
+    "id": 648,
+    "type": "theoretical",
+    "question": "Comment `true-value`/`false-value` affectent-ils un v-model de case à cocher ?",
+    "options": [
+      "Ils définissent des attributs value ignorés par le modèle",
+      "Ils exigent .number",
+      "Ils n'affectent que le style",
+      "Cocher stocke true-value et décocher stocke false-value dans le modèle"
+    ],
+    "correctIndex": 3,
+    "explanation": "Des valeurs true/false personnalisées remplacent le stockage booléen par défaut, par ex. les chaînes yes/no dans la variable liée.",
+    "docUrl": "https://vuejs.org/guide/components/v-model.html",
+    "topics": [
+      "v-model",
+      "forms"
+    ]
+  },
+  {
+    "id": 649,
+    "type": "theoretical",
+    "question": "Que peut accepter `defineModel` comme options (Vue 3.4+) outre default ?",
+    "options": [
+      "`required`, `default`, et des déclarations de type pour la validation en dev",
+      "Uniquement un id DOM",
+      "Un nom de slot",
+      "Une classe CSS"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les options du modèle reflètent les props (required/default) pour que des liaisons manquantes avertissent en dev et que des défauts comblent les absences.",
+    "docUrl": "https://vuejs.org/guide/components/v-model.html",
+    "topics": [
+      "v-model",
+      "props"
+    ]
+  },
+  {
+    "id": 650,
+    "type": "theoretical",
+    "question": "Pourquoi écrire `model.value = x` dans un enfant ne change-t-il pas directement le parent sans un aller-retour emit ?",
+    "options": [
+      "Il change toujours directement l'objet parent",
+      "Les écritures defineModel émettent update:modelValue ; le parent doit assigner sa variable liée",
+      "defineModel est unidirectionnel",
+      "Les enfants ne peuvent pas écrire dans les modèles"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'écriture dans le ref local déclenche l'événement update ; le parent reste propriétaire de l'état lié et applique la nouvelle valeur.",
+    "docUrl": "https://vuejs.org/guide/components/v-model.html",
+    "topics": [
+      "v-model",
+      "emits"
+    ]
+  },
+  {
+    "id": 651,
+    "type": "theoretical",
+    "question": "Que devient l'état local d'un composant enfant quand sa branche v-if bascule de faux à vrai ?",
+    "options": [
+      "L'état persiste comme avec v-show",
+      "L'état est déplacé vers le parent",
+      "Le sous-arbre est supprimé puis recréé, donc l'état local est réinitialisé",
+      "v-if lève une erreur pour les composants"
+    ],
+    "correctIndex": 2,
+    "explanation": "v-if détruit le DOM et l'instance quand la condition est fausse et en crée une nouvelle quand elle est vraie, contrairement à v-show qui se contente de masquer l'élément.",
+    "docUrl": "https://vuejs.org/guide/essentials/conditional.html",
+    "topics": [
+      "v-if"
+    ]
+  },
+  {
+    "id": 652,
+    "type": "theoretical",
+    "question": "Comment `v-else` doit-il être placé par rapport à son `v-if` ?",
+    "options": [
+      "N'importe où plus loin dans le même parent",
+      "Sur un autre composant",
+      "À l'intérieur de l'élément v-if",
+      "Immédiatement après l'élément v-if/v-else-if (espaces et commentaires ignorés)"
+    ],
+    "correctIndex": 3,
+    "explanation": "La chaîne repose sur des frères syntaxiques : v-else doit suivre directement l'élément conditionnel qu'il complète.",
+    "docUrl": "https://vuejs.org/guide/essentials/conditional.html",
+    "topics": [
+      "v-if"
+    ]
+  },
+  {
+    "id": 653,
+    "type": "theoretical",
+    "question": "Quand `v-show` est-il préférable à `v-if` pour basculer l'affichage ?",
+    "options": [
+      "Pour des petits éléments basculés souvent, où le coût de création/destruction domine",
+      "Pour des sous-arbres coûteux ou volumineux basculés rarement",
+      "Jamais ; v-show gagne toujours",
+      "Uniquement côté serveur"
+    ],
+    "correctIndex": 0,
+    "explanation": "v-show garde l'élément monté et bascule son style, ce qui est peu coûteux pour des bascules fréquentes ; v-if convient aux contenus lourds et rarement basculés.",
+    "docUrl": "https://vuejs.org/guide/essentials/conditional.html",
+    "topics": [
+      "v-if",
+      "performance"
+    ]
+  },
+  {
+    "id": 654,
+    "type": "theoretical",
+    "question": "Qu'apporte `<template v-if=\"ok\">` qu'un v-if sur un seul élément ne permet pas ?",
+    "options": [
+      "Le rendu de texte uniquement",
+      "Le rendu conditionnel de plusieurs éléments racines comme une seule branche",
+      "Des branches réservées au serveur",
+      "Des clés automatiques"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un wrapper template regroupe plusieurs éléments sous une seule condition sans introduire de véritable élément DOM.",
+    "docUrl": "https://vuejs.org/guide/essentials/conditional.html",
+    "topics": [
+      "v-if"
+    ]
+  },
+  {
+    "id": 655,
+    "type": "theoretical",
+    "question": "Comment le compilateur de Vue traite-t-il une chaîne v-if à trois branches ?",
+    "options": [
+      "Seule la première branche est compilée",
+      "Les branches sont rendues simultanément",
+      "Chaque branche devient un bloc conditionnel choisi selon l'ordre d'évaluation des conditions",
+      "v-else-if est un raccourci pour v-show"
+    ],
+    "correctIndex": 2,
+    "explanation": "La chaîne est compilée en branches conditionnelles ordonnées ; la première condition vraie l'emporte et les autres ne sont pas rendues.",
+    "docUrl": "https://vuejs.org/guide/essentials/conditional.html",
+    "topics": [
+      "v-if"
+    ]
+  },
+  {
+    "id": 656,
+    "type": "theoretical",
+    "question": "`v-else-if` peut-il exister sans `v-if` précédent ?",
+    "options": [
+      "Oui, il se comporte comme v-if",
+      "Uniquement avec v-show",
+      "Uniquement dans un <template>",
+      "Non, la chaîne doit commencer par v-if"
+    ],
+    "correctIndex": 3,
+    "explanation": "else-if prolonge une chaîne : sans v-if initial, il n'a aucune chaîne à étendre et la syntaxe est invalide.",
+    "docUrl": "https://vuejs.org/guide/essentials/conditional.html",
+    "topics": [
+      "v-if"
+    ]
+  },
+  {
+    "id": 657,
+    "type": "theoretical",
+    "question": "Que faut-il utiliser pour choisir entre des types de composants entièrement différents à un même emplacement ?",
+    "options": [
+      "v-if/v-else avec des composants différents (plus une key si l'état ne doit pas être réutilisé)",
+      "v-show sur les deux avec des conflits d'affichage",
+      "Uniquement du CSS",
+      "v-for avec un seul élément par type"
+    ],
+    "correctIndex": 0,
+    "explanation": "Changer de définition de composant se fait avec v-if/v-else (ou :is dynamique) ; ajouter une key distincte évite une réutilisation involontaire d'instance.",
+    "docUrl": "https://vuejs.org/guide/essentials/conditional.html",
+    "topics": [
+      "v-if",
+      "components"
+    ]
+  },
+  {
+    "id": 658,
+    "type": "theoretical",
+    "question": "Quel effet a initialement la bascule d'une ref de v-if pendant le setup (avant le montage) ?",
+    "options": [
+      "Aucun jusqu'au montage",
+      "Le premier rendu utilise simplement la valeur courante de la branche",
+      "Elle met une erreur en file",
+      "Mounted devient conditionnel"
+    ],
+    "correctIndex": 1,
+    "explanation": "v-if est évalué pendant le rendu : l'état avant montage détermine simplement quelle branche le rendu initial crée.",
+    "docUrl": "https://vuejs.org/guide/essentials/conditional.html",
+    "topics": [
+      "v-if",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 659,
+    "type": "theoretical",
+    "question": "Pourquoi mettre une `key` sur deux éléments de même balise dans des branches if/else quand l'état du DOM doit être réinitialisé ?",
+    "options": [
+      "Les keys sont ignorées avec v-if",
+      "Les keys rendent v-if immédiat",
+      "Sans key, Vue peut réutiliser l'élément avec son état DOM (par exemple un champ déjà saisi) ; une key différente force la recréation",
+      "La key ne compte que dans v-for"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les éléments au même emplacement sont patchés ou réutilisés par défaut ; des keys distinctes forcent un nouvel élément lors du changement de branche.",
+    "docUrl": "https://vuejs.org/guide/essentials/conditional.html",
+    "topics": [
+      "v-if"
+    ]
+  },
+  {
+    "id": 660,
+    "type": "theoretical",
+    "question": "Comment est évalué `v-if=\"count\"` quand count vaut 0 ?",
+    "options": [
+      "Vrai (la branche non vide est rendue)",
+      "count est converti en la chaîne \"0\", qui est vraie",
+      "Une erreur pour les nombres",
+      "Faux, la branche n'est pas créée"
+    ],
+    "correctIndex": 3,
+    "explanation": "La véracité JavaScript standard s'applique : 0 est faux, donc l'élément v-if n'est pas rendu.",
+    "docUrl": "https://vuejs.org/guide/essentials/conditional.html",
+    "topics": [
+      "v-if"
+    ]
+  },
+  {
+    "id": 661,
+    "type": "theoretical",
+    "question": "Quelles formes de source `v-for` peut-il parcourir ?",
+    "options": [
+      "Des tableaux, des objets, des nombres (1..n) et des chaînes (caractère par caractère dans le traitement intégré)",
+      "Uniquement des tableaux",
+      "Uniquement des refs",
+      "Uniquement des NodeList du DOM"
+    ],
+    "correctIndex": 0,
+    "explanation": "v-for accepte des sources de type tableau, y compris des objets (valeur/clé/index), des plages issues d'un nombre et des chaînes, chacune avec des alias positionnels.",
+    "docUrl": "https://vuejs.org/guide/essentials/list.html",
+    "topics": [
+      "v-for"
+    ]
+  },
+  {
+    "id": 662,
+    "type": "theoretical",
+    "question": "Pourquoi Vue avertit-il quand des éléments v-for n'ont pas de key (ou ont des keys en double) dans une liste réordonnable ?",
+    "options": [
+      "Les keys sont purement esthétiques",
+      "Un diff sans identité stable peut réutiliser le mauvais état DOM ou de composant pour les éléments déplacés",
+      "Les keys ne servent qu'aux transitions CSS",
+      "Des keys en double trient plus vite"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les keys donnent au diff une identité stable par élément ; des keys absentes ou en double brisent cette correspondance et peuvent rattacher l'état à la mauvaise ligne.",
+    "docUrl": "https://vuejs.org/guide/essentials/list.html",
+    "topics": [
+      "v-for"
+    ]
+  },
+  {
+    "id": 663,
+    "type": "theoretical",
+    "question": "Quel est le second alias dans `v-for=\"item in list\"` lorsqu'on veut un index ?",
+    "options": [
+      "Il n'existe pas d'alias d'index",
+      "Les keys correspondent automatiquement à l'index",
+      "`v-for=\"(item, index) in list\"`",
+      "Utilisez item.$index"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le second alias facultatif est l'index pour les tableaux (la clé puis l'index pour les objets) ; il sert à l'affichage ou comme key de dernier recours.",
+    "docUrl": "https://vuejs.org/guide/essentials/list.html",
+    "topics": [
+      "v-for"
+    ]
+  },
+  {
+    "id": 664,
+    "type": "theoretical",
+    "question": "Pourquoi utiliser l'index du tableau comme key est-il risqué pour une liste dont les éléments ont un état de saisie local ?",
+    "options": [
+      "Les keys d'index sont toujours invalides",
+      "Cela ne casse que le SSR",
+      "Les index ne peuvent pas être des nombres",
+      "Après une insertion, une suppression ou un tri, Vue réutilise le DOM par position : le texte saisi reste lié à la position et non à l'élément"
+    ],
+    "correctIndex": 3,
+    "explanation": "Des keys positionnelles lient l'identité à la place dans la liste : un réordonnancement laisse l'état du composant et du DOM attaché à la place plutôt qu'à la donnée.",
+    "docUrl": "https://vuejs.org/guide/essentials/list.html",
+    "topics": [
+      "v-for"
+    ]
+  },
+  {
+    "id": 665,
+    "type": "theoretical",
+    "question": "Que fait `v-for` sur un `<template>` ?",
+    "options": [
+      "Il répète les enfants du template pour chaque élément sans ajouter d'élément englobant",
+      "Il ne rend rien",
+      "Il trie les enfants",
+      "Il ne fonctionne qu'avec v-if"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un v-for sur template répète un fragment d'enfants par élément, ce qui évite un nœud DOM englobant supplémentaire.",
+    "docUrl": "https://vuejs.org/guide/essentials/list.html",
+    "topics": [
+      "v-for"
+    ]
+  },
+  {
+    "id": 666,
+    "type": "theoretical",
+    "question": "Quelle mutation de tableau n'est PAS réactive lorsqu'elle est appelée directement sur une copie de tableau réactif ?",
+    "options": [
+      "Un push sur le tableau réactif",
+      "Muter une copie simple obtenue par spread `[...arr]` puis l'abandonner",
+      "Un splice sur le tableau réactif",
+      "Affecter un nouveau tableau à la ref"
+    ],
+    "correctIndex": 1,
+    "explanation": "La réactivité passe par le proxy réactif ou la valeur de la ref ; muter une copie simple détachée ne peut pas notifier les effets.",
+    "docUrl": "https://vuejs.org/guide/essentials/list.html",
+    "topics": [
+      "v-for",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 667,
+    "type": "theoretical",
+    "question": "Que représente le troisième alias dans l'itération d'objet `v-for=\"(v, k, i) in obj\"` ?",
+    "options": [
+      "Le parent",
+      "Le type de la clé",
+      "L'index d'itération (base 0)",
+      "Une ref vers l'élément"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'itération d'objet expose la valeur, la clé puis l'index dans cet ordre, en suivant l'ordre d'énumération des entrées.",
+    "docUrl": "https://vuejs.org/guide/essentials/list.html",
+    "topics": [
+      "v-for"
+    ]
+  },
+  {
+    "id": 668,
+    "type": "theoretical",
+    "question": "Pour afficher une vue triée, où faut-il effectuer le tri plutôt que de muter la source dans v-for ?",
+    "options": [
+      "Dans le template via .sort() en mutant la source",
+      "Avec la propriété CSS order, uniquement pour les lecteurs d'écran",
+      "En inversant le DOM manuellement",
+      "Dans un computed qui renvoie un nouveau tableau trié, en laissant l'ordre de la source intact"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un computed renvoyant une copie triée préserve la liste source et se recalcule quand elle change, ce qui évite un réordonnancement en place surprenant.",
+    "docUrl": "https://vuejs.org/guide/essentials/list.html",
+    "topics": [
+      "v-for",
+      "computed"
+    ]
+  },
+  {
+    "id": 669,
+    "type": "theoretical",
+    "question": "Que deviennent les lignes v-for quand la source devient vide ?",
+    "options": [
+      "Aucune ligne n'est rendue ; le conteneur reste vide",
+      "Les lignes restent avec un avertissement",
+      "Vue affiche la première ligne",
+      "Vue lève une erreur de rendu"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'itération sur une source vide produit zéro copie et ne laisse que le contenu statique alentour.",
+    "docUrl": "https://vuejs.org/guide/essentials/list.html",
+    "topics": [
+      "v-for"
+    ]
+  },
+  {
+    "id": 670,
+    "type": "theoretical",
+    "question": "Pourquoi v-for et v-if sur le même élément peuvent-ils surprendre les développeurs avec Vue 3 ?",
+    "options": [
+      "v-for est ignoré quand v-if est présent",
+      "v-if a une priorité plus élevée : un filtrage par élément ne se comporte pas comme prévu (utilisez un template parent ou un filtre en computed)",
+      "Les deux sont interdits",
+      "v-if gagne toujours et masque toutes les lignes"
+    ],
+    "correctIndex": 1,
+    "explanation": "En Vue 3, v-if est évalué avant v-for : une condition qui référence l'alias de l'élément échoue ou se comporte mal ; englobez plutôt dans un template ou pré-filtrez la source.",
+    "docUrl": "https://vuejs.org/guide/essentials/list.html",
+    "topics": [
+      "v-for",
+      "v-if"
+    ]
+  },
+  {
+    "id": 671,
+    "type": "theoretical",
+    "question": "Quel argument un handler de méthode reçoit-il par défaut lorsqu'on y fait référence avec `@click=\"save\"` ?",
+    "options": [
+      "Aucun argument, jamais",
+      "L'instance du composant",
+      "L'objet Event natif",
+      "L'élément courant du v-for"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les références de méthode reçoivent l'événement comme premier argument ; les instructions inline peuvent y accéder via $event.",
+    "docUrl": "https://vuejs.org/guide/essentials/event-handling.html",
+    "topics": [
+      "event-handling"
+    ]
+  },
+  {
+    "id": 672,
+    "type": "theoretical",
+    "question": "Que transmet `@click=\"save(item.id)\"` à save ?",
+    "options": [
+      "L'événement uniquement",
+      "Rien",
+      "save elle-même",
+      "Le résultat évalué de l'expression item.id (appelez-la avec $event explicitement pour recevoir aussi l'événement)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un appel inline évalue ses arguments dans le scope ; l'événement n'est disponible sous `$event` que s'il est transmis explicitement.",
+    "docUrl": "https://vuejs.org/guide/essentials/event-handling.html",
+    "topics": [
+      "event-handling"
+    ]
+  },
+  {
+    "id": 673,
+    "type": "theoretical",
+    "question": "Que fait le modificateur d'événement `.passive` ?",
+    "options": [
+      "Il marque le listener comme passif, de sorte que le navigateur n'a pas besoin de bloquer le défilement pour appeler preventDefault",
+      "Il arrête la propagation",
+      "Il le rend ponctuel",
+      "Il retarde d'un tick"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les listeners passifs promettent de ne pas annuler l'événement, ce qui améliore les performances de défilement pour les handlers tactiles/de molette.",
+    "docUrl": "https://vuejs.org/guide/essentials/event-handling.html",
+    "topics": [
+      "event-handling",
+      "performance"
+    ]
+  },
+  {
+    "id": 674,
+    "type": "theoretical",
+    "question": "Que correspond `@keydown.enter` ?",
+    "options": [
+      "Tout keyup",
+      "Un keydown où la touche est Entrée",
+      "Uniquement les clics sur le texte Entrée",
+      "La soumission du formulaire"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les modificateurs de touche filtrent l'événement selon les alias de e.key tels que enter, esc, space et les flèches.",
+    "docUrl": "https://vuejs.org/guide/essentials/event-handling.html",
+    "topics": [
+      "event-handling"
+    ]
+  },
+  {
+    "id": 675,
+    "type": "theoretical",
+    "question": "Qu'apporte `.exact` aux modificateurs de touche/système ?",
+    "options": [
+      "Une correspondance exacte de chaîne pour les touches",
+      "Des coordonnées exactes en pixels",
+      "Le handler ne s'exécute que lorsque cette combinaison exacte de modificateurs est enfoncée (aucune touche système supplémentaire)",
+      "Il désactive tous les autres handlers"
+    ],
+    "correctIndex": 2,
+    "explanation": ".exact exige que l'ensemble des touches système enfoncées soit égal à celui spécifié, empêchant par exemple Ctrl+Entrée de déclencher un handler Entrée simple.",
+    "docUrl": "https://vuejs.org/guide/essentials/event-handling.html",
+    "topics": [
+      "event-handling"
+    ]
+  },
+  {
+    "id": 676,
+    "type": "theoretical",
+    "question": "Que font les modificateurs système `.ctrl`, `.alt`, `.shift`, `.meta` ?",
+    "options": [
+      "Ils ne fonctionnent qu'avec les événements de souris",
+      "Ils ouvrent les menus du système d'exploitation",
+      "Ils changent le `this` du handler",
+      "Ils exigent que cette touche système soit maintenue (combinée avec .exact pour l'exclusivité)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les modificateurs système conditionnent le handler à l'état du clavier au moment de l'événement ; .exact interdit en outre les autres touches système.",
+    "docUrl": "https://vuejs.org/guide/essentials/event-handling.html",
+    "topics": [
+      "event-handling"
+    ]
+  },
+  {
+    "id": 677,
+    "type": "theoretical",
+    "question": "Que garantit `@submit.prevent` sur un formulaire ?",
+    "options": [
+      "preventDefault() est appelé, de sorte que le navigateur ne recharge/navigue pas lors de la soumission",
+      "La validation s'exécute",
+      "Les données du formulaire sont sérialisées",
+      "Tous les inputs deviennent obligatoires"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le modificateur prevent supprime le comportement de soumission par défaut, laissant la gestion entièrement au JavaScript.",
+    "docUrl": "https://vuejs.org/guide/essentials/event-handling.html",
+    "topics": [
+      "event-handling",
+      "forms"
+    ]
+  },
+  {
+    "id": 678,
+    "type": "theoretical",
+    "question": "Peut-on écouter des noms d'événements arbitraires avec des arguments v-on dynamiques, par ex. `@[eventName]` ?",
+    "options": [
+      "Non, les noms d'événements sont statiques",
+      "Oui, l'argument est évalué",
+      "Uniquement les événements natifs",
+      "Uniquement dans l'Options API"
+    ],
+    "correctIndex": 1,
+    "explanation": "Comme v-bind, les arguments de v-on peuvent être des expressions dynamiques, ce qui permet un attachement générique de handlers dans les templates de type rendu.",
+    "docUrl": "https://vuejs.org/guide/essentials/event-handling.html",
+    "topics": [
+      "event-handling",
+      "directives"
+    ]
+  },
+  {
+    "id": 679,
+    "type": "theoretical",
+    "question": "Que change `.capture` dans l'ordre des événements ?",
+    "options": [
+      "Il arrête l'événement",
+      "Il rend le handler passif",
+      "Le listener s'exécute pendant la phase de capture, avant les listeners en phase de bullage sur les ancêtres",
+      "Il anti-rebondit les clics"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les listeners en capture interceptent les événements sur le trajet descendant avant qu'ils n'atteignent la cible et ne remontent en bullage.",
+    "docUrl": "https://vuejs.org/guide/essentials/event-handling.html",
+    "topics": [
+      "event-handling"
+    ]
+  },
+  {
+    "id": 680,
+    "type": "theoretical",
+    "question": "Qu'est-ce que `$event` dans une expression de handler inline ?",
+    "options": [
+      "L'instance du composant",
+      "Une prop de slot",
+      "La valeur de v-model",
+      "L'objet événement natif (ou émis par un composant)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le scope d'un handler inline expose l'événement dispatché sous $event pour le transmettre explicitement aux fonctions.",
+    "docUrl": "https://vuejs.org/guide/essentials/event-handling.html",
+    "topics": [
+      "event-handling",
+      "templates"
+    ]
+  },
+  {
+    "id": 681,
+    "type": "theoretical",
+    "question": "Dans `:class=\"{ active: isActive, big: isBig }\"`, quand Vue fusionne-t-il avec la classe statique ?",
+    "options": [
+      "Elles fusionnent : classe statique plus classes dynamiques aux clés truthy",
+      "La classe statique est écrasée",
+      "L'objet dynamique remplace la classe statique",
+      "Seules les clés dynamiques s'appliquent"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les classes statiques et dynamiques se composent, donc `class=\"btn\"` plus une liaison d'objet conserve btn et ajoute les clés truthy.",
+    "docUrl": "https://vuejs.org/guide/essentials/class-and-style.html",
+    "topics": [
+      "class-style-binding"
+    ]
+  },
+  {
+    "id": 682,
+    "type": "theoretical",
+    "question": "Comment écrit-on les clés de `:style` pour les propriétés CSS dans les objets JS ?",
+    "options": [
+      "Elles doivent être uniquement en kebab-case",
+      "CamelCase et chaînes kebab-case fonctionnent tous deux ; Vue normalise",
+      "Uniquement des nombres",
+      "Uniquement des variables CSS"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vue accepte les clés de style camelCase et les chaînes kebab-case, en les convertissant vers les noms de propriétés CSS corrects (avec gestion des préfixes vendeurs).",
+    "docUrl": "https://vuejs.org/guide/essentials/class-and-style.html",
+    "topics": [
+      "class-style-binding"
+    ]
+  },
+  {
+    "id": 683,
+    "type": "theoretical",
+    "question": "Que fait un tableau `:style=\"[base, override]\"` sur les propriétés en conflit ?",
+    "options": [
+      "Le premier l'emporte",
+      "Les deux sont invalides",
+      "Les objets ultérieurs écrasent les antérieurs pour la même propriété",
+      "Il concatène les valeurs avec des virgules"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les objets de style en tableau fusionnent de gauche à droite, donc les entrées ultérieures écrasent les valeurs antérieures pour les propriétés dupliquées.",
+    "docUrl": "https://vuejs.org/guide/essentials/class-and-style.html",
+    "topics": [
+      "class-style-binding"
+    ]
+  },
+  {
+    "id": 684,
+    "type": "theoretical",
+    "question": "`:class` peut-il recevoir un tableau imbriqué mêlant chaînes, objets et conditionnels ?",
+    "options": [
+      "Non, uniquement des chaînes plates",
+      "Uniquement des valeurs computed",
+      "Un seul objet est autorisé",
+      "Oui ; les tableaux peuvent s'imbriquer et les éléments être des chaînes ou des objets aux clés truthy"
+    ],
+    "correctIndex": 3,
+    "explanation": "La syntaxe de tableau de classes normalise récursivement chaînes, objets et tableaux imbriqués en une liste finale de classes.",
+    "docUrl": "https://vuejs.org/guide/essentials/class-and-style.html",
+    "topics": [
+      "class-style-binding"
+    ]
+  },
+  {
+    "id": 685,
+    "type": "theoretical",
+    "question": "Que `:style=\"{ color: isWarn ? 'red' : 'black' }\"` applique-t-il ?",
+    "options": [
+      "L'une des couleurs selon isWarn au rendu",
+      "Un rouge statique toujours",
+      "Les deux couleurs",
+      "Il lie une classe à la place"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les valeurs de style sont des expressions réactives ordinaires ; le ternaire choisit la valeur liée à chaque rendu.",
+    "docUrl": "https://vuejs.org/guide/essentials/class-and-style.html",
+    "topics": [
+      "class-style-binding"
+    ]
+  },
+  {
+    "id": 686,
+    "type": "theoretical",
+    "question": "Comment lier des propriétés personnalisées CSS via :style ?",
+    "options": [
+      "Les clés kebab sont impossibles",
+      "Des clés comme `\"--theme-color\"` (ou via un objet) sont définies comme propriétés personnalisées",
+      "Seule la liaison de classe prend en charge les variables",
+      "Vue les renomme en classes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les clés de chaîne commençant par -- sont transmises telles quelles comme variables CSS, ce qui permet des valeurs thématiques issues de l'état réactif.",
+    "docUrl": "https://vuejs.org/guide/essentials/class-and-style.html",
+    "topics": [
+      "class-style-binding"
+    ]
+  },
+  {
+    "id": 687,
+    "type": "theoretical",
+    "question": "Que devient une clé de classe dynamique dont la valeur devient falsy ultérieurement ?",
+    "options": [
+      "Elle reste, car les classes sont collantes",
+      "Elle devient class=\"false\"",
+      "Vue retire cette classe au prochain patch",
+      "Seule la dernière clé est retirée"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les liaisons de classes sont diffées à chaque rendu, donc les clés devenues falsy sont retirées de l'élément.",
+    "docUrl": "https://vuejs.org/guide/essentials/class-and-style.html",
+    "topics": [
+      "class-style-binding"
+    ]
+  },
+  {
+    "id": 688,
+    "type": "theoretical",
+    "question": "Vue ajoute-t-il automatiquement `px` aux valeurs de style numériques ?",
+    "options": [
+      "Oui pour toutes les propriétés",
+      "Uniquement dans les styles scopés",
+      "Jamais",
+      "Pour certaines propriétés mesurées en unités il ajoute px ; d'autres (comme font-weight/z-index) restent sans unité"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les valeurs numériques des propriétés dimensionnelles reçoivent px par défaut, tandis que les propriétés sans unité conservent le nombre nu.",
+    "docUrl": "https://vuejs.org/guide/essentials/class-and-style.html",
+    "topics": [
+      "class-style-binding"
+    ]
+  },
+  {
+    "id": 689,
+    "type": "theoretical",
+    "question": "Comment le `style=\"...\"` statique et `:style` interagissent-ils ?",
+    "options": [
+      "Ils fusionnent ; les liaisons dynamiques mettent à jour/écrasent les propriétés correspondantes",
+      "Le dynamique remplace entièrement le statique",
+      "Le statique n'est un repli que lorsque le dynamique est vide",
+      "Le statique doit être retiré pour que le dynamique fonctionne"
+    ],
+    "correctIndex": 0,
+    "explanation": "Vue fusionne le style inline statique avec la liaison dynamique, laissant les valeurs réactives écraser des propriétés individuelles.",
+    "docUrl": "https://vuejs.org/guide/essentials/class-and-style.html",
+    "topics": [
+      "class-style-binding"
+    ]
+  },
+  {
+    "id": 690,
+    "type": "theoretical",
+    "question": "Quel est l'avantage de lier les classes depuis les données plutôt que de basculer classList manuellement ?",
+    "options": [
+      "Les liaisons contournent le CSS",
+      "Le DOM manuel est écrasé par les re-rendus ; les liaisons sont réappliquées de façon déclarative depuis l'état",
+      "classList est interdit dans Vue",
+      "Les liaisons sont toujours plus rapides"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les liaisons déclaratives dérivent les classes de l'état à chaque patch, donc les re-rendus ne peuvent pas désynchroniser le DOM du modèle.",
+    "docUrl": "https://vuejs.org/guide/essentials/class-and-style.html",
+    "topics": [
+      "class-style-binding",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 691,
+    "type": "theoretical",
+    "question": "Que synchronise `v-model` sur un input texte par défaut pour la composition IME ?",
+    "options": [
+      "Chaque frappe, y compris la composition IME partielle, est validée",
+      "L'entrée IME n'est pas prise en charge",
+      "Vue gère les événements de composition pour qu'une saisie chinoise/japonaise ne se valide pas prématurément",
+      "Seul .lazy fonctionne avec l'IME"
+    ],
+    "correctIndex": 2,
+    "explanation": "v-model écoute compositionend sur les inputs compatibles IME, évitant que des valeurs partielles en pinyin/kana soient traitées comme texte final.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "forms",
+      "v-model"
+    ]
+  },
+  {
+    "id": 692,
+    "type": "theoretical",
+    "question": "Avec des cases à cocher liées à un même modèle tableau, que fait le décochage ?",
+    "options": [
+      "Il définit tout le modèle à false",
+      "Il bascule un booléen à la place",
+      "Il vide le tableau",
+      "Il retire la valeur de cette case à cocher du tableau"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les modèles tableau de cases à cocher reflètent l'ensemble coché : cocher ajoute la valeur, décocher la retire.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "forms",
+      "v-model"
+    ]
+  },
+  {
+    "id": 693,
+    "type": "theoretical",
+    "question": "Que contient le v-model d'un groupe de boutons radio lorsque rien n'est sélectionné initialement ?",
+    "options": [
+      "Ce que contient le ref lié initialement (souvent null/undefined jusqu'à ce que l'utilisateur choisisse)",
+      "La valeur du premier bouton radio automatiquement",
+      "La chaîne \"none\"",
+      "false"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les modèles radio reflètent simplement la variable liée ; rien n'est auto-sélectionné sauf si la valeur initiale du modèle correspond à un bouton radio.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "forms",
+      "v-model"
+    ]
+  },
+  {
+    "id": 694,
+    "type": "theoretical",
+    "question": "Que fait `.number` avec un suffixe non numérique comme \"12px\" (selon le comportement de parseFloat) ?",
+    "options": [
+      "Il stocke la chaîne brute",
+      "Il stocke 12 (parseFloat s'arrête au suffixe)",
+      "Il stocke toujours NaN",
+      "Il rejette la saisie"
+    ],
+    "correctIndex": 1,
+    "explanation": ".number applique parseFloat lorsque c'est possible : \"12px\" devient 12, tandis qu'une entrée entièrement non numérique reste la chaîne d'origine.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "forms",
+      "v-model"
+    ]
+  },
+  {
+    "id": 695,
+    "type": "theoretical",
+    "question": "Pour `<select v-model=\"picked\">` avec des objets `:value`, comment la sélection est-elle appariée ?",
+    "options": [
+      "Par le texte du libellé de l'option",
+      "Par l'index",
+      "Par égalité stricte entre la valeur du modèle et la valeur liée de chaque option",
+      "Par l'attribut value sérialisé en chaîne"
+    ],
+    "correctIndex": 2,
+    "explanation": ":value lié conserve l'identité/le type de l'objet, et Vue sélectionne l'option dont la valeur est strictement égale au modèle.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "forms",
+      "v-model"
+    ]
+  },
+  {
+    "id": 696,
+    "type": "theoretical",
+    "question": "Qu'un textarea doit-il utiliser comme contenu initial lorsqu'il utilise aussi v-model ?",
+    "options": [
+      "Le texte interne écrase le modèle",
+      "Le texte interne devient un second modèle",
+      "Les deux sont concaténés",
+      "La valeur du modèle ; le texte interne est ignoré (utilisez placeholder pour les indications)"
+    ],
+    "correctIndex": 3,
+    "explanation": "v-model est propriétaire de la valeur du textarea, donc le texte interne statique est ignoré au profit de la variable liée.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "forms",
+      "v-model"
+    ]
+  },
+  {
+    "id": 697,
+    "type": "theoretical",
+    "question": "Que change `.lazy` pour un v-model de select/case à cocher ?",
+    "options": [
+      "La synchronisation attend l'événement change au lieu de input (pertinent surtout pour le texte)",
+      "Il désactive le contrôle",
+      "Il rogne les valeurs",
+      "Il ajoute une conversion numérique"
+    ],
+    "correctIndex": 0,
+    "explanation": ".lazy fait passer la synchronisation des inputs texte de input à change ; sur d'autres contrôles, l'événement natif est déjà de type change.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "forms",
+      "v-model"
+    ]
+  },
+  {
+    "id": 698,
+    "type": "theoretical",
+    "question": "Comment `v-model` gère-t-il un input fichier ?",
+    "options": [
+      "Il lit les fichiers dans le modèle automatiquement",
+      "Il ne prend pas en charge les inputs fichier pour la liaison de valeur ; utilisez des handlers change/FormData",
+      "Le modèle contient la FileList de façon réactive",
+      "Il téléverse automatiquement"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les règles de sécurité interdisent de définir les valeurs d'inputs fichier par script, donc Vue documente la gestion des fichiers via les événements change et FormData.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "forms"
+    ]
+  },
+  {
+    "id": 699,
+    "type": "theoretical",
+    "question": "Que fait `.trim` sur le modèle d'un input texte pendant la synchronisation ?",
+    "options": [
+      "Il rogne à chaque rendu",
+      "Il n'affecte que le style de validation",
+      "Il retire les espaces de début/fin de la valeur du modèle stockée à la saisie",
+      "Il ne fonctionne qu'avec .number"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le modificateur trim assainit la chaîne synchronisée pour que les espaces environnants n'entrent pas dans l'état lié.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "forms",
+      "v-model"
+    ]
+  },
+  {
+    "id": 700,
+    "type": "theoretical",
+    "question": "Pourquoi lier les options de select avec :value plutôt qu'avec une value statique pour des données non-chaînes ?",
+    "options": [
+      "Les valeurs statiques ne peuvent pas exister",
+      "v-model exige des objets",
+      "Select ne prend en charge que les chaînes",
+      "Les attributs statiques sont toujours des chaînes, perdant l'identité objet/nombre que :value préserve"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les attributs value simples arrivent comme chaînes ; :value lié préserve l'objet/nombre d'origine pour un appariement exact du modèle.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "forms",
+      "v-model"
+    ]
+  },
+  {
+    "id": 701,
+    "type": "theoretical",
+    "question": "Quelle hiérarchie logique le contenu téléporté conserve-t-il ?",
+    "options": [
+      "Il reste un enfant logique de son parent Teleport pour inject/événements/état, seulement déplacé physiquement dans le DOM",
+      "Il devient un enfant de la cible dans l'arbre de Vue",
+      "Il doit être remonté à la cible",
+      "Il perd son contexte parent"
+    ],
+    "correctIndex": 0,
+    "explanation": "Teleport ne déplace que le placement DOM ; la hiérarchie des composants pour provide/inject, les événements et le cycle de vie reste là où Teleport a été écrit.",
+    "docUrl": "https://vuejs.org/guide/built-ins/teleport.html",
+    "topics": [
+      "teleport"
+    ]
+  },
+  {
+    "id": 702,
+    "type": "theoretical",
+    "question": "Comment les événements natifs du contenu téléporté atteignent-ils les handlers des ancêtres logiques ?",
+    "options": [
+      "Ils bulle à travers les ancêtres DOM physiques de la cible",
+      "Ils suivent l'arbre logique (Vue ajuste la propagation pour le contenu téléporté)",
+      "Les événements sont abandonnés",
+      "Ils n'atteignent que document"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vue préserve le bullage logique pour les nœuds téléportés, donc un handler de clic sur le parent logique reçoit toujours l'événement.",
+    "docUrl": "https://vuejs.org/guide/built-ins/teleport.html",
+    "topics": [
+      "teleport",
+      "event-handling"
+    ]
+  },
+  {
+    "id": 703,
+    "type": "theoretical",
+    "question": "Que fait le basculement de `disabled` de Teleport de true à false aux composants enfants ?",
+    "options": [
+      "Il les remonte à neuf",
+      "Il les masque définitivement",
+      "Il déplace le même DOM/les mêmes instances vers la cible, en préservant l'état",
+      "Il copie le contenu aux deux endroits"
+    ],
+    "correctIndex": 2,
+    "explanation": "disabled bascule le placement physique entre l'emplacement d'origine et la cible sans recréer les composants du sous-arbre.",
+    "docUrl": "https://vuejs.org/guide/built-ins/teleport.html",
+    "topics": [
+      "teleport"
+    ]
+  },
+  {
+    "id": 704,
+    "type": "theoretical",
+    "question": "Que deviennent les mises à jour réactives à l'intérieur du contenu Teleport ?",
+    "options": [
+      "Elles se figent au moment du teleport",
+      "Les mises à jour exigent un remontage",
+      "Seul le conteneur cible se met à jour",
+      "Elles se mettent à jour normalement car le sous-arbre est le même arbre réactif"
+    ],
+    "correctIndex": 3,
+    "explanation": "Teleport est une directive de placement, pas un instantané : le contenu reste dans l'arbre de rendu réactif normal.",
+    "docUrl": "https://vuejs.org/guide/built-ins/teleport.html",
+    "topics": [
+      "teleport",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 705,
+    "type": "theoretical",
+    "question": "Quel avertissement/comportement se produit lorsque `to` de Teleport ne correspond à aucun élément ?",
+    "options": [
+      "Vue avertit que la cible n'a pas été trouvée et que le contenu peut ne pas apparaître correctement",
+      "Il rend toujours silencieusement sur place",
+      "Il crée automatiquement une nouvelle div",
+      "Il lève toujours une erreur pendant setup"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le sélecteur de cible doit se résoudre vers un élément existant (ou être différé) ; un échec est un avertissement en développement car le placement est impossible.",
+    "docUrl": "https://vuejs.org/guide/built-ins/teleport.html",
+    "topics": [
+      "teleport"
+    ]
+  },
+  {
+    "id": 706,
+    "type": "theoretical",
+    "question": "Plusieurs Teleports peuvent-ils cibler le même conteneur ?",
+    "options": [
+      "Non, un seul par conteneur",
+      "Oui, plusieurs fragments téléportés peuvent s'ajouter dans une même cible dans l'ordre",
+      "Uniquement depuis le même composant",
+      "Uniquement vers body"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les cibles sont des conteneurs ordinaires ; plusieurs composants Teleport peuvent contribuer des fragments au même élément de destination.",
+    "docUrl": "https://vuejs.org/guide/built-ins/teleport.html",
+    "topics": [
+      "teleport"
+    ]
+  },
+  {
+    "id": 707,
+    "type": "theoretical",
+    "question": "Pourquoi utiliser Teleport pour une modale plutôt que de la rendre à la racine par prop drilling ?",
+    "options": [
+      "Teleport évite v-if",
+      "Les modales ne peuvent pas être des composants",
+      "Teleport réutilise le contexte du parent logique tout en échappant aux contextes overflow/stacking des ancêtres",
+      "Il rend uniquement côté serveur"
+    ],
+    "correctIndex": 2,
+    "explanation": "Une modale rendue profondément dans un sous-arbre peut être rognée par des ancêtres en overflow/transform ; Teleport la place dans body tout en conservant l'accès logique à l'état/inject du parent.",
+    "docUrl": "https://vuejs.org/guide/built-ins/teleport.html",
+    "topics": [
+      "teleport",
+      "provide-inject"
+    ]
+  },
+  {
+    "id": 708,
+    "type": "theoretical",
+    "question": "Quel souci SSR `defer` de Teleport traite-t-il ?",
+    "options": [
+      "Les guards de route",
+      "Le chargement CSS",
+      "La résolution des promesses",
+      "La cible d'hydratation peut ne pas exister côté client au moment du montage initial"
+    ],
+    "correctIndex": 3,
+    "explanation": "Avec defer, Teleport attend la fin du montage pour résoudre sa cible, évitant les échecs lorsque le conteneur se rend plus tard dans le même arbre.",
+    "docUrl": "https://vuejs.org/guide/built-ins/teleport.html",
+    "topics": [
+      "teleport",
+      "ssr"
+    ]
+  },
+  {
+    "id": 709,
+    "type": "theoretical",
+    "question": "Un v-if à l'intérieur de Teleport contrôle-t-il toujours l'enfant téléporté ?",
+    "options": [
+      "Oui, Teleport enveloppe le rendu conditionnel normal dans son sous-arbre",
+      "Non, Teleport désactive v-if",
+      "v-if déplace Teleport lui-même",
+      "Seul disabled fonctionne avec v-if"
+    ],
+    "correctIndex": 0,
+    "explanation": "Teleport ne fait que relocaliser ses enfants rendus ; les directives comme v-if à l'intérieur opèrent normalement sur le sous-arbre enfant.",
+    "docUrl": "https://vuejs.org/guide/built-ins/teleport.html",
+    "topics": [
+      "teleport",
+      "v-if"
+    ]
+  },
+  {
+    "id": 710,
+    "type": "theoretical",
+    "question": "Que Teleport to=\"body\" ne change-t-il PAS chez un composant enfant ?",
+    "options": [
+      "Son parent DOM",
+      "Son cycle de vie",
+      "Ses props",
+      "Son parent logique/chaîne inject"
+    ],
+    "correctIndex": 1,
+    "explanation": "Props, résolution inject et cycle de vie suivent tous l'arbre logique ; seul le placement DOM physique diffère.",
+    "docUrl": "https://vuejs.org/guide/built-ins/teleport.html",
+    "topics": [
+      "teleport",
+      "provide-inject"
+    ]
+  },
+  {
+    "id": 711,
+    "type": "theoretical",
+    "question": "Quels types de dépendances asynchrones Suspense peut-il attendre dans son slot par défaut ?",
+    "options": [
+      "Uniquement des minuteurs",
+      "Uniquement la navigation du routeur",
+      "Des composants async setup() et des composants asynchrones (defineAsyncComponent) dans son sous-arbre",
+      "Uniquement des appels fetch() non attendus nulle part"
+    ],
+    "correctIndex": 2,
+    "explanation": "Suspense suit les dépendances async setup/composant asynchrone en attente déclarées dans son sous-arbre par défaut jusqu'à leur résolution.",
+    "docUrl": "https://vuejs.org/guide/built-ins/suspense.html",
+    "topics": [
+      "suspense",
+      "composition-api"
+    ]
+  },
+  {
+    "id": 712,
+    "type": "theoretical",
+    "question": "Quels événements une frontière Suspense peut-elle émettre vers ses listeners (avec disponibilité de l'API expérimentale) ?",
+    "options": [
+      "Des événements de routeur",
+      "Uniquement des événements clic DOM",
+      "Rien du tout dans aucune version",
+      "onPending/onResolve/onFallback comme emits de composant dans les nouvelles versions de Vue"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les nouvelles versions de Vue exposent les événements de cycle de vie de Suspense (pending/resolve/fallback) pour que les parents réagissent aux transitions d'état de la frontière.",
+    "docUrl": "https://vuejs.org/guide/built-ins/suspense.html",
+    "topics": [
+      "suspense"
+    ]
+  },
+  {
+    "id": 713,
+    "type": "theoretical",
+    "question": "Que devient le slot fallback lorsqu'une dépendance async imbriquée se résout mais que le slot par défaut extérieur a encore une autre dépendance en attente ?",
+    "options": [
+      "La frontière continue d'afficher le fallback jusqu'à ce que tout son sous-arbre par défaut soit prêt",
+      "Le fallback est remplacé partiellement frère par frère",
+      "Le fallback affiche tôt le contenu compilé",
+      "Rien ne se rend"
+    ],
+    "correctIndex": 0,
+    "explanation": "Une frontière est atomique : le fallback reste jusqu'à ce que chaque dépendance en attente dans ce slot par défaut se résolve.",
+    "docUrl": "https://vuejs.org/guide/built-ins/suspense.html",
+    "topics": [
+      "suspense"
+    ]
+  },
+  {
+    "id": 714,
+    "type": "theoretical",
+    "question": "Qu'exige un composant async setup() en plus de Suspense ?",
+    "options": [
+      "Rien — un await de premier niveau fonctionne partout",
+      "Une frontière Suspense ancêtre (avertissement en développement sinon) pour que l'état en attente ait où aller",
+      "Un wrapper KeepAlive",
+      "Une cible Teleport"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un setup asynchrone suspend le rendu ; sans ancêtre Suspense, il n'y a aucune frontière de repli à afficher pendant son attente.",
+    "docUrl": "https://vuejs.org/guide/built-ins/suspense.html",
+    "topics": [
+      "suspense",
+      "composition-api"
+    ]
+  },
+  {
+    "id": 715,
+    "type": "theoretical",
+    "question": "Comment Suspense interagit-il avec le streaming SSR ?",
+    "options": [
+      "Il ne prend pas en charge le SSR",
+      "Le SSR attend toujours toutes les promesses avant tout HTML",
+      "Le rendu serveur peut diffuser des segments fallback/résolus au fur et à mesure que les dépendances async se terminent",
+      "Suspense désactive l'hydratation"
+    ],
+    "correctIndex": 2,
+    "explanation": "Côté serveur, les frontières Suspense se résolvent indépendamment, permettant un HTML diffusé où les sections prêtes arrivent en premier.",
+    "docUrl": "https://vuejs.org/guide/built-ins/suspense.html",
+    "topics": [
+      "suspense",
+      "ssr"
+    ]
+  },
+  {
+    "id": 716,
+    "type": "theoretical",
+    "question": "Que se passe-t-il lorsqu'une nouvelle dépendance async apparaît sous un Suspense déjà résolu (changement de key) ?",
+    "options": [
+      "Il affiche toujours à nouveau le fallback",
+      "Il conserve l'ancien contenu pour toujours silencieusement",
+      "Il plante",
+      "Suspense revient au fallback pendant que le nouveau sous-arbre est en attente (sauf si des frontières imbriquées l'isolent)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Re-suspendre le slot par défaut ramène la frontière à son état en attente/fallback jusqu'à ce que la nouvelle dépendance se termine.",
+    "docUrl": "https://vuejs.org/guide/built-ins/suspense.html",
+    "topics": [
+      "suspense"
+    ]
+  },
+  {
+    "id": 717,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui définit la frontière de ce que Suspense attend ?",
+    "options": [
+      "Uniquement le sous-arbre de son slot par défaut",
+      "Toute l'application",
+      "Uniquement les templates des enfants directs",
+      "Uniquement les composants avec await dans le template"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les dépendances async sont collectées depuis le sous-arbre du slot par défaut ; le contenu hors de ce slot (comme le fallback) n'est pas attendu.",
+    "docUrl": "https://vuejs.org/guide/built-ins/suspense.html",
+    "topics": [
+      "suspense"
+    ]
+  },
+  {
+    "id": 718,
+    "type": "theoretical",
+    "question": "Le fallback de Suspense peut-il lui-même contenir un composant async setup sans sa propre frontière ?",
+    "options": [
+      "Oui librement",
+      "Non ; il suspendrait la même frontière/erreur — enveloppez-le dans son propre Suspense",
+      "Uniquement à la racine",
+      "Uniquement côté serveur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un composant asynchrone dans le fallback n'a pas sa propre frontière de slot par défaut, donc il lui faut un Suspense imbriqué pour être en attente indépendamment.",
+    "docUrl": "https://vuejs.org/guide/built-ins/suspense.html",
+    "topics": [
+      "suspense"
+    ]
+  },
+  {
+    "id": 719,
+    "type": "theoretical",
+    "question": "Quels noms de slots Suspense définit-il ?",
+    "options": [
+      "`loading` uniquement",
+      "`header` et `footer`",
+      "`default` et `fallback`",
+      "Uniquement du contenu sans nom"
+    ],
+    "correctIndex": 2,
+    "explanation": "Suspense rend son slot par défaut lorsqu'il est prêt et son slot fallback pendant l'attente.",
+    "docUrl": "https://vuejs.org/guide/built-ins/suspense.html",
+    "topics": [
+      "suspense",
+      "slots"
+    ]
+  },
+  {
+    "id": 720,
+    "type": "theoretical",
+    "question": "Pourquoi regrouper plusieurs composants asynchrones sous un seul Suspense plutôt qu'une frontière chacun ?",
+    "options": [
+      "Le regroupement est toujours plus rapide",
+      "Les fallbacks ne peuvent pas s'imbriquer",
+      "Suspense ne permet qu'un seul enfant",
+      "Une frontière affiche un fallback unique jusqu'à ce que toutes les dépendances regroupées soient prêtes, coordonnant l'état de chargement d'une section entière"
+    ],
+    "correctIndex": 3,
+    "explanation": "La granularité des frontières contrôle l'UX de chargement : une frontière pour une section empêche le scintillement morcelé de ses parties.",
+    "docUrl": "https://vuejs.org/guide/built-ins/suspense.html",
+    "topics": [
+      "suspense",
+      "performance"
+    ]
+  },
+  {
+    "id": 721,
+    "type": "theoretical",
+    "question": "Que devient le DOM d'un enfant KeepAlive mis en cache lorsqu'il est désactivé ?",
+    "options": [
+      "Il est détaché/mis en cache et réinséré à la réactivation, préservant état et DOM",
+      "Il est détruit",
+      "Il se déplace dans body",
+      "Il est sérialisé dans localStorage"
+    ],
+    "correctIndex": 0,
+    "explanation": "KeepAlive parque le sous-arbre (DOM détaché, instance vivante) pour que la réactivation restaure l'état exact et les détails de scroll/DOM.",
+    "docUrl": "https://vuejs.org/guide/built-ins/keep-alive.html",
+    "topics": [
+      "keep-alive"
+    ]
+  },
+  {
+    "id": 722,
+    "type": "theoretical",
+    "question": "Quelles formes `include`/`exclude` de KeepAlive peuvent-elles prendre ?",
+    "options": [
+      "Uniquement une seule chaîne",
+      "Chaîne, chaîne séparée par des virgules, RegExp ou tableau de noms/patterns",
+      "Des classes CSS",
+      "Des chemins de fichiers"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les noms sont appariés avec souplesse : les formes chaîne/liste/regex filtrent toutes par nom de composant, exclude ayant préséance en cas de conflit.",
+    "docUrl": "https://vuejs.org/guide/built-ins/keep-alive.html",
+    "topics": [
+      "keep-alive"
+    ]
+  },
+  {
+    "id": 723,
+    "type": "theoretical",
+    "question": "Pourquoi l'enfant direct de KeepAlive doit-il généralement être un seul composant dynamique (ou des éléments v-if pourvus de keys) ?",
+    "options": [
+      "KeepAlive peut envelopper n'importe quel contenu fragmenté de la même façon",
+      "Exigence CSS",
+      "La mise en cache repose sur l'identité de chaque enfant direct ; des enfants multiples/fragment ne peuvent pas être mis en cache de façon fiable",
+      "Le routeur l'exige"
+    ],
+    "correctIndex": 2,
+    "explanation": "KeepAlive met en cache par identité du composant enfant direct, donc `:is` dynamique (ou des enfants simples pourvus de keys) est le pattern pris en charge.",
+    "docUrl": "https://vuejs.org/guide/built-ins/keep-alive.html",
+    "topics": [
+      "keep-alive",
+      "components"
+    ]
+  },
+  {
+    "id": 724,
+    "type": "theoretical",
+    "question": "Quand `onActivated` s'exécute-t-il pour un composant monté pour la première fois dans KeepAlive ?",
+    "options": [
+      "Jamais au premier montage",
+      "Uniquement côté serveur",
+      "Uniquement à la désactivation",
+      "Après onMounted, également lors de la première activation"
+    ],
+    "correctIndex": 3,
+    "explanation": "La première apparition exécute mounted puis activated ; les réactivations ultérieures exécutent activated sans remontage.",
+    "docUrl": "https://vuejs.org/guide/built-ins/keep-alive.html",
+    "topics": [
+      "keep-alive",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 725,
+    "type": "theoretical",
+    "question": "Quel est un usage typique de onActivated au-delà du premier montage ?",
+    "options": [
+      "Actualiser des données obsolètes lorsqu'une vue mise en cache redevient visible",
+      "Créer le composant",
+      "Le rendu côté serveur",
+      "Enregistrer des routes"
+    ],
+    "correctIndex": 0,
+    "explanation": "La réactivation est le moment de réconcilier une vue mise en cache avec des données externes plus récentes, puisque mounted ne se ré-exécutera pas.",
+    "docUrl": "https://vuejs.org/guide/built-ins/keep-alive.html",
+    "topics": [
+      "keep-alive",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 726,
+    "type": "theoretical",
+    "question": "Que fait KeepAlive lorsque `include` ne correspond pas à un enfant lors du départ ?",
+    "options": [
+      "Il le met quand même en cache",
+      "Il n'est pas mis en cache, donc il se démonte normalement (aucune rétention d'état désactivé)",
+      "Il le téléporte dans body",
+      "Il génère une erreur en production"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les composants non appariés contournent le cache et suivent un démontage/remontage normal, perdant l'état local au retour.",
+    "docUrl": "https://vuejs.org/guide/built-ins/keep-alive.html",
+    "topics": [
+      "keep-alive"
+    ]
+  },
+  {
+    "id": 727,
+    "type": "theoretical",
+    "question": "Comment KeepAlive est-il couramment associé aux vues Vue Router ?",
+    "options": [
+      "Jamais ; incompatibles",
+      "KeepAlive remplace le routeur",
+      "Envelopper le slot composant de `<router-view>` dans KeepAlive, souvent pourvu d'une key de route, pour mettre en cache les pages visitées",
+      "Uniquement avec l'historique hash"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le composant rendu par RouterView devient l'enfant de KeepAlive, donc naviguer ailleurs désactive plutôt que détruire l'état de la page.",
+    "docUrl": "https://vuejs.org/guide/built-ins/keep-alive.html",
+    "topics": [
+      "keep-alive",
+      "vue-router"
+    ]
+  },
+  {
+    "id": 728,
+    "type": "theoretical",
+    "question": "Quel ordre d'éviction la prop `max` suit-elle lorsque le cache est plein ?",
+    "options": [
+      "Éviction du plus récemment utilisé",
+      "Lever une erreur",
+      "Vider tout le cache",
+      "Éviction de l'entrée mise en cache le moins récemment (style LRU) pour faire de la place"
+    ],
+    "correctIndex": 3,
+    "explanation": "Au-delà de max, KeepAlive écarte le composant mis en cache le moins récemment utilisé, bornant la mémoire tout en gardant les vues récentes au chaud.",
+    "docUrl": "https://vuejs.org/guide/built-ins/keep-alive.html",
+    "topics": [
+      "keep-alive",
+      "performance"
+    ]
+  },
+  {
+    "id": 729,
+    "type": "theoretical",
+    "question": "Que deviennent les effets/watchers dans un sous-arbre KeepAlive désactivé ?",
+    "options": [
+      "Ils restent vivants mais le composant est masqué ; onActivated/onDeactivated marquent les transitions de visibilité",
+      "Ils sont arrêtés définitivement",
+      "Ils ne s'exécutent que côté serveur",
+      "Ils sont clonés"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'instance est parquée, pas détruite : ses effets persistent et les hooks de cycle de vie signalent masquage/affichage plutôt que montage/démontage.",
+    "docUrl": "https://vuejs.org/guide/built-ins/keep-alive.html",
+    "topics": [
+      "keep-alive",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 730,
+    "type": "theoretical",
+    "question": "Pourquoi donner des keys stables aux enfants dynamiques de KeepAlive lorsque le type de composant reste le même mais que les paramètres de route changent ?",
+    "options": [
+      "Les keys sont sans importance",
+      "Une key changée crée une entrée de cache/instance distincte pour les nouveaux paramètres au lieu de réutiliser l'ancien état de vue",
+      "Les keys désactivent le cache",
+      "La key force le SSR"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le même type de composant avec de nouveaux paramètres réutiliserait sinon l'instance mise en cache ; la key de route sépare ces vues.",
+    "docUrl": "https://vuejs.org/guide/built-ins/keep-alive.html",
+    "topics": [
+      "keep-alive",
+      "vue-router"
+    ]
+  },
+  {
+    "id": 731,
+    "type": "theoretical",
+    "question": "Que change la prop `name` sur Transition ?",
+    "options": [
+      "Le nom du composant",
+      "L'id DOM",
+      "Le préfixe des classes de transition générées (par ex. fade-enter-active) plutôt que le v-* par défaut",
+      "Le nom du slot"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les transitions nommées namespace leurs six classes de phase, laissant plusieurs animations différentes coexister avec un CSS distinct.",
+    "docUrl": "https://vuejs.org/guide/built-ins/transition.html",
+    "topics": [
+      "transitions"
+    ]
+  },
+  {
+    "id": 732,
+    "type": "theoretical",
+    "question": "Que contrôlent les props `duration` et `type` sur Transition ?",
+    "options": [
+      "Rien ; le CSS gagne toujours",
+      "Le délai serveur",
+      "Le timing de route",
+      "Une durée explicite et si le timing transition/animation décide de l'achèvement"
+    ],
+    "correctIndex": 3,
+    "explanation": "duration/type permettent aux transitions pilotées par JS ou mixtes de signaler leur fin au lieu de dépendre uniquement des événements CSS.",
+    "docUrl": "https://vuejs.org/guide/built-ins/transition.html",
+    "topics": [
+      "transitions"
+    ]
+  },
+  {
+    "id": 733,
+    "type": "theoretical",
+    "question": "Pour une transition à hooks JS avec `:css=\"false\"`, comment un hook leave signale-t-il l'achèvement ?",
+    "options": [
+      "En appelant le callback `done` fourni une fois terminé",
+      "En retournant une valeur",
+      "Automatiquement après nextTick",
+      "En retirant l'élément manuellement uniquement"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sans CSS, Vue attend done() des hooks enter/leave avant de terminer le séquençage retrait/insertion.",
+    "docUrl": "https://vuejs.org/guide/built-ins/transition.html",
+    "topics": [
+      "transitions"
+    ]
+  },
+  {
+    "id": 734,
+    "type": "theoretical",
+    "question": "Que fait la classe `move` (name-move) de TransitionGroup ?",
+    "options": [
+      "Elle déplace le DOM dans body",
+      "Elle s'applique aux animations de déplacement FLIP lorsque des éléments pourvus de keys se réordonnent",
+      "Elle renomme les éléments",
+      "Elle retire les éléments sortants"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vue suit les positions des éléments et applique la classe move pour animer le réordonnancement en douceur.",
+    "docUrl": "https://vuejs.org/guide/built-ins/transition.html",
+    "topics": [
+      "transitions"
+    ]
+  },
+  {
+    "id": 735,
+    "type": "theoretical",
+    "question": "Pourquoi les enfants de TransitionGroup doivent-ils avoir des keys stables pour les animations move ?",
+    "options": [
+      "Les keys stylent les éléments",
+      "Les keys permettent v-for",
+      "Vue apparie les anciennes/nouvelles positions par key pour calculer le déplacement ; des keys instables cassent la correspondance",
+      "Les keys trient les éléments"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le déplacement est calculé par identité pourvue de key ; sans keys, Vue ne peut pas dire quel élément s'est déplacé où.",
+    "docUrl": "https://vuejs.org/guide/built-ins/transition.html",
+    "topics": [
+      "transitions",
+      "v-for"
+    ]
+  },
+  {
+    "id": 736,
+    "type": "theoretical",
+    "question": "Quelle balise par défaut TransitionGroup rend-il lorsqu'aucune balise `tag` n'est donnée ?",
+    "options": [
+      "div",
+      "div",
+      "span",
+      "ul"
+    ],
+    "correctIndex": 3,
+    "explanation": "TransitionGroup utilise par défaut un wrapper ul (configurable via tag), et son slot par défaut fournit les éléments pourvus de keys.",
+    "docUrl": "https://vuejs.org/guide/built-ins/transition.html",
+    "topics": [
+      "transitions"
+    ]
+  },
+  {
+    "id": 737,
+    "type": "theoretical",
+    "question": "Que fait en plus `appear` sur Transition ?",
+    "options": [
+      "Il applique aussi les classes de transition d'entrée au montage initial",
+      "Il rend l'élément visible côté serveur",
+      "Il empêche les animations de sortie",
+      "Il force un reflow à chaque rendu"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sans appear, le rendu initial saute les classes d'entrée ; avec appear, la première insertion s'anime comme les basculements ultérieurs.",
+    "docUrl": "https://vuejs.org/guide/built-ins/transition.html",
+    "topics": [
+      "transitions"
+    ]
+  },
+  {
+    "id": 738,
+    "type": "theoretical",
+    "question": "Quels éléments Transition peut-il animer directement ?",
+    "options": [
+      "N'importe quel nœud texte",
+      "Un seul enfant élément/composant (v-if/v-show/composant dynamique)",
+      "Plusieurs racines",
+      "Uniquement <div>"
+    ],
+    "correctIndex": 1,
+    "explanation": "Transition enveloppe exactement un enfant à la fois ; des racines multiples ou des listes exigent des composants/TransitionGroup.",
+    "docUrl": "https://vuejs.org/guide/built-ins/transition.html",
+    "topics": [
+      "transitions",
+      "components"
+    ]
+  },
+  {
+    "id": 739,
+    "type": "theoretical",
+    "question": "Quel est le rôle des classes `-to` et `-active` dans une séquence d'entrée ?",
+    "options": [
+      "Des variantes serveur/client",
+      "Uniquement du débogage",
+      "-from/-to sont les états de début/fin ; -active porte le timing/easing pour toute la phase",
+      "Elles basculent display"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'entrée va de l'état from (appliqué puis retiré) vers l'état to sous le timing de transition de la classe active, un transfert en deux frames.",
+    "docUrl": "https://vuejs.org/guide/built-ins/transition.html",
+    "topics": [
+      "transitions"
+    ]
+  },
+  {
+    "id": 740,
+    "type": "theoretical",
+    "question": "Comment mode=\"out-in\" séquence-t-il un échange de composant ?",
+    "options": [
+      "Les deux s'animent simultanément",
+      "Il désactive leave",
+      "Le nouveau entre avant l'ancien",
+      "L'ancien sort complètement avant que le nouveau n'entre"
+    ],
+    "correctIndex": 3,
+    "explanation": "out-in sérialise l'échange : leave se termine, puis enter commence, évitant le chevauchement des deux composants.",
+    "docUrl": "https://vuejs.org/guide/built-ins/transition.html",
+    "topics": [
+      "transitions"
+    ]
+  },
+  {
+    "id": 741,
+    "type": "theoretical",
+    "question": "Quel objet un hook de directive personnalisée reçoit-il comme second argument ?",
+    "options": [
+      "Un objet binding avec value, oldValue, arg, modifiers, instance et dir",
+      "Uniquement l'instance du composant",
+      "La route",
+      "Un DOMRect"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le descripteur binding porte les valeurs courante/précédente de l'expression de la directive, plus arg/modifiers statiques et le contexte.",
+    "docUrl": "https://vuejs.org/guide/reusability/custom-directives.html",
+    "topics": [
+      "custom-directives"
+    ]
+  },
+  {
+    "id": 742,
+    "type": "theoretical",
+    "question": "En quoi `beforeMount` et `mounted` diffèrent-ils pour les directives personnalisées ?",
+    "options": [
+      "Rien",
+      "beforeMount s'exécute avant l'insertion dans le parent ; mounted s'exécute après l'insertion",
+      "beforeMount est réservé au serveur",
+      "mounted s'exécute avant setup"
+    ],
+    "correctIndex": 1,
+    "explanation": "La paire encadre l'insertion : le travail setup nécessitant le layout DOM final appartient à mounted, la préparation à beforeMount.",
+    "docUrl": "https://vuejs.org/guide/reusability/custom-directives.html",
+    "topics": [
+      "custom-directives",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 743,
+    "type": "theoretical",
+    "question": "Quand le hook `updated` d'une directive personnalisée s'exécute-t-il ?",
+    "options": [
+      "À setup",
+      "Uniquement au démontage",
+      "Après la mise à jour de l'élément du composant hôte (et de ses enfants), même si la valeur liée n'a pas changé",
+      "Uniquement lorsque arg change"
+    ],
+    "correctIndex": 2,
+    "explanation": "updated se déclenche sur les mises à jour de l'hôte en général ; les hooks doivent comparer eux-mêmes binding.value/oldValue s'ils ne s'intéressent qu'aux changements de valeur.",
+    "docUrl": "https://vuejs.org/guide/reusability/custom-directives.html",
+    "topics": [
+      "custom-directives"
+    ]
+  },
+  {
+    "id": 744,
+    "type": "theoretical",
+    "question": "Quel hook de nettoyage s'exécute avant le retrait d'un élément de directive personnalisée ?",
+    "options": [
+      "afterLeave",
+      "created",
+      "mounted à nouveau",
+      "beforeUnmount (hook de directive Vue 3), reflétant le timing de démontage d'un composant"
+    ],
+    "correctIndex": 3,
+    "explanation": "beforeUnmount est le point de démontage d'une directive pour retirer les listeners/observateurs qu'elle a attachés manuellement.",
+    "docUrl": "https://vuejs.org/guide/reusability/custom-directives.html",
+    "topics": [
+      "custom-directives",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 745,
+    "type": "theoretical",
+    "question": "Comment enregistre-t-on une directive à l'échelle de l'application ?",
+    "options": [
+      "`app.directive(\"focus\", {...})` puis utilisation comme `v-focus`",
+      "En l'ajoutant aux props",
+      "Uniquement via des mixins",
+      "Via le CSS"
+    ],
+    "correctIndex": 0,
+    "explanation": "app.directive enregistre une définition de directive globale utilisable dans n'importe quel template de cette application.",
+    "docUrl": "https://vuejs.org/guide/reusability/custom-directives.html",
+    "topics": [
+      "custom-directives"
+    ]
+  },
+  {
+    "id": 746,
+    "type": "theoretical",
+    "question": "Comment `<script setup>` nomme-t-il une directive personnalisée disponible localement ?",
+    "options": [
+      "N'importe quel objet const est auto-directive",
+      "Une liaison nommée `vFocus` est utilisable comme `v-focus` dans le template de ce SFC",
+      "Les directives doivent être globales",
+      "Via defineProps"
+    ],
+    "correctIndex": 1,
+    "explanation": "La convention de nommage v* dans script setup enregistre une directive uniquement pour le template de ce composant.",
+    "docUrl": "https://vuejs.org/guide/reusability/custom-directives.html",
+    "topics": [
+      "custom-directives",
+      "sfc"
+    ]
+  },
+  {
+    "id": 747,
+    "type": "theoretical",
+    "question": "Que vaut `binding.oldValue` au premier montage d'une directive ?",
+    "options": [
+      "La valeur initiale",
+      "L'élément",
+      "undefined jusqu'à la première mise à jour",
+      "La chaîne arg"
+    ],
+    "correctIndex": 2,
+    "explanation": "Il n'y a pas de valeur d'expression précédente au montage, donc oldValue vaut undefined et les hooks comparent en conséquence.",
+    "docUrl": "https://vuejs.org/guide/reusability/custom-directives.html",
+    "topics": [
+      "custom-directives"
+    ]
+  },
+  {
+    "id": 748,
+    "type": "theoretical",
+    "question": "Que couvre le raccourci d'une définition de directive en fonction simple `(el, binding) => {...}` ?",
+    "options": [
+      "Uniquement mounted",
+      "Uniquement created",
+      "Uniquement unmounted",
+      "mounted et updated à la fois (appelé au montage et à la mise à jour de l'hôte)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Une directive fonction est invoquée comme une combinaison mounted/updated, s'exécutant après l'insertion et après chaque mise à jour de l'hôte.",
+    "docUrl": "https://vuejs.org/guide/reusability/custom-directives.html",
+    "topics": [
+      "custom-directives"
+    ]
+  },
+  {
+    "id": 749,
+    "type": "theoretical",
+    "question": "Les directives personnalisées peuvent-elles accéder à l'instance du composant propriétaire ?",
+    "options": [
+      "Oui via binding.instance",
+      "Non",
+      "Uniquement dans les devtools",
+      "Uniquement via les props"
+    ],
+    "correctIndex": 0,
+    "explanation": "binding.instance est l'instance du composant utilisant la directive, utile pour un comportement sensible au contexte (avec prudence sur le couplage).",
+    "docUrl": "https://vuejs.org/guide/reusability/custom-directives.html",
+    "topics": [
+      "custom-directives",
+      "components"
+    ]
+  },
+  {
+    "id": 750,
+    "type": "theoretical",
+    "question": "Quand préférerait-on une directive personnalisée à un composant pour un comportement DOM ?",
+    "options": [
+      "Pour toute UI réutilisable",
+      "Pour un comportement inséparable d'un élément natif (focus, positionnement de tooltip, glisser) sans balisage wrapper",
+      "Pour le routage",
+      "Pour la gestion d'état"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les directives opèrent directement sur les éléments sans DOM wrapper, convenant aux comportements de bas niveau qu'un composant obscurcirait.",
+    "docUrl": "https://vuejs.org/guide/reusability/custom-directives.html",
+    "topics": [
+      "custom-directives",
+      "components"
+    ]
+  },
+  {
+    "id": 751,
+    "type": "theoretical",
+    "question": "Comment les hooks de cycle de vie sont-ils fusionnés lorsqu'un mixin et un composant définissent tous deux `mounted` ?",
+    "options": [
+      "Le composant remplace le hook du mixin",
+      "Seul le dernier mixin s'exécute",
+      "Les deux s'exécutent : d'abord les hooks du mixin, puis celui du composant",
+      "L'ordre des hooks est l'ordre inverse d'enregistrement"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les options de cycle de vie sont fusionnées en tableaux, les hooks du mixin s'exécutant avant le hook propre du composant.",
+    "docUrl": "https://vuejs.org/api/options-composition.html",
+    "topics": [
+      "mixins",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 752,
+    "type": "theoretical",
+    "question": "Comment les `methods` en conflit d'un mixin et d'un composant sont-ils résolus ?",
+    "options": [
+      "Les deux sont appelées",
+      "Vue génère une erreur en cas de conflit",
+      "Celle du mixin l'emporte",
+      "La méthode du composant l'emporte pour la même clé"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les options à valeur fonction fusionnent par clé, le composant écrasant le mixin, contrairement aux hooks de cycle de vie qui se composent.",
+    "docUrl": "https://vuejs.org/api/options-composition.html",
+    "topics": [
+      "mixins"
+    ]
+  },
+  {
+    "id": 753,
+    "type": "theoretical",
+    "question": "Comment les options `watch` d'un mixin et d'un composant sont-elles combinées pour la même clé ?",
+    "options": [
+      "Les deux handlers s'exécutent (les watchers se composent en tableaux)",
+      "Celui du composant remplace celui du mixin",
+      "Seul le premier défini s'exécute",
+      "Les watchers sont désactivés en cas de conflit"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les entrées watch fusionnent en tableaux de handlers, donc les watchers du mixin et du composant pour une même propriété se déclenchent tous.",
+    "docUrl": "https://vuejs.org/api/options-composition.html",
+    "topics": [
+      "mixins",
+      "watchers"
+    ]
+  },
+  {
+    "id": 754,
+    "type": "theoretical",
+    "question": "Que fait `extends` dans un composant Options API ?",
+    "options": [
+      "Il étend une classe CSS",
+      "Il fusionne un autre objet d'options simple (comme un mixin mais avec une base unique) où les options du composant gagnent les conflits",
+      "Il étend le DOM",
+      "Il hérite uniquement d'une classe"
+    ],
+    "correctIndex": 1,
+    "explanation": "extends est un seul héritage d'options fusionné avant les mixins/options locales, les valeurs locales ayant préséance.",
+    "docUrl": "https://vuejs.org/api/options-composition.html",
+    "topics": [
+      "mixins",
+      "options-api"
+    ]
+  },
+  {
+    "id": 755,
+    "type": "theoretical",
+    "question": "Quel est un inconvénient majeur de maintenabilité des mixins ?",
+    "options": [
+      "Ils ne peuvent pas partager de code de cycle de vie",
+      "Les mixins dupliquent toujours le DOM",
+      "Les dépendances/conflits implicites entre mixin et composant rendent le flux de données difficile à tracer",
+      "Les mixins exigent TypeScript"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les mixins injectent un état/méthodes/hooks invisibles, donc tracer d'où vient une propriété ou un handler devient difficile à grande échelle.",
+    "docUrl": "https://vuejs.org/api/options-composition.html",
+    "topics": [
+      "mixins"
+    ]
+  },
+  {
+    "id": 756,
+    "type": "theoretical",
+    "question": "Comment Vue 3 traite-t-il les mixins enregistrés globalement via `app.mixin` ?",
+    "options": [
+      "Ils sont supprimés",
+      "Ils deviennent des composables",
+      "Ils ne s'appliquent qu'à la racine",
+      "Ils fusionnent toujours dans les options de chaque composant (rarement conseillé)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les mixins globaux fusionnent dans tous les composants, raison pour laquelle les composables/provide ciblés sont préférés pour un comportement à l'échelle de l'application.",
+    "docUrl": "https://vuejs.org/api/options-composition.html",
+    "topics": [
+      "mixins"
+    ]
+  },
+  {
+    "id": 757,
+    "type": "theoretical",
+    "question": "Comment la Composition API résout-elle le problème de traçabilité des mixins ?",
+    "options": [
+      "Des imports/retours de composables explicites rendent les dépendances visibles pour l'appelant",
+      "En interdisant la réutilisation",
+      "Par des mixins globaux",
+      "En dupliquant le code"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les composables sont des appels de fonctions explicites avec des retours visibles, donc l'état et les effets peuvent être tracés jusqu'à leur source.",
+    "docUrl": "https://vuejs.org/api/options-composition.html",
+    "topics": [
+      "mixins",
+      "composables"
+    ]
+  },
+  {
+    "id": 758,
+    "type": "theoretical",
+    "question": "Lorsqu'un mixin définit une prop et que le composant la définit aussi, quelle déclaration l'emporte ?",
+    "options": [
+      "Celle du mixin, toujours",
+      "La déclaration du composant l'emporte pour la même clé de prop",
+      "Vue fusionne les types",
+      "Il génère une erreur en dev et produit une union"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les options de props fusionnent par clé, le composant utilisant écrasant les déclarations du mixin, conformément à la préséance des options de méthodes.",
+    "docUrl": "https://vuejs.org/api/options-composition.html",
+    "topics": [
+      "mixins",
+      "props"
+    ]
+  },
+  {
+    "id": 759,
+    "type": "theoretical",
+    "question": "Un mixin peut-il être un objet simple avec `data` sous forme de fonction dans Vue 3 ?",
+    "options": [
+      "Non, data doit être un littéral objet",
+      "Seule une data en fonction fléchée fonctionne",
+      "Oui, même règle de fonction data que pour les composants afin que chaque instance obtienne un état neuf",
+      "Les mixins ne peuvent pas avoir de data"
+    ],
+    "correctIndex": 2,
+    "explanation": "La data d'un mixin suit les règles des composants : une fonction retournant un objet neuf par instance, puis fusionnée avec la data locale.",
+    "docUrl": "https://vuejs.org/api/options-composition.html",
+    "topics": [
+      "mixins",
+      "options-api"
+    ]
+  },
+  {
+    "id": 760,
+    "type": "theoretical",
+    "question": "Quelle stratégie de fusion s'applique aux options personnalisées dans les mixins Vue 3 ?",
+    "options": [
+      "Fusion personnalisée avec enfant gagnant par défaut sauf si une stratégie est définie dans config de vue (config.optionMergeStrategies était Vue2)",
+      "Les options personnalisées sont ignorées",
+      "Toutes les options personnalisées se concatènent",
+      "Vue 3 a supprimé optionMergeStrategies globale ; par défaut l'enfant écrase pour les clés personnalisées"
+    ],
+    "correctIndex": 3,
+    "explanation": "Vue 3 a abandonné la personnalisation globale des stratégies de fusion ; les options non spécifiées retournent par défaut à la valeur du composant écrasant celles du mixin.",
+    "docUrl": "https://vuejs.org/api/options-composition.html",
+    "topics": [
+      "mixins",
+      "options-api"
+    ]
+  },
+  {
+    "id": 761,
+    "type": "theoretical",
+    "question": "Dans l'Options API, comment les `methods` sont-elles liées lorsqu'on les extrait et les appelle ultérieurement ?",
+    "options": [
+      "Les méthodes sont auto-liées à l'instance du composant",
+      "Non liées ; `this` devient undefined/global",
+      "Les méthodes reçoivent les props comme this",
+      "Elles se lient à l'élément DOM"
+    ],
+    "correctIndex": 0,
+    "explanation": "Vue lie les méthodes à l'instance, donc `const fn = this.method; fn()` opère toujours sur le composant.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "options-api"
+    ]
+  },
+  {
+    "id": 762,
+    "type": "theoretical",
+    "question": "Comment s'appelle l'ancien hook `destroyed` de Vue 2 dans l'Options API de Vue 3 ?",
+    "options": [
+      "onDestroyed",
+      "unmounted",
+      "removed",
+      "teardown"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vue 3 a renommé destroyed/beforeDestroy en unmounted/beforeUnmount pour la cohérence avec les noms de la Composition API.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "options-api",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 763,
+    "type": "theoretical",
+    "question": "Où l'Options API expose-t-elle les données réactives sur l'instance ?",
+    "options": [
+      "Sur window",
+      "Uniquement dans les templates",
+      "Uniquement via this.$data et directement par clé (proxy)",
+      "Via les props uniquement"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les clés de data sont proxifiées sur l'instance, donc this.count lit/écrit la propriété réactive et $data contient l'objet.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "options-api",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 764,
+    "type": "theoretical",
+    "question": "En quoi `computed` de l'Options API diffère-t-il de l'appel d'une méthode à chaque rendu ?",
+    "options": [
+      "Comportement identique",
+      "Les méthodes sont mises en cache",
+      "Computed s'exécute de façon asynchrone",
+      "Computed met en cache selon les dépendances réactives ; les méthodes se ré-exécutent à chaque rendu"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'option computed crée des valeurs dérivées mises en cache, invalidées par les changements de dépendances, contrairement aux appels de méthodes par rendu.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "options-api",
+      "computed"
+    ]
+  },
+  {
+    "id": 765,
+    "type": "theoretical",
+    "question": "Que reçoit le handler de l'option `watch` pour un chemin à points comme `\"user.name\"` ?",
+    "options": [
+      "Les nouvelles et anciennes valeurs de user.name, avec this lié à l'instance",
+      "Uniquement l'objet user",
+      "L'événement",
+      "La route"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les watchers de chemin résolvent la valeur imbriquée et livrent (newVal, oldVal) avec une invocation liée à l'instance.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "options-api",
+      "watchers"
+    ]
+  },
+  {
+    "id": 766,
+    "type": "theoretical",
+    "question": "Quelle option de l'Options API a été supprimée dans Vue 3 (filters mis à part) ?",
+    "options": [
+      "`beforeCreate`",
+      "L'option d'arguments d'événement `$listeners` a été fusionnée/supprimée comme propriété séparée (attrs inclut les listeners)",
+      "mounted",
+      "props"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vue 3 a fusionné $listeners dans $attrs : les listeners sont des attrs de fallthrough ordinaires, donc les composants ne lisent plus un $listeners séparé.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "options-api",
+      "emits"
+    ]
+  },
+  {
+    "id": 767,
+    "type": "theoretical",
+    "question": "Dans l'Options API, quand `mounted` est-il un endroit sûr pour des mesures DOM ?",
+    "options": [
+      "Toujours pendant le SSR",
+      "Uniquement avant le rendu",
+      "Après l'insertion DOM initiale côté client, contrairement à created",
+      "Jamais ; utilisez updated"
+    ],
+    "correctIndex": 2,
+    "explanation": "mounted suit le premier patch côté client, donc refs/DOM y existent (le rendu serveur n'a pas de mounted).",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "options-api",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 768,
+    "type": "theoretical",
+    "question": "En quoi les `props` de l'Options API diffèrent-elles des données internes dans le flux de mise à jour ?",
+    "options": [
+      "Les props sont un état local inscriptible",
+      "Les props sont copiées une fois à la création",
+      "Les props se mettent à jour via this.$emit",
+      "Les props viennent du parent et les changements descendent par le re-rendu du parent avec de nouvelles valeurs"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les props sont des entrées en lecture seule rafraîchies par le parent ; les données internes sont un état mutable propre à l'instance.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "options-api",
+      "props"
+    ]
+  },
+  {
+    "id": 769,
+    "type": "theoretical",
+    "question": "Que fournit l'Options API pour accéder historiquement à l'instance racine/app ?",
+    "options": [
+      "this.$root existe toujours et pointe vers l'instance du composant racine",
+      "L'accès à la racine a été entièrement supprimé",
+      "Window.app",
+      "this.$parent est la racine"
+    ],
+    "correctIndex": 0,
+    "explanation": "$root reste pour l'accès à l'instance racine, bien que provide/inject et les stores soient préférés au fait de remonter l'arbre.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "options-api"
+    ]
+  },
+  {
+    "id": 770,
+    "type": "theoretical",
+    "question": "Pourquoi regrouper la logique connexe par type d'option dans l'Options API peut-il nuire aux gros composants ?",
+    "options": [
+      "C'est toujours acceptable",
+      "Les options peuvent s'étendre sur data/computed/watch/methods pour une fonctionnalité à travers des blocs distants",
+      "Les options interdisent la réutilisation",
+      "Les méthodes ne peuvent pas appeler computed"
+    ],
+    "correctIndex": 1,
+    "explanation": "Répartir par type d'option disperse une fonctionnalité à travers l'objet, motivant une organisation de type composition pour la logique complexe.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "options-api",
+      "composition-api"
+    ]
+  },
+  {
+    "id": 771,
+    "type": "theoretical",
+    "question": "Dans une fonction `setup(props, context)` simple, que expose context ?",
+    "options": [
+      "La route",
+      "Les éléments DOM",
+      "attrs, slots et emit (pas de this)",
+      "Les mixins globaux"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le contexte de setup fournit slots/attrs/emit sans dépendre de `this`, reflétant les capacités d'instance sous forme fonctionnelle.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "composition-api"
+    ]
+  },
+  {
+    "id": 772,
+    "type": "theoretical",
+    "question": "Que doit retourner setup() dans un composant non-SFC pour que son template/rendu utilise l'état ?",
+    "options": [
+      "Les props uniquement",
+      "L'instance",
+      "Une Promise toujours",
+      "Une fonction de rendu, ou un objet de liaisons auquel le template/rendu accède"
+    ],
+    "correctIndex": 3,
+    "explanation": "Retourner une fonction de rendu utilise directement l'état en closure ; retourner un objet de liaisons l'expose à un template compilé avec résolution par nom identique.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "composition-api"
+    ]
+  },
+  {
+    "id": 773,
+    "type": "theoretical",
+    "question": "Combien de fois setup() s'exécute-t-il par instance de composant ?",
+    "options": [
+      "Une fois, avant la fin des équivalents de la phase created",
+      "À chaque rendu",
+      "À chaque changement de prop",
+      "Uniquement côté serveur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Setup est l'initialisation : il s'exécute une fois par instance, établissant les refs/effets que les mises à jour ultérieures réutilisent.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "composition-api",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 774,
+    "type": "theoretical",
+    "question": "Qu'est-ce que `this` dans setup() ?",
+    "options": [
+      "Le proxy d'instance du composant",
+      "undefined en contexte module/strict (pas d'instance comme this)",
+      "Le parent",
+      "La racine DOM"
+    ],
+    "correctIndex": 1,
+    "explanation": "La Composition API évite délibérément `this` ; l'accès à l'instance passe par des API explicites comme getCurrentInstance lorsque nécessaire.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "composition-api"
+    ]
+  },
+  {
+    "id": 775,
+    "type": "theoretical",
+    "question": "Pourquoi déstructurer des props réactives est-il imprudent dans un setup classique sans la transformation 3.5 ?",
+    "options": [
+      "C'est toujours sûr",
+      "Les props ne peuvent pas être déstructurées",
+      "La déstructuration simple photographie les valeurs et perd la réactivité sauf avec toRefs/des getters",
+      "La déstructuration crée des refs automatiquement"
+    ],
+    "correctIndex": 2,
+    "explanation": "Avant 3.5, les props déstructurées sont des valeurs simples figées à setup ; toRefs ou un accès par getter préserve les mises à jour (la déstructuration 3.5+ est traitée spécialement).",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "composition-api",
+      "props"
+    ]
+  },
+  {
+    "id": 776,
+    "type": "theoretical",
+    "question": "Que permet `getCurrentInstance()` dans setup et pourquoi son usage direct est-il déconseillé ?",
+    "options": [
+      "Un remplacement des props",
+      "Une interrogation DOM",
+      "Un accès à la route",
+      "Un accès à l'instance interne pour des intégrations avancées ; déconseillé car il couple aux internes"
+    ],
+    "correctIndex": 3,
+    "explanation": "Il expose l'instance interne (uid, proxy, etc.) pour du code de niveau framework ; le code applicatif devrait préférer props/attrs/emits/composables.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "composition-api",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 777,
+    "type": "theoretical",
+    "question": "Comment les hooks de la Composition API traitent-ils le nettoyage par rapport aux méthodes Options ?",
+    "options": [
+      "Les hooks de nettoyage (onUnmounted/onBeforeUnmount) sont enregistrés à côté de la création dans la même fonction",
+      "Aucun nettoyage n'est nécessaire",
+      "Nettoyage uniquement via beforeDestroy",
+      "Seul le serveur a besoin de nettoyage"
+    ],
+    "correctIndex": 0,
+    "explanation": "Créer et disposer dans un même composable (paires onMounted/onUnmounted) maintient les cycles de vie des ressources colocalisés.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "composition-api",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 778,
+    "type": "theoretical",
+    "question": "setup() peut-il être asynchrone sans Suspense dans un composant simple (non-SFC) ?",
+    "options": [
+      "Oui pleinement",
+      "Il suspend comme un setup asynchrone : il faut une frontière Suspense pour l'UI en attente",
+      "Uniquement dans les tests",
+      "Uniquement avec defineAsyncComponent"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un setup asynchrone se comporte de même dans les composants à fonction de rendu : un ancêtre Suspense gère l'état en attente/fallback.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "composition-api",
+      "suspense"
+    ]
+  },
+  {
+    "id": 779,
+    "type": "theoretical",
+    "question": "Que `<script setup>` élimine-t-il par compilation par rapport à un setup() manuel ?",
+    "options": [
+      "Les hooks",
+      "La réactivité",
+      "Le code répétitif pour exposer les liaisons, les macros props/emits et l'inférence de nom",
+      "Les templates"
+    ],
+    "correctIndex": 2,
+    "explanation": "script setup est du sucre syntaxique : les liaisons de premier niveau sont automatiquement exposées et les macros remplacent les déclarations manuelles.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "composition-api",
+      "sfc"
+    ]
+  },
+  {
+    "id": 780,
+    "type": "theoretical",
+    "question": "Comment la logique partagée doit-elle être organisée dans les gros composants Composition API ?",
+    "options": [
+      "Un setup géant avec tout",
+      "Des variables globales",
+      "Étendre les mixins",
+      "Extraire des composables par fonctionnalité appelés depuis setup, en composant leur état retourné"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les composables par fonctionnalité gardent l'état/effets connexes ensemble et testables indépendamment, le principal gain organisationnel sur les options.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "composition-api",
+      "composables"
+    ]
+  },
+  {
+    "id": 781,
+    "type": "theoretical",
+    "question": "Que fait un bloc `<style>` simple (non scopé) dans un SFC ?",
+    "options": [
+      "Ses sélecteurs sont globaux au document une fois le SFC intégré",
+      "Il ne s'applique qu'à son propre template",
+      "Il est supprimé au build",
+      "Il ne style que les slots"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les styles non scopés sont traités comme du CSS global ordinaire, donc les auteurs doivent namespace leurs sélecteurs pour éviter les fuites de styles.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/sfc.html",
+    "topics": [
+      "sfc"
+    ]
+  },
+  {
+    "id": 782,
+    "type": "theoretical",
+    "question": "Que cible `:slotted(selector)` dans les styles SFC scopés ?",
+    "options": [
+      "Les éléments parents",
+      "Les éléments transmis via les slots par le parent, que les styles scopés ne peuvent normalement pas atteindre",
+      "Uniquement la racine",
+      "Le texte rendu côté serveur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le contenu slotté porte le scope du parent, donc :slotted() est l'échappatoire des styles scopés pour styler les éléments fournis par un slot.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/sfc.html",
+    "topics": [
+      "sfc",
+      "slots"
+    ]
+  },
+  {
+    "id": 783,
+    "type": "theoretical",
+    "question": "Que fait `:global(selector)` dans des styles scopés ?",
+    "options": [
+      "Il scope à body uniquement",
+      "Il scope au parent",
+      "Il exclut ce sélecteur du scoping (règle vraiment globale)",
+      "Il désactive le CSS"
+    ],
+    "correctIndex": 2,
+    "explanation": ":global() marque une règle comme intentionnellement globale même dans un bloc scopé, pour des éléments comme les overlays téléportés.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/sfc.html",
+    "topics": [
+      "sfc"
+    ]
+  },
+  {
+    "id": 784,
+    "type": "theoretical",
+    "question": "Que `lang=\"scss\"` sur un bloc style/script SFC exige-t-il ?",
+    "options": [
+      "Rien ; les préprocesseurs sont intégrés",
+      "Uniquement les builds de production",
+      "La prise en charge du runtime Vue",
+      "Un préprocesseur configuré (par ex. le package sass) et l'intégration Vite"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les attributs lang délèguent à des préprocesseurs externes ; les packages manquants causent des erreurs de build plutôt qu'un repli silencieux.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/sfc.html",
+    "topics": [
+      "sfc",
+      "vite"
+    ]
+  },
+  {
+    "id": 785,
+    "type": "theoretical",
+    "question": "Que fait `<style src=\"./reset.css\">` ?",
+    "options": [
+      "Il charge la feuille de style externe comme ce bloc du SFC",
+      "Il importe un module JS",
+      "Il enregistre un composant",
+      "Rien au runtime, uniquement en dev"
+    ],
+    "correctIndex": 0,
+    "explanation": "src tire un fichier externe dans le bloc au moment du build, un moyen de partager du CSS simple sans le copier.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/sfc.html",
+    "topics": [
+      "sfc"
+    ]
+  },
+  {
+    "id": 786,
+    "type": "theoretical",
+    "question": "`<script>` et `<script setup>` sont-ils autorisés ensemble dans un même SFC ?",
+    "options": [
+      "Jamais",
+      "Oui : script simple pour options/nom/export, setup pour la logique de composition",
+      "Une seule balise script par fichier",
+      "Uniquement dans Vue 2"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un bloc script normal peut coexister avec script setup, contenant typiquement des options d'export par défaut comme name pendant que setup contient la logique.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/sfc.html",
+    "topics": [
+      "sfc",
+      "composition-api"
+    ]
+  },
+  {
+    "id": 787,
+    "type": "theoretical",
+    "question": "Que préserve le HMR SFC lors d'une modification de template uniquement ?",
+    "options": [
+      "Rien ; rechargement complet toujours",
+      "L'état se réinitialise aux valeurs par défaut",
+      "L'état du composant est préservé lorsque seuls template/style sont mis à jour à chaud",
+      "Seuls les devtools se mettent à jour"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le HMR SFC patche template/styles sur place en conservant l'état d'instance — une des raisons pour lesquelles les SFC sont agréables en développement.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/sfc.html",
+    "topics": [
+      "sfc",
+      "vite"
+    ]
+  },
+  {
+    "id": 788,
+    "type": "theoretical",
+    "question": "Que sont les blocs personnalisés dans un SFC (par ex. `<i18n>`) ?",
+    "options": [
+      "Des blocs Vue standard",
+      "Des définitions de route",
+      "Des slots",
+      "Des blocs de premier niveau non standard traités par des plugins Vite/outils personnalisés"
+    ],
+    "correctIndex": 3,
+    "explanation": "Tout bloc supplémentaire de premier niveau est un bloc personnalisé que l'outillage (JSON i18n, docs) extrait ; le cœur de Vue ignore les blocs inconnus.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/sfc.html",
+    "topics": [
+      "sfc",
+      "vite"
+    ]
+  },
+  {
+    "id": 789,
+    "type": "theoretical",
+    "question": "Pourquoi le style scopé ajoute-t-il un attribut de données comme `data-v-1a2b3c` ?",
+    "options": [
+      "Il suffixe les sélecteurs avec l'attribut pour que les règles ne correspondent qu'aux éléments de ce composant",
+      "Pour les analyses",
+      "Pour enregistrer le composant",
+      "Pour les ids SSR"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'attribut hash par composant scope les sélecteurs sans renommage de type CSS-modules, échangeant un gain de spécificité contre la simplicité.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/sfc.html",
+    "topics": [
+      "sfc"
+    ]
+  },
+  {
+    "id": 790,
+    "type": "theoretical",
+    "question": "Dans un SFC, quand les `import` de premier niveau sont-ils hissés/disponibles ?",
+    "options": [
+      "Uniquement après le montage",
+      "Ce sont des imports de module évalués avant l'exécution de setup, disponibles pour le collage setup/template",
+      "Uniquement dans les templates via du texte script",
+      "Les imports sont des appels runtime"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le script d'un SFC est un module : les imports s'exécutent au chargement du module et leurs liaisons alimentent setup et (pour script setup) le scope du template.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/sfc.html",
+    "topics": [
+      "sfc",
+      "composition-api"
+    ]
+  },
+  {
+    "id": 791,
+    "type": "theoretical",
+    "question": "À quoi chaque ref retourné par `toRefs(reactiveObj)` se lie-t-il ?",
+    "options": [
+      "À une copie instantanée de cette propriété",
+      "À un cache computed",
+      "À la même propriété réactive, restant synchronisé dans les deux sens",
+      "Au composant parent"
+    ],
+    "correctIndex": 2,
+    "explanation": "toRefs crée des refs liées aux propriétés de l'objet source, donc écrire ref.value met à jour l'objet et vice versa.",
+    "docUrl": "https://vuejs.org/api/reactivity-utilities.html",
+    "topics": [
+      "toRefs"
+    ]
+  },
+  {
+    "id": 792,
+    "type": "theoretical",
+    "question": "Que retourne `toRef(obj, \"key\")` lorsque la clé est absente ?",
+    "options": [
+      "Il lève immédiatement une erreur",
+      "L'objet entier",
+      "Un objet réactif vide",
+      "Un ref dont la valeur est undefined jusqu'à ce que la propriété apparaisse/change"
+    ],
+    "correctIndex": 3,
+    "explanation": "toRef se lie à une propriété possiblement manquante ; les lectures donnent undefined et des assignations ultérieures via le ref créent la clé de façon réactive.",
+    "docUrl": "https://vuejs.org/api/reactivity-utilities.html",
+    "topics": [
+      "toRefs"
+    ]
+  },
+  {
+    "id": 793,
+    "type": "theoretical",
+    "question": "Que se passe-t-il lorsque `toRefs` reçoit un objet simple (non réactif) ?",
+    "options": [
+      "Des refs sont créées mais ne sont pas liées aux mises à jour réactives (avertissement dev que la source devrait être réactive)",
+      "Il le rend magiquement réactif",
+      "Il retourne undefined",
+      "Il clone profondément"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le lien exige une source réactive ; les refs d'objet simple contiennent des valeurs détachées et Vue avertit que l'entrée n'est pas réactive.",
+    "docUrl": "https://vuejs.org/api/reactivity-utilities.html",
+    "topics": [
+      "toRefs",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 794,
+    "type": "theoretical",
+    "question": "Comment `toRefs(readonlyObj)` se comporte-t-il ?",
+    "options": [
+      "Les refs deviennent librement inscriptibles",
+      "Les refs retournés sont des vues readonly de ces propriétés",
+      "Il déballe vers le brut",
+      "Il lève une erreur"
+    ],
+    "correctIndex": 1,
+    "explanation": "toRefs préserve le caractère readonly : les refs dérivés d'un proxy readonly rejettent les écritures comme la source.",
+    "docUrl": "https://vuejs.org/api/reactivity-utilities.html",
+    "topics": [
+      "toRefs",
+      "readonly"
+    ]
+  },
+  {
+    "id": 795,
+    "type": "theoretical",
+    "question": "Peut-on passer directement le résultat de `toRefs(state)` à une fonction attendant de nombreux refs ?",
+    "options": [
+      "Uniquement via les props",
+      "Non, toRefs retourne des valeurs simples",
+      "Oui, chaque propriété est un ref indépendant à transmettre",
+      "Uniquement un ref à la fois"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'objet retourné est un sac de refs, idéal pour être retourné par des composables ou répandu dans les templates sans perdre la synchronisation.",
+    "docUrl": "https://vuejs.org/api/reactivity-utilities.html",
+    "topics": [
+      "toRefs",
+      "composables"
+    ]
+  },
+  {
+    "id": 796,
+    "type": "theoretical",
+    "question": "Que donne `toRef(() => props.count)` (forme getter) à un composable ?",
+    "options": [
+      "Un instantané unique",
+      "Un emit",
+      "Une copie readonly",
+      "Un ref qui suit le résultat du getter tout en conservant la réactivité"
+    ],
+    "correctIndex": 3,
+    "explanation": "toRef basé sur un getter transforme une fonction produisant du réactif en ref, gardant vivantes les entrées de composable lorsque les props changent.",
+    "docUrl": "https://vuejs.org/api/reactivity-utilities.html",
+    "topics": [
+      "toRefs",
+      "props"
+    ]
+  },
+  {
+    "id": 797,
+    "type": "theoretical",
+    "question": "Réassigner un objet imbriqué entier via un toRef écrit-il en retour dans la propriété source ?",
+    "options": [
+      "Oui ; ref.value = newObj remplace la propriété source de façon réactive",
+      "Non, les refs ne font que lire",
+      "Seules les primitives peuvent être écrites",
+      "Les écritures vont dans une copie"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les refs toRef sont des liaisons bidirectionnelles vers l'emplacement de la propriété, y compris le remplacement d'objet, qui notifie toujours les dépendants.",
+    "docUrl": "https://vuejs.org/api/reactivity-utilities.html",
+    "topics": [
+      "toRefs",
+      "reactive"
+    ]
+  },
+  {
+    "id": 798,
+    "type": "theoretical",
+    "question": "Pourquoi `const { count } = toRefs(props)` est-il plus sûr qu'une déstructuration simple des props dans un setup classique ?",
+    "options": [
+      "C'est identique",
+      "Les props toRefs deviennent des refs qui suivent les mises à jour du parent, tandis qu'une déstructuration simple fige les valeurs",
+      "Les props sont des objets réactifs spéciaux",
+      "Déstructurer les props est interdit"
+    ],
+    "correctIndex": 1,
+    "explanation": "Aliaser les entrées toRefs de props préserve le lien réactif par propriété ; une déstructuration simple copie les primitives courantes.",
+    "docUrl": "https://vuejs.org/api/reactivity-utilities.html",
+    "topics": [
+      "toRefs",
+      "props"
+    ]
+  },
+  {
+    "id": 799,
+    "type": "theoretical",
+    "question": "Que fait `toRefs` avec les clés ajoutées ultérieurement à l'objet réactif ?",
+    "options": [
+      "L'objet retourné existant les gagne",
+      "Il lève une erreur",
+      "toRefs photographie les clés à l'appel ; les nouvelles clés exigent un nouvel appel toRefs/toRef",
+      "Les nouvelles clés apparaissent automatiquement comme refs"
+    ],
+    "correctIndex": 2,
+    "explanation": "toRefs énumère une fois les clés courantes, donc les propriétés ajoutées ensuite ne sont pas rétroactivement dans le sac retourné.",
+    "docUrl": "https://vuejs.org/api/reactivity-utilities.html",
+    "topics": [
+      "toRefs",
+      "reactive"
+    ]
+  },
+  {
+    "id": 800,
+    "type": "theoretical",
+    "question": "En quoi `toRef(sourceRef)` diffère-t-il de `toRef(obj, key)` ?",
+    "options": [
+      "Aucune différence significative",
+      "toRef(obj,key) ignore la réactivité",
+      "toRef(ref) déballe définitivement",
+      "toRef sur un ref retourne un ref lié à son .value avec la même sémantique de conteneur"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les deux formes créent des refs liés à une propriété : pour une source ref, l'emplacement lié est sa valeur, préservant la synchronisation bidirectionnelle.",
+    "docUrl": "https://vuejs.org/api/reactivity-utilities.html",
+    "topics": [
+      "toRefs",
+      "ref"
+    ]
+  },
+  {
+    "id": 801,
+    "type": "theoretical",
+    "question": "Que rend readonly `shallowReadonly(obj)` ?",
+    "options": [
+      "Uniquement l'objet de premier niveau ; les objets imbriqués restent mutables",
+      "Tout, profondément",
+      "Uniquement les tableaux",
+      "Rien, c'est un ref"
+    ],
+    "correctIndex": 0,
+    "explanation": "shallowReadonly fige les écritures du proxy racine tandis que les objets imbriqués restent simples/mutables, reflétant la profondeur de shallowReactive.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "readonly"
+    ]
+  },
+  {
+    "id": 802,
+    "type": "theoretical",
+    "question": "Que retourne `isReadonly(x)` pour un ref enveloppant un objet readonly ?",
+    "options": [
+      "false toujours",
+      "true si la chaîne ref/proxy est readonly",
+      "undefined",
+      "La valeur brute"
+    ],
+    "correctIndex": 1,
+    "explanation": "isReadonly déballe suffisamment pour signaler les proxies readonly et les refs readonly, utile pour normaliser des entrées MaybeRefOrGetter.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "readonly",
+      "ref"
+    ]
+  },
+  {
+    "id": 803,
+    "type": "theoretical",
+    "question": "Un proxy readonly peut-il servir de source de données de template ?",
+    "options": [
+      "Non, les templates interdisent readonly",
+      "Uniquement après toRaw",
+      "Oui, lectures/effets fonctionnent normalement ; seules les écritures sont bloquées/averties",
+      "Uniquement côté serveur"
+    ],
+    "correctIndex": 2,
+    "explanation": "Readonly enveloppe les lectures avec un suivi intact, donc les templates le rendent ; les tentatives de mutation avertissent et sont ignorées.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "readonly",
+      "templates"
+    ]
+  },
+  {
+    "id": 804,
+    "type": "theoretical",
+    "question": "Que produit `readonly(ref)` ?",
+    "options": [
+      "Un instantané simple",
+      "Une erreur",
+      "Une copie réactive",
+      "Un ref readonly dont les écritures de .value sont bloquées mais dont les lectures suivent l'original"
+    ],
+    "correctIndex": 3,
+    "explanation": "Envelopper un ref dans readonly retourne une vue readonly de type ref, la façon standard de fournir un état partagé en lecture seule.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "readonly",
+      "ref",
+      "provide-inject"
+    ]
+  },
+  {
+    "id": 805,
+    "type": "theoretical",
+    "question": "Lorsqu'une écriture imbriquée est tentée sur un proxy readonly profond, que se passe-t-il en dev ?",
+    "options": [
+      "Un avertissement est émis et l'écriture est bloquée",
+      "Elle réussit silencieusement",
+      "La racine est dégelée",
+      "Seuls les tableaux avertissent"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le readonly profond enveloppe récursivement les lectures imbriquées, donc ro.nested.x = ... avertit et laisse la valeur inchangée.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "readonly"
+    ]
+  },
+  {
+    "id": 806,
+    "type": "theoretical",
+    "question": "`toRaw(readonlyObj)` contourne-t-il la protection readonly ?",
+    "options": [
+      "Oui intentionnellement",
+      "Il retourne la cible brute, donc la muter contourne le proxy (échappatoire)",
+      "ToRaw conserve readonly",
+      "ToRaw clone"
+    ],
+    "correctIndex": 1,
+    "explanation": "toRaw déballe tout proxy, readonly inclus ; le code détenant la référence brute peut la muter, raison pour laquelle readonly est une garde par convention, pas une sécurité.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "readonly",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 807,
+    "type": "theoretical",
+    "question": "Que réalise la fourniture de `readonly(state)` aux descendants ?",
+    "options": [
+      "Ils obtiennent un instantané",
+      "SSR uniquement",
+      "Des mises à jour vivantes avec écritures bloquées/averties, centralisant les mutations chez le fournisseur",
+      "Ils peuvent muter via inject de la même façon de toute façon"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les descendants réagissent aux changements du fournisseur via la vue readonly tandis que les écritures accidentelles avertissent au lieu de corrompre l'état partagé.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "readonly",
+      "provide-inject"
+    ]
+  },
+  {
+    "id": 808,
+    "type": "theoretical",
+    "question": "Un objet readonly est-il toujours réactif lorsque sa source sous-jacente change ?",
+    "options": [
+      "Non, figé au moment de l'enveloppement",
+      "Uniquement les tableaux",
+      "Uniquement avant le montage",
+      "Oui, s'il enveloppe une source réactive, les lectures suivent et les mises à jour traversent"
+    ],
+    "correctIndex": 3,
+    "explanation": "readonly(ref/reactive) est une vue vivante : les mutations de la source notifient toujours les lecteurs, les écritures via la vue étant la seule direction bloquée.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "readonly",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 809,
+    "type": "theoretical",
+    "question": "Que devrait faire le code au lieu d'assigner un champ imbriqué d'un objet prop readonly ?",
+    "options": [
+      "Émettre un événement / appeler un updater fourni pour que le propriétaire change l'état",
+      "Muter quand même en production",
+      "Utiliser toRaw silencieusement",
+      "Les erreurs readonly sont un flux attendu"
+    ],
+    "correctIndex": 0,
+    "explanation": "Readonly signale la propriété : demandez des changements via des événements/actions au lieu d'écrire via la vue partagée.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "readonly",
+      "props"
+    ]
+  },
+  {
+    "id": 810,
+    "type": "theoretical",
+    "question": "Que `isProxy(x)` distingue-t-il de isReadonly/isReactive ?",
+    "options": [
+      "Rien, synonymes",
+      "isProxy est vrai pour les proxies réactifs et readonly à la fois ; les autres signalent la saveur",
+      "isProxy ne concerne que les refs",
+      "isProxy vérifie le DOM"
+    ],
+    "correctIndex": 1,
+    "explanation": "isProxy est la vérification parapluie, tandis que isReactive/isReadonly indiquent le type de proxy (ou de proxy déballé de ref).",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "readonly",
+      "reactive"
+    ]
+  },
+  {
+    "id": 811,
+    "type": "theoretical",
+    "question": "Comment watchEffect collecte-t-il les dépendances lors des exécutions ultérieures ?",
+    "options": [
+      "Même ensemble fixe pour toujours",
+      "Il fusionne toutes les dépendances historiques",
+      "Chaque exécution re-suit les lectures, écartant les dépendances qui ne sont plus lues dans cette exécution",
+      "Les dépendances sont déclarées statiquement"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les effets recollectent à chaque exécution, donc les branches conditionnelles attachent/détachent dynamiquement les dépendances selon les chemins d'exécution.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "watchEffect",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 812,
+    "type": "theoretical",
+    "question": "Que reçoit/fait la fonction de nettoyage transmise au callback de watchEffect ?",
+    "options": [
+      "C'est un nœud DOM",
+      "C'est le résultat de l'effet",
+      "Elle arrête l'effet immédiatement",
+      "Un registrar onCleanup dont les callbacks s'exécutent avant la ré-exécution et à l'arrêt"
+    ],
+    "correctIndex": 3,
+    "explanation": "watchEffect(fn) passe onCleanup pour que les minuteurs/requêtes de l'exécution précédente soient démontés avant la suivante.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "watchEffect"
+    ]
+  },
+  {
+    "id": 813,
+    "type": "theoretical",
+    "question": "Que fait `flush: \"sync\"` à watchEffect ?",
+    "options": [
+      "Il s'exécute immédiatement/synchroniquement dès qu'une dépendance change",
+      "Il s'exécute après le patch DOM",
+      "Il anti-rebondit de 300 ms",
+      "Uniquement côté serveur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le flush sync ré-exécute l'effet dans l'écriture qui l'a déclenché, utile pour une synchronisation DOM manuelle mais sujette aux boucles si imprudent.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "watchEffect"
+    ]
+  },
+  {
+    "id": 814,
+    "type": "theoretical",
+    "question": "Que fait `watchPostEffect` par rapport à watchEffect par défaut ?",
+    "options": [
+      "Identique à identique",
+      "Post-flush : il s'exécute après les mises à jour DOM (comme flush:\"post\")",
+      "Variante flush sync",
+      "Uniquement côté serveur"
+    ],
+    "correctIndex": 1,
+    "explanation": "watchPostEffect est watchEffect avec un flush post, donc les lectures DOM dans l'effet voient la sortie mise à jour.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "watchEffect"
+    ]
+  },
+  {
+    "id": 815,
+    "type": "theoretical",
+    "question": "Que fait `watchSyncEffect` par rapport à watchEffect par défaut ?",
+    "options": [
+      "Variante post-flush",
+      "Il ne s'exécute jamais initialement",
+      "Variante sync : ré-exécution immédiate au changement de dépendance",
+      "Uniquement pour les refs"
+    ],
+    "correctIndex": 2,
+    "explanation": "watchSyncEffect est l'alias watchEffect à flush sync, se ré-exécutant dans l'écriture déclenchante.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "watchEffect"
+    ]
+  },
+  {
+    "id": 816,
+    "type": "theoretical",
+    "question": "Pourquoi watchEffect peut-il se déclencher lui-même à l'infini ?",
+    "options": [
+      "Il ne le peut pas",
+      "Le nettoyage empêche toujours les boucles",
+      "Les effets sont asynchrones",
+      "Écrire une dépendance qu'il lit replanifie l'effet immédiatement"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un effet qui écrit ce qu'il lit crée un cycle auto-déclenché, le piège classique de watchEffect exigeant des sources différentes ou des gardes.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "watchEffect",
+      "watchers"
+    ]
+  },
+  {
+    "id": 817,
+    "type": "theoretical",
+    "question": "Que fait le retour du handle stop de watchEffect ?",
+    "options": [
+      "L'appeler arrête les ré-exécutions futures et exécute les nettoyages",
+      "Il met en pause un tick",
+      "Il retourne la valeur courante",
+      "Il monte l'effet"
+    ],
+    "correctIndex": 0,
+    "explanation": "Comme watch, watchEffect retourne une fonction stop ; l'appeler détache l'effet et exécute les nettoyages enregistrés.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "watchEffect"
+    ]
+  },
+  {
+    "id": 818,
+    "type": "theoretical",
+    "question": "Quand a lieu la première exécution de watchEffect dans un composant ?",
+    "options": [
+      "Après le démontage",
+      "Immédiatement pendant setup (collecte des dépendances), sous réserve du timing de flush pour les effets dépendants du DOM",
+      "Uniquement au clic",
+      "Uniquement lorsqu'une prop change"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'effet s'exécute une fois tout de suite pour récolter les dépendances ; les variantes post-flush diffèrent le travail sensible au DOM jusqu'après montage/rendu.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "watchEffect",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 819,
+    "type": "theoretical",
+    "question": "Comment les nettoyages de watchEffect interagissent-ils avec le démontage du composant ?",
+    "options": [
+      "Les nettoyages sont abandonnés",
+      "Les nettoyages ne s'exécutent qu'à la ré-exécution",
+      "Les nettoyages enregistrés s'exécutent à l'arrêt/démontage, reflétant la disposition onUnmounted",
+      "Les effets démontés continuent de s'exécuter"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les effets scopés au composant sont arrêtés au démontage, ce qui invoque leurs callbacks onCleanup pour un démontage final.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "watchEffect",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 820,
+    "type": "theoretical",
+    "question": "Quelle tâche ne convient PAS à watchEffect ?",
+    "options": [
+      "Synchroniser un attribut DOM dérivé depuis des refs",
+      "Journaliser les changements de dépendances (aucune ancienne valeur requise)",
+      "Récupérer lorsque le ref d'une requête change",
+      "Remplacer un computed pour une valeur purement dérivée utilisée dans les templates"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les dérivations pures appartiennent à computed (mis en cache, retournant une valeur) ; watchEffect est pour les effets de bord sans besoin de paires old/new.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "watchEffect",
+      "computed"
+    ]
+  },
+  {
+    "id": 821,
+    "type": "theoretical",
+    "question": "Dans quelle file les callbacks/continuations de nextTick rejoignent-ils ?",
+    "options": [
+      "La file de jobs post-rendu résolue après le flush courant/le prochain checkpoint microtâche",
+      "La file de macrotâches setTimeout",
+      "La file réseau",
+      "La file d'animation frame uniquement"
+    ],
+    "correctIndex": 0,
+    "explanation": "nextTick se résout après que Vue a flushé les jobs de rendu en attente, donc l'attendre garantit un DOM reflétant les écritures d'état antérieures.",
+    "docUrl": "https://vuejs.org/api/general.html",
+    "topics": [
+      "nextTick"
+    ]
+  },
+  {
+    "id": 822,
+    "type": "theoretical",
+    "question": "Pourquoi lire une mesure DOM juste après un changement d'état est-il peu fiable de façon synchrone ?",
+    "options": [
+      "Les lectures DOM sont interdites",
+      "Le patch de re-rendu est mis en file de façon asynchrone ; le DOM montre toujours l'ancien état jusqu'au flush",
+      "nextTick est légalement requis",
+      "Les mesures ne fonctionnent que dans onMounted"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les écritures d'état planifient des rendus plutôt que de patcher immédiatement, donc attendez nextTick() avant de mesurer le layout mis à jour.",
+    "docUrl": "https://vuejs.org/api/general.html",
+    "topics": [
+      "nextTick",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 823,
+    "type": "theoretical",
+    "question": "Que garantit `await nextTick()` quant aux mises à jour de composants ?",
+    "options": [
+      "Toutes les mises à jour futures pour toujours",
+      "Les promesses serveur résolues",
+      "Les mises à jour en attente mises en file jusqu'ici ont été flushées vers le DOM",
+      "Les événements rejoués"
+    ],
+    "correctIndex": 2,
+    "explanation": "La promesse se résout après le flush courant des jobs, un checkpoint sur lequel de nombreux tests/composants comptent avant d'asserter le DOM.",
+    "docUrl": "https://vuejs.org/api/general.html",
+    "topics": [
+      "nextTick"
+    ]
+  },
+  {
+    "id": 824,
+    "type": "theoretical",
+    "question": "Lorsque plusieurs callbacks nextTick sont enregistrés, dans quel ordre s'exécutent-ils ?",
+    "options": [
+      "Ordre inverse",
+      "Ordre DOM",
+      "Aléatoire",
+      "Ordre d'enregistrement dans le flush"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les callbacks se mettent en file FIFO après le flush, préservant l'ordre dans lequel le code les a attendus/enregistrés.",
+    "docUrl": "https://vuejs.org/api/general.html",
+    "topics": [
+      "nextTick"
+    ]
+  },
+  {
+    "id": 825,
+    "type": "theoretical",
+    "question": "Comment nextTick interagit-il avec le basculement v-if et les requêtes DOM par ref ?",
+    "options": [
+      "Après show=true, le nouveau nœud n'existe qu'après le flush nextTick",
+      "Nouvel élément interrogeable immédiatement",
+      "La requête retourne le nœud précédent jusqu'au démontage",
+      "nextTick crée l'élément"
+    ],
+    "correctIndex": 0,
+    "explanation": "La création conditionnelle fait partie du patch en attente, donc un querySelector synchrone la manque jusqu'à la fin du flush.",
+    "docUrl": "https://vuejs.org/api/general.html",
+    "topics": [
+      "nextTick",
+      "v-if"
+    ]
+  },
+  {
+    "id": 826,
+    "type": "theoretical",
+    "question": "nextTick peut-il être utilisé hors des composants (par ex. dans un utilitaire composable) ?",
+    "options": [
+      "Non, réservé aux composants",
+      "Oui, c'est une API générale de planification nextTick indépendante des instances",
+      "Uniquement dans onMounted",
+      "Uniquement dans les tests"
+    ],
+    "correctIndex": 1,
+    "explanation": "nextTick est un utilitaire de planification au niveau de l'application, utilisable partout où le code a besoin d'un checkpoint post-flush.",
+    "docUrl": "https://vuejs.org/api/general.html",
+    "topics": [
+      "nextTick",
+      "composables"
+    ]
+  },
+  {
+    "id": 827,
+    "type": "theoretical",
+    "question": "Vers quoi nextTick se résout-il lorsqu'on lui passe un callback qui retourne une valeur ?",
+    "options": [
+      "Le callback est ignoré",
+      "undefined toujours (la forme callback n'a pas de canal de retour)",
+      "La promesse retournée se résout avec le résultat du callback (lorsqu'on utilise la forme promesse par analogie)",
+      "L'élément DOM"
+    ],
+    "correctIndex": 2,
+    "explanation": "nextTick() sous forme promesse chaine naturellement avec .then ; la forme callback planifie simplement le callback après le flush.",
+    "docUrl": "https://vuejs.org/api/general.html",
+    "topics": [
+      "nextTick"
+    ]
+  },
+  {
+    "id": 828,
+    "type": "theoretical",
+    "question": "Pourquoi les tests Vue Test Utils font-ils souvent `await nextTick()` après trigger ?",
+    "options": [
+      "Cela accélère les tests",
+      "Cela remplace les assertions",
+      "Cela monte des stubs",
+      "Les assertions DOM/état exigent que le flush post-trigger mis en file se termine"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le rendu asynchrone signifie que les assertions après interactions doivent attendre le flush (trigger lui-même retourne une promesse pour cette raison).",
+    "docUrl": "https://vuejs.org/api/general.html",
+    "topics": [
+      "nextTick",
+      "testing"
+    ]
+  },
+  {
+    "id": 829,
+    "type": "theoretical",
+    "question": "nextTick attend-il les effets post-flush de watchers mis en file dans le même cycle ?",
+    "options": [
+      "Oui, les jobs post-flush font partie du flush attendu par nextTick",
+      "Jamais",
+      "Uniquement les watchers sync",
+      "Uniquement en dev"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les watchers post-flush s'exécutent dans le même flush, donc les continuations nextTick voient aussi leurs effets DOM.",
+    "docUrl": "https://vuejs.org/api/general.html",
+    "topics": [
+      "nextTick",
+      "watchers"
+    ]
+  },
+  {
+    "id": 830,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui cloche avec un busy-waiting (boucle while) pour une mise à jour DOM au lieu de nextTick ?",
+    "options": [
+      "Rien",
+      "Il bloque la boucle d'événements pour que le flush mis en file ne puisse jamais s'exécuter",
+      "C'est plus rapide",
+      "Il force un rendu synchrone"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les jobs de rendu sont planifiés en microtâches ; bloquer la boucle les affame, tandis qu'attendre nextTick rend la main pour laisser le flush se produire.",
+    "docUrl": "https://vuejs.org/api/general.html",
+    "topics": [
+      "nextTick",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 831,
+    "type": "theoretical",
+    "question": "Que fait la route nommée `router.push({ name: \"user\", params: { id: 7 } })` ?",
+    "options": [
+      "Elle correspond par nom de composant",
+      "Elle recharge la page",
+      "Elle navigue vers l'enregistrement de route nommé user en construisant son chemin depuis les params",
+      "Elle définit uniquement une requête"
+    ],
+    "correctIndex": 2,
+    "explanation": "La navigation nommée résout l'enregistrement par nom et interpole les params dans son motif de chemin, évitant les URL construites à la main.",
+    "docUrl": "https://router.vuejs.org/guide/",
+    "topics": [
+      "vue-router"
+    ]
+  },
+  {
+    "id": 832,
+    "type": "theoretical",
+    "question": "Quelle est la différence entre `router.push` et `router.replace` ?",
+    "options": [
+      "push recharge, replace non",
+      "replace est uniquement pour les requêtes",
+      "Les deux ajoutent des entrées",
+      "push ajoute une entrée d'historique (Retour revient) ; replace échange l'entrée courante"
+    ],
+    "correctIndex": 3,
+    "explanation": "La sémantique d'historique diffère : push crée une nouvelle entrée dans la pile retour tandis que replace écrase l'entrée courante.",
+    "docUrl": "https://router.vuejs.org/guide/",
+    "topics": [
+      "vue-router"
+    ]
+  },
+  {
+    "id": 833,
+    "type": "theoretical",
+    "question": "Que contient `route.query` par rapport à `route.params` ?",
+    "options": [
+      "params sont les segments du motif de chemin ; query est la partie ?k=v analysée en chaînes/tableaux",
+      "Les deux sont des segments d'URL",
+      "query est le hash",
+      "params sont le corps POST"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les params de chemin viennent des motifs :param dans le chemin, tandis que les valeurs de requête viennent de la chaîne de recherche de l'URL.",
+    "docUrl": "https://router.vuejs.org/guide/",
+    "topics": [
+      "vue-router"
+    ]
+  },
+  {
+    "id": 834,
+    "type": "theoretical",
+    "question": "Que fournit le champ `meta` d'un enregistrement de route ?",
+    "options": [
+      "Uniquement des balises meta HTML",
+      "Des données arbitraires par enregistrement (requiresAuth, title) lues via route.meta dans les guards",
+      "Des props de composant",
+      "Du CSS"
+    ],
+    "correctIndex": 1,
+    "explanation": "meta est une métadonnée libre de l'enregistrement, conventionnellement vérifiée dans les guards pour le comportement auth/layout/title.",
+    "docUrl": "https://router.vuejs.org/guide/",
+    "topics": [
+      "vue-router"
+    ]
+  },
+  {
+    "id": 835,
+    "type": "theoretical",
+    "question": "Que peut faire un guard beforeEach en plus d'autoriser/bloquer ?",
+    "options": [
+      "Uniquement journaliser",
+      "Recharger automatiquement",
+      "Retourner false pour annuler, un lieu de route pour rediriger, ou rien/true pour continuer",
+      "Monter des composants"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les retours de guard pilotent la navigation : false annule, un lieu redirige, undefined/true continue.",
+    "docUrl": "https://router.vuejs.org/guide/",
+    "topics": [
+      "vue-router"
+    ]
+  },
+  {
+    "id": 836,
+    "type": "theoretical",
+    "question": "Que fait `props: true` sur un enregistrement de route ?",
+    "options": [
+      "Il passe toutes les props",
+      "Il exige TypeScript",
+      "Il active le SSR",
+      "Il mappe les paramètres de route vers les props du composant"
+    ],
+    "correctIndex": 3,
+    "explanation": "Avec props:true, les params appariés deviennent des props du composant, évitant useRoute() dans le composant page.",
+    "docUrl": "https://router.vuejs.org/guide/",
+    "topics": [
+      "vue-router",
+      "props"
+    ]
+  },
+  {
+    "id": 837,
+    "type": "theoretical",
+    "question": "À quoi sert une route imbriquée (enfant) ?",
+    "options": [
+      "Rendre des vues enfants dans le <router-view> imbriqué d'un composant parent avec des chemins combinés",
+      "Dupliquer des routes",
+      "Des redirections de repli",
+      "L'analyse des requêtes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les enfants se rendent dans le router-view interne du parent et héritent du préfixe de chemin du parent, structurant les layouts.",
+    "docUrl": "https://router.vuejs.org/guide/",
+    "topics": [
+      "vue-router",
+      "components"
+    ]
+  },
+  {
+    "id": 838,
+    "type": "theoretical",
+    "question": "Que fait le motif catch-all `:pathMatch(.*)*` ?",
+    "options": [
+      "Il ne correspond à rien",
+      "Il capture tout chemin autrement non apparié pour une route 404",
+      "Il ne correspond qu'à la racine",
+      "Il valide les params"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un enregistrement param catch-all placé en dernier gère les URL inconnues, rendant typiquement une vue NotFound.",
+    "docUrl": "https://router.vuejs.org/guide/",
+    "topics": [
+      "vue-router"
+    ]
+  },
+  {
+    "id": 839,
+    "type": "theoretical",
+    "question": "Comment lire de façon réactive le fullPath courant dans un composant ?",
+    "options": [
+      "route.fullPath une fois à setup uniquement",
+      "Polling de window.location uniquement",
+      "L'objet route de useRoute() est réactif ; un watch/computed sur route.fullPath se met à jour",
+      "Le routeur n'émet aucun changement"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'objet route de useRoute est réactif, donc les computeds/watchers sur ses champs suivent la navigation.",
+    "docUrl": "https://router.vuejs.org/guide/",
+    "topics": [
+      "vue-router",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 840,
+    "type": "theoretical",
+    "question": "Que fournit l'argument savedPosition de `scrollBehavior` ?",
+    "options": [
+      "L'objet de requête",
+      "Les nouveaux paramètres de route",
+      "Un élément DOM",
+      "Des données de restauration de défilement pour retour/avance (position d'historique) lorsque retourner false désactive le comportement navigateur"
+    ],
+    "correctIndex": 3,
+    "explanation": "Lors d'une navigation d'historique, Vue Router passe savedPosition pour que les applications restaurent le défilement au lieu de réinitialiser en haut.",
+    "docUrl": "https://router.vuejs.org/guide/",
+    "topics": [
+      "vue-router"
+    ]
+  },
+  {
+    "id": 841,
+    "type": "theoretical",
+    "question": "Que retourne `defineStore(\"id\", () => {...})` (store setup) depuis la fonction setup ?",
+    "options": [
+      "Les refs d'état/reactive, getters (computed) et actions retournés deviennent la surface du store",
+      "Uniquement les actions",
+      "Des éléments DOM",
+      "Des enregistrements de route"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les stores setup exposent ce que setup retourne : les refs deviennent l'état, les computeds deviennent des getters, les fonctions deviennent des actions.",
+    "docUrl": "https://pinia.vuejs.org/introduction.html",
+    "topics": [
+      "pinia"
+    ]
+  },
+  {
+    "id": 842,
+    "type": "theoretical",
+    "question": "Que préserve `storeToRefs(store)` que la déstructuration perd ?",
+    "options": [
+      "Rien",
+      "La réactivité pour l'état et les getters lorsqu'ils sont déstructurés",
+      "Les liaisons d'actions",
+      "Le SSR"
+    ],
+    "correctIndex": 1,
+    "explanation": "storeToRefs convertit état/getters en refs pour que les liaisons déstructurées restent réactives ; les actions doivent être déstructurées directement (elles sont liées).",
+    "docUrl": "https://pinia.vuejs.org/introduction.html",
+    "topics": [
+      "pinia"
+    ]
+  },
+  {
+    "id": 843,
+    "type": "theoretical",
+    "question": "Que se passe-t-il lorsque deux composants utilisent le même id de store Pinia ?",
+    "options": [
+      "Deux stores indépendants",
+      "Erreur à la deuxième utilisation",
+      "Ils partagent une seule instance de store (singleton par pinia/app)",
+      "Chacun obtient une copie par montage"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les stores Pinia sont des singletons par id dans une application, donc les composants partagent le même objet d'état réactif.",
+    "docUrl": "https://pinia.vuejs.org/introduction.html",
+    "topics": [
+      "pinia"
+    ]
+  },
+  {
+    "id": 844,
+    "type": "theoretical",
+    "question": "Que fait `$reset()` sur un store options ?",
+    "options": [
+      "Il vide localStorage",
+      "Il retire les getters",
+      "Il désenregistre le store",
+      "Il restaure l'état aux valeurs initiales en ré-exécutant state()"
+    ],
+    "correctIndex": 3,
+    "explanation": "$reset réinitialise l'état du store options aux valeurs par défaut de state(), utile pour la déconnexion/l'isolation des tests.",
+    "docUrl": "https://pinia.vuejs.org/introduction.html",
+    "topics": [
+      "pinia"
+    ]
+  },
+  {
+    "id": 845,
+    "type": "theoretical",
+    "question": "Que observe l'abonnement via `store.$subscribe(cb)` ?",
+    "options": [
+      "Les mutations d'état (avec des options comme detached/shared)",
+      "Les changements de route",
+      "Les clics DOM",
+      "Les événements de build"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les callbacks $subscribe se déclenchent sur les mutations d'état avec le descripteur de mutation, à la manière de watchers scopés au store.",
+    "docUrl": "https://pinia.vuejs.org/introduction.html",
+    "topics": [
+      "pinia",
+      "watchers"
+    ]
+  },
+  {
+    "id": 846,
+    "type": "theoretical",
+    "question": "Comment un plugin Pinia étend-il les stores ?",
+    "options": [
+      "Il ne le peut pas",
+      "pinia.use(({store}) => {...}) peut ajouter propriétés/actions/abonnements à chaque store",
+      "Les plugins sont des routes",
+      "Seuls les devtools utilisent des plugins"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les plugins accrochent la création des stores pour les augmenter (persistance, journalisation) sans éditer chaque définition.",
+    "docUrl": "https://pinia.vuejs.org/introduction.html",
+    "topics": [
+      "pinia"
+    ]
+  },
+  {
+    "id": 847,
+    "type": "theoretical",
+    "question": "Que fait `$patch` avec une fonction différemment de la forme objet ?",
+    "options": [
+      "Rien",
+      "Il exige des actions",
+      "Il reçoit un état brouillon et peut muter des champs imbriqués, puis applique comme un seul patch",
+      "Il clone vers le brut"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le patch fonction donne un accès brouillon mutable pour des éditions imbriquées tout en notifiant les abonnés une fois par patch.",
+    "docUrl": "https://pinia.vuejs.org/introduction.html",
+    "topics": [
+      "pinia"
+    ]
+  },
+  {
+    "id": 848,
+    "type": "theoretical",
+    "question": "Où `createPinia()` doit-il être installé ?",
+    "options": [
+      "Dans chaque composant",
+      "Dans localStorage",
+      "Sur le routeur uniquement",
+      "Sur l'application via app.use(pinia) avant que les stores soient utilisés dans les composants"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'instance pinia fournit le scope de store à l'application ; les appels useStore se résolvent contre le pinia installé (ou actif).",
+    "docUrl": "https://pinia.vuejs.org/introduction.html",
+    "topics": [
+      "pinia"
+    ]
+  },
+  {
+    "id": 849,
+    "type": "theoretical",
+    "question": "Quel est le rôle des actions Pinia quant à `this` ?",
+    "options": [
+      "Les actions sont des méthodes liées au store, donc this réfère à l'état/getters/autres actions du store",
+      "Les actions ne peuvent pas utiliser this",
+      "Les actions sont des fonctions simples détachées",
+      "This est le composant"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les actions de store s'exécutent avec un this lié au store, permettant des mises à jour inter-champs dans une action comme une méthode de l'objet store.",
+    "docUrl": "https://pinia.vuejs.org/introduction.html",
+    "topics": [
+      "pinia"
+    ]
+  },
+  {
+    "id": 850,
+    "type": "theoretical",
+    "question": "Comment Pinia s'intègre-t-il à Vue Devtools ?",
+    "options": [
+      "Pas du tout",
+      "Les stores apparaissent dans Devtools avec inspection d'état et fonctionnalités time-travel/instantané lorsque le setup plugin/devtools est utilisé",
+      "Devtools remplace Pinia",
+      "Uniquement dans les tests"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pinia enregistre ses stores auprès de Vue Devtools pour que état/getters/actions puissent être inspectés et manipulés en développement.",
+    "docUrl": "https://pinia.vuejs.org/introduction.html",
+    "topics": [
+      "pinia",
+      "devtools"
+    ]
+  },
+  {
+    "id": 851,
+    "type": "theoretical",
+    "question": "Que montre l'arbre de composants Vue Devtools pour un composant sélectionné ?",
+    "options": [
+      "Uniquement son HTML",
+      "Les règles CSS",
+      "Props, emits/événements, valeurs injectées, état setup et hiérarchie DOM rendue",
+      "La table des routes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sélectionner un nœud d'arbre révèle son état réactif/prop/inject car Devtools lit les données vivantes de l'instance.",
+    "docUrl": "https://devtools.vuejs.org/guide/installation",
+    "topics": [
+      "devtools"
+    ]
+  },
+  {
+    "id": 852,
+    "type": "theoretical",
+    "question": "Pourquoi Devtools exige-t-il un build de développement / un hook devtools ?",
+    "options": [
+      "Production l'inline",
+      "Chrome uniquement le prend en charge",
+      "Il faut internet",
+      "Devtools s'accroche à __VUE_DEVTOOLS_GLOBAL_HOOK__ que les builds de développement exposent ; les applications de production n'enregistrent pas la même introspection"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'extension communique via le hook global installé par les builds Vue de dev, donc l'inspection/édition est un outil de développement.",
+    "docUrl": "https://devtools.vuejs.org/guide/installation",
+    "topics": [
+      "devtools"
+    ]
+  },
+  {
+    "id": 853,
+    "type": "theoretical",
+    "question": "Que peut-on éditer en direct dans le panneau d'état des Devtools ?",
+    "options": [
+      "Les valeurs ref/reactive locales du composant sélectionné, reflétées immédiatement dans l'application",
+      "Les assets construits",
+      "Les fichiers source sur disque",
+      "L'historique Git"
+    ],
+    "correctIndex": 0,
+    "explanation": "Devtools peut écrire en retour dans l'état d'instance, faisant de l'application en cours un laboratoire vivant pour les valeurs.",
+    "docUrl": "https://devtools.vuejs.org/guide/installation",
+    "topics": [
+      "devtools",
+      "ref"
+    ]
+  },
+  {
+    "id": 854,
+    "type": "theoretical",
+    "question": "Que la timeline des Devtools enregistre-t-elle ?",
+    "options": [
+      "Uniquement les requêtes réseau",
+      "Les événements de composants, mutations Pinia, navigation du routeur et entrées chronométrées personnalisées pendant la session",
+      "Les rapports de couverture",
+      "Les étapes de build"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les couches de timeline capturent les événements de niveau framework dans le temps, corrélant rendus, stores et navigation en développement.",
+    "docUrl": "https://devtools.vuejs.org/guide/installation",
+    "topics": [
+      "devtools"
+    ]
+  },
+  {
+    "id": 855,
+    "type": "theoretical",
+    "question": "Comment Devtools trouve-t-il un composant depuis le DOM de la page ?",
+    "options": [
+      "Par classe CSS",
+      "En devinant le nom de fichier",
+      "Le mode sélecteur/picker met en surbrillance l'instance de composant détentrice pour le DOM survolé",
+      "Uniquement via un champ de recherche"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le picker remappe les nœuds DOM vers leurs instances de composants, reliant la sortie rendue et l'identité du composant source.",
+    "docUrl": "https://devtools.vuejs.org/guide/installation",
+    "topics": [
+      "devtools"
+    ]
+  },
+  {
+    "id": 856,
+    "type": "theoretical",
+    "question": "Que montrent les Devtools pour les événements émis d'un composant ?",
+    "options": [
+      "Rien",
+      "Les avertissements de build",
+      "Uniquement les événements DOM natifs",
+      "Les noms d'événements émis et leurs charges dans l'inspecteur de composant/timeline"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'onglet Événements liste les emits personnalisés avec leurs charges, vérifiant la communication enfant-parent sans journalisation console.",
+    "docUrl": "https://devtools.vuejs.org/guide/installation",
+    "topics": [
+      "devtools",
+      "emits"
+    ]
+  },
+  {
+    "id": 857,
+    "type": "theoretical",
+    "question": "Comment les Devtools peuvent-ils aider à diagnostiquer un re-rendu inattendu ?",
+    "options": [
+      "Le suivi performance/rendu et l'inspection de composants montrent les causes de mise à jour en développement",
+      "Ils ne le peuvent pas",
+      "Ils corrigent automatiquement les rendus",
+      "Timeline uniquement en production"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'inspection rendu/perf révèle quels composants se sont mis à jour et pourquoi, complétant le débogage onRenderTriggered.",
+    "docUrl": "https://devtools.vuejs.org/guide/installation",
+    "topics": [
+      "devtools",
+      "performance"
+    ]
+  },
+  {
+    "id": 858,
+    "type": "theoretical",
+    "question": "Quel prérequis en plus de l'extension aide Devtools à s'attacher à une application Vite Vue ?",
+    "options": [
+      "L'historique hash",
+      "L'application doit exécuter un build Vue avec devtools activés (par défaut en dev) et l'extension/autonome doit se connecter",
+      "SSR désactivé",
+      "TypeScript obligatoire"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les builds dev exposent le hook dont Devtools a besoin ; les builds de production retirent l'instrumentation, donc les serveurs de dev sont la cible normale.",
+    "docUrl": "https://devtools.vuejs.org/guide/installation",
+    "topics": [
+      "devtools",
+      "vite"
+    ]
+  },
+  {
+    "id": 859,
+    "type": "theoretical",
+    "question": "Que fait l'édition d'une valeur de prop dans les Devtools ?",
+    "options": [
+      "Elle change définitivement la source du parent",
+      "Elle recompile le SFC",
+      "Elle écrase localement la valeur pour inspection jusqu'au prochain rendu du parent (les props restent propriété du parent)",
+      "Elle met à jour toutes les instances"
+    ],
+    "correctIndex": 2,
+    "explanation": "Devtools écrit dans la vue vivante de l'instance pour le débogage ; le parent reste propriétaire et écrasera à sa prochaine mise à jour.",
+    "docUrl": "https://devtools.vuejs.org/guide/installation",
+    "topics": [
+      "devtools",
+      "props"
+    ]
+  },
+  {
+    "id": 860,
+    "type": "theoretical",
+    "question": "Quel diagnostic les Devtools donnent-ils pour un composant KeepAlive mis en cache ?",
+    "options": [
+      "Rien",
+      "Il se téléporte",
+      "Il est supprimé de l'arbre",
+      "Il peut être sélectionné pendant sa désactivation, montrant son état préservé et son statut activated/deactivated"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les instances mises en cache restent inspectables dans Devtools, vérifiant la rétention d'état à travers la désactivation.",
+    "docUrl": "https://devtools.vuejs.org/guide/installation",
+    "topics": [
+      "devtools",
+      "keep-alive"
+    ]
+  },
+  {
+    "id": 861,
+    "type": "theoretical",
+    "question": "Que fait `shallowMount` par rapport à `mount` dans Vue Test Utils ?",
+    "options": [
+      "Il remplace les composants enfants par des stubs par défaut, se concentrant sur le composant testé",
+      "Il monte sans DOM",
+      "Il s'exécute uniquement côté serveur",
+      "Il saute setup"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le rendu superficiel remplace les enfants par des stubs pour que les tests isolent le propre template/la propre logique de l'unité par rapport aux descendants.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/testing.html",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 862,
+    "type": "theoretical",
+    "question": "Que retourne `wrapper.find(\".msg\")` lorsqu'aucun élément ne correspond ?",
+    "options": [
+      "null",
+      "Un ErrorWrapper/DOMWrapper représentant l'absence, qui lève une erreur sur de nombreux accès (exists() faux)",
+      "undefined silencieusement utilisable",
+      "Le wrapper racine"
+    ],
+    "correctIndex": 1,
+    "explanation": "find retourne un wrapper même en cas d'absence ; exists() est la vérification sûre avant d'asserter texte/attributs.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/testing.html",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 863,
+    "type": "theoretical",
+    "question": "Que retourne `wrapper.emitted(\"save\")` dans Vue Test Utils ?",
+    "options": [
+      "La dernière charge uniquement",
+      "Un booléen",
+      "Un tableau de tableaux de charges pour chaque emit save (ou undefined si aucun)",
+      "Des nœuds DOM"
+    ],
+    "correctIndex": 2,
+    "explanation": "emitted(event) collecte le tableau d'arguments de chaque emit, laissant les tests asserter précisément quantités et charges.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/testing.html",
+    "topics": [
+      "testing",
+      "emits"
+    ]
+  },
+  {
+    "id": 864,
+    "type": "theoretical",
+    "question": "Que configure `mount(Component, { props: {...} })` ?",
+    "options": [
+      "Le CSS global",
+      "Le routeur",
+      "Les slots uniquement",
+      "Les props transmises au composant racine comme si un parent le rendait"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les options de mount reflètent le rendu d'un parent : props, slots, stubs, plugins globaux/provides peuvent tous être fournis.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/testing.html",
+    "topics": [
+      "testing",
+      "props"
+    ]
+  },
+  {
+    "id": 865,
+    "type": "theoretical",
+    "question": "Pourquoi attendre `wrapper.trigger(\"click\")` dans les tests ?",
+    "options": [
+      "Il retourne une promesse se résolvant après le flush nextTick de Vue, donc les assertions voient le DOM mis à jour",
+      "Trigger est uniquement un DOM synchrone",
+      "Il attend le réseau",
+      "Il monte des composants paresseux"
+    ],
+    "correctIndex": 0,
+    "explanation": "Vue met à jour de façon asynchrone après les événements ; attendre trigger/setValue aligne les assertions avec le rendu flushé.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/testing.html",
+    "topics": [
+      "testing",
+      "nextTick"
+    ]
+  },
+  {
+    "id": 866,
+    "type": "theoretical",
+    "question": "Que fait la fourniture de `global.plugins: [pinia]` dans les options de mount ?",
+    "options": [
+      "Rien",
+      "Il installe Pinia (ou tout plugin) pour l'arbre monté, comme app.use",
+      "Il ajoute du CSS",
+      "Il remplace les enfants par des stubs"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les plugins/provides globaux de mount reproduisent le setup au niveau application pour que les composants dépendants de inject/store se rendent dans les tests.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/testing.html",
+    "topics": [
+      "testing",
+      "pinia"
+    ]
+  },
+  {
+    "id": 867,
+    "type": "theoretical",
+    "question": "Quel est le rôle de `wrapper.vm` dans Vue Test Utils ?",
+    "options": [
+      "C'est l'élément DOM",
+      "Il définit les props",
+      "Il expose l'instance du composant pour des assertions d'état/méthodes",
+      "C'est le routeur"
+    ],
+    "correctIndex": 2,
+    "explanation": "vm donne accès à l'état/méthodes setup via le proxy d'instance, utile lorsque les assertions DOM sont insuffisantes.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/testing.html",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 868,
+    "type": "theoretical",
+    "question": "Comment les slots fournis par un parent sont-ils testés avec les options de mount ?",
+    "options": [
+      "Impossible",
+      "Les slots sont toujours remplacés par des stubs",
+      "Uniquement via édition DOM",
+      "Passez `slots: { default: \"<p>hi</p>\" }` (ou des fonctions) dans les options de mount"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'option slots de mount rend le contenu parent tel qu'écrit, vérifiant le comportement fallback/scopé du côté parent.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/testing.html",
+    "topics": [
+      "testing",
+      "slots"
+    ]
+  },
+  {
+    "id": 869,
+    "type": "theoretical",
+    "question": "Que simule `wrapper.setProps({ count: 2 })` ?",
+    "options": [
+      "Un parent re-rendant la racine avec de nouvelles valeurs de props",
+      "La frappe dans un input",
+      "Une mutation interne",
+      "Un teleport"
+    ],
+    "correctIndex": 0,
+    "explanation": "setProps met à jour les props racine comme le ferait un parent, puis flushe, permettant des assertions de changement de prop.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/testing.html",
+    "topics": [
+      "testing",
+      "props"
+    ]
+  },
+  {
+    "id": 870,
+    "type": "theoretical",
+    "question": "Pourquoi préfère-t-on interroger par des ids de test stables/data-testid plutôt que par la structure CSS dans les tests de composants ?",
+    "options": [
+      "Les requêtes CSS sont interdites",
+      "Des sélecteurs résilients survivent aux refontes de balisage tout en ciblant la sortie rendue",
+      "Les ids de test se rendent visuellement",
+      "Ils contournent la réactivité"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les requêtes sémantiques/de test découplent les tests de la structure accidentelle, réduisant les échecs fragiles après un nettoyage de template.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/testing.html",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 871,
+    "type": "theoretical",
+    "question": "Que doit correspondre entre le HTML serveur et le rendu initial client pour une hydratation réussie ?",
+    "options": [
+      "Rien",
+      "Les horodatages peuvent différer librement",
+      "Structure et texte doivent correspondre à la sortie serveur, sinon Vue avertit/revient au rendu client pour les écarts",
+      "Seule la balise racine doit correspondre"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'hydratation adopte le DOM serveur en supposant une sortie identique ; les divergences (temps/aléatoire) causent des avertissements d'écart et un re-rendu des nœuds concernés.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/ssr.html",
+    "topics": [
+      "ssr"
+    ]
+  },
+  {
+    "id": 872,
+    "type": "theoretical",
+    "question": "Que produit `renderToString` ?",
+    "options": [
+      "Un bundle client",
+      "Une instance d'application Vue",
+      "Uniquement une charge JSON",
+      "Une chaîne HTML de l'application rendue côté serveur"
+    ],
+    "correctIndex": 3,
+    "explanation": "renderToString parcourt l'application SSR sur le serveur et sérialise son HTML rendu pour la réponse.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/ssr.html",
+    "topics": [
+      "ssr"
+    ]
+  },
+  {
+    "id": 873,
+    "type": "theoretical",
+    "question": "Pourquoi les applications SSR doivent-elles utiliser `createSSRApp` plutôt que `createApp` pour l'hydratation ?",
+    "options": [
+      "createSSRApp marque l'application pour un montage compatible hydratation au lieu d'un rendu client neuf",
+      "createApp ne peut pas rendre",
+      "Le SSR interdit setup",
+      "Différence uniquement du bundleur"
+    ],
+    "correctIndex": 0,
+    "explanation": "La fabrique compatible SSR configure le comportement d'hydratation pour que le client s'attache au DOM serveur plutôt que de le remplacer.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/ssr.html",
+    "topics": [
+      "ssr"
+    ]
+  },
+  {
+    "id": 874,
+    "type": "theoretical",
+    "question": "Quel état doit être sérialisé pour l'hydratation client après une récupération de données serveur ?",
+    "options": [
+      "Rien, le client récupère toujours à nouveau",
+      "L'état récupéré transféré (par ex. window.__INITIAL_STATE__/payload) pour que le client rende un contenu identique sans flash de re-récupération",
+      "Uniquement les routes",
+      "Uniquement le CSS"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les données récupérées côté serveur sont intégrées à la charge pour que l'hydratation rende les mêmes valeurs que celles utilisées par le serveur.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/ssr.html",
+    "topics": [
+      "ssr"
+    ]
+  },
+  {
+    "id": 875,
+    "type": "theoretical",
+    "question": "Que deviennent les hooks de cycle de vie pendant un rendu SSR ?",
+    "options": [
+      "Tous s'exécutent, y compris mounted",
+      "Aucun ne s'exécute",
+      "Setup/created s'exécutent sur le serveur ; les hooks DOM mounted/unmounted ne s'exécutent pas côté serveur",
+      "Seul onServerPrefetch s'exécute exclusivement"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le serveur n'a pas de DOM à monter, donc les hooks de type mounted sont réservés au client tandis que la logique setup s'exécute pour la sérialisation.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/ssr.html",
+    "topics": [
+      "ssr",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 876,
+    "type": "theoretical",
+    "question": "À quoi `onServerPrefetch` sert-il en SSR ?",
+    "options": [
+      "Au routage client",
+      "À la gestion d'événements",
+      "À la mesure DOM",
+      "À attendre des données asynchrones dans setup pour qu'elles soient prêtes avant la sérialisation"
+    ],
+    "correctIndex": 3,
+    "explanation": "onServerPrefetch enregistre des promesses que Vue attend pendant renderToString, garantissant que les données récupérées atterrissent dans le HTML serveur.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/ssr.html",
+    "topics": [
+      "ssr",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 877,
+    "type": "theoretical",
+    "question": "Quelles API réservées au client doivent être gardées dans les composants universels (SSR) ?",
+    "options": [
+      "L'accès window/document/localStorage doit être gardé (client uniquement ou onMounted) pour éviter les plantages serveur",
+      "Aucune",
+      "Les refs",
+      "Computed"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le setup universel s'exécute sur le serveur où les globaux du navigateur n'existent pas ; gardez ou différez de tels accès.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/ssr.html",
+    "topics": [
+      "ssr"
+    ]
+  },
+  {
+    "id": 878,
+    "type": "theoretical",
+    "question": "Ce que le rendu en streaming (`renderToPipeableStream`/`renderToReadableStream`) améliore par rapport à renderToString ?",
+    "options": [
+      "Rien",
+      "Il envoie le HTML progressivement au fur et à mesure que les frontières Suspense se résolvent (TTFB/premier paint plus tôt)",
+      "Moins d'hydratation",
+      "Aucun serveur requis"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le streaming flushe tôt les sections prêtes, donc les sections asynchrones lentes ne bloquent pas toute la réponse du document.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/ssr.html",
+    "topics": [
+      "ssr",
+      "suspense"
+    ]
+  },
+  {
+    "id": 879,
+    "type": "theoretical",
+    "question": "Pourquoi chaque requête SSR doit-elle utiliser une instance fraîche d'app/routeur/store ?",
+    "options": [
+      "Performance uniquement",
+      "Vue exige une application globale unique",
+      "Des singletons partagés feraient fuiter l'état d'un utilisateur dans une autre requête ; des instances par requête les isolent",
+      "L'hydratation l'exige"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les serveurs sont durables et concurrents ; des applications par requête créées par fabrique empêchent la contamination d'état entre requêtes.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/ssr.html",
+    "topics": [
+      "ssr",
+      "pinia"
+    ]
+  },
+  {
+    "id": 880,
+    "type": "theoretical",
+    "question": "Quel est le risque d'écart d'hydratation du rendu de `Date.now()` dans les templates SSR ?",
+    "options": [
+      "Aucun",
+      "Uniquement dans les devtools",
+      "Il est retiré",
+      "Les valeurs serveur et client diffèrent de millisecondes/secondes, causant des avertissements d'écart et un re-rendu client"
+    ],
+    "correctIndex": 3,
+    "explanation": "La sortie basée sur le temps diverge entre le rendu serveur et l'hydratation client sauf si elle est fixée/sérialisée, une source classique d'écarts.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/ssr.html",
+    "topics": [
+      "ssr"
+    ]
+  },
+  {
+    "id": 881,
+    "type": "theoretical",
+    "question": "Que fait le routage basé sur les fichiers de Nuxt avec `pages/users/[id].vue` ?",
+    "options": [
+      "Il génère automatiquement la route /users/:id",
+      "Ignoré",
+      "Il crée uniquement un composant",
+      "Il exige un router.addRoute manuel"
+    ],
+    "correctIndex": 0,
+    "explanation": "Nuxt scanne pages/ et mappe les segments entre crochets vers des paramètres dynamiques, câblant automatiquement les conventions de rendu router-view.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt"
+    ]
+  },
+  {
+    "id": 882,
+    "type": "theoretical",
+    "question": "Que `useFetch` est-il conçu pour gérer au-delà du fetch brut dans Nuxt ?",
+    "options": [
+      "Uniquement une mise en cache, rien d'autre",
+      "Une récupération de données compatible SSR avec transfert payload, déduplication/clé refresh et réutilisation à l'hydratation",
+      "Les événements DOM",
+      "Le routage"
+    ],
+    "correctIndex": 1,
+    "explanation": "useFetch s'exécute sur le serveur (ou le client) avec le payload de Nuxt pour que les données SSR soient réutilisées à l'hydratation au lieu d'être récupérées à nouveau.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt",
+      "ssr"
+    ]
+  },
+  {
+    "id": 883,
+    "type": "theoretical",
+    "question": "Que fournit `useState` dans Nuxt ?",
+    "options": [
+      "Uniquement un ref local de composant",
+      "L'état du routeur",
+      "Un état partagé compatible SSR sérialisé du serveur au client",
+      "Des variables CSS"
+    ],
+    "correctIndex": 2,
+    "explanation": "useState crée un état réactif dont la valeur se transfère avec le payload, gardant les rendus serveur/client identiques.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt",
+      "ssr"
+    ]
+  },
+  {
+    "id": 884,
+    "type": "theoretical",
+    "question": "Que fait `navigateTo(\"/login\")` dans Nuxt ?",
+    "options": [
+      "Il recharge le navigateur",
+      "Il monte un layout",
+      "Il définit un état",
+      "Une navigation programmatique remplaçant un router.push manuel dans le code page/contexte"
+    ],
+    "correctIndex": 3,
+    "explanation": "navigateTo est le helper de navigation universel de Nuxt utilisable dans setup/middleware, gérant les redirections et URL externes lorsque c'est autorisé.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt",
+      "vue-router"
+    ]
+  },
+  {
+    "id": 885,
+    "type": "theoretical",
+    "question": "À quoi servent les layouts Nuxt ?",
+    "options": [
+      "Des shells persistants (en-tête/pied) enveloppant les pages via <NuxtLayout> / le fichier de layout par défaut",
+      "Des frameworks CSS",
+      "Des définitions de store",
+      "Uniquement des guards de route"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les fichiers de layout dans layouts/ enveloppent le contenu des pages pour que le chrome commun persiste à travers les navigations.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt"
+    ]
+  },
+  {
+    "id": 886,
+    "type": "theoretical",
+    "question": "Que contient typiquement un `app.vue` dans Nuxt ?",
+    "options": [
+      "Uniquement du CSS",
+      "Le shell racine avec <NuxtPage/> (et un layout optionnel) où les pages routées se rendent",
+      "Une définition manuelle du routeur",
+      "Uniquement la création de store"
+    ],
+    "correctIndex": 1,
+    "explanation": "app.vue est la racine de l'application ; NuxtPage branche la page appariée dedans au lieu d'un setup manuel de router-view.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt",
+      "vue-router"
+    ]
+  },
+  {
+    "id": 887,
+    "type": "theoretical",
+    "question": "Que fournit l'auto-import de Nuxt ?",
+    "options": [
+      "Rien",
+      "Du CSS global",
+      "Des API communes Vue/Nuxt (ref, computed, useFetch, navigateTo) sans imports explicites dans le code applicatif",
+      "Des tests automatiques"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les auto-imports enregistrent les composables/utilitaires du framework pour que la normalisation des imports puisse être omise dans les répertoires applicatifs Nuxt.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt"
+    ]
+  },
+  {
+    "id": 888,
+    "type": "theoretical",
+    "question": "Que crée un fichier `server/api/hello.get.ts` dans Nuxt ?",
+    "options": [
+      "Une route de page",
+      "Un middleware",
+      "Un composant",
+      "Un endpoint API serveur Nitro sur /api/hello gérant GET"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les fichiers server/api deviennent des routes API full-stack servies par Nitro aux côtés du frontend Vue.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt"
+    ]
+  },
+  {
+    "id": 889,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui rend le rendu Nuxt universel ?",
+    "options": [
+      "Les pages se rendent sur le serveur (SSR/prérendu/hybride selon la config de route) puis s'hydratent côté client",
+      "Client uniquement",
+      "Aucun JavaScript n'est livré",
+      "Uniquement la génération statique"
+    ],
+    "correctIndex": 0,
+    "explanation": "Nuxt rend les applications Vue sur le serveur par défaut (configurable par route vers SPA/prérendu), puis les hydrate dans le navigateur.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt",
+      "ssr"
+    ]
+  },
+  {
+    "id": 890,
+    "type": "theoretical",
+    "question": "Que fait le middleware de route dans Nuxt ?",
+    "options": [
+      "Il style les pages",
+      "Il exécute des guards/une logique de layout avant la navigation (auth, redirections) par enregistrement de route/middleware",
+      "Il récupère le CSS",
+      "Il compile les SFCs"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le middleware se branche dans le cycle de navigation pour des décisions transversales comme les redirections d'auth avant le rendu d'une page.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt",
+      "vue-router"
+    ]
+  },
+  {
+    "id": 891,
+    "type": "theoretical",
+    "question": "Que sert le serveur de développement Vite pour les imports de SFC Vue prêts à l'emploi avec le plugin Vue ?",
+    "options": [
+      "Du texte .vue brut au navigateur",
+      "Un seul fichier bundlé",
+      "Des modules JS transformés compilés depuis les blocs SFC à la demande",
+      "Uniquement du HTML serveur"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le plugin Vue divise les blocs script/template/style des SFC et sert de l'ESM compilé, permettant le chargement natif des modules du navigateur en dev.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/tooling.html",
+    "topics": [
+      "vite",
+      "sfc"
+    ]
+  },
+  {
+    "id": 892,
+    "type": "theoretical",
+    "question": "Que dit `import.meta.env.PROD` au code client dans un build Vite ?",
+    "options": [
+      "Si le chemin existe",
+      "Le statut SSR",
+      "Node env uniquement",
+      "Si le mode courant est un build de production (true) plutôt que dev (false)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les flags intégrés import.meta.env (DEV/PROD/MODE/SSR) sont remplacés statiquement par mode/build, permettant des branches favorables au dead-code.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/tooling.html",
+    "topics": [
+      "vite"
+    ]
+  },
+  {
+    "id": 893,
+    "type": "theoretical",
+    "question": "Pourquoi les variables d'environnement Vite exposées au client doivent-elles commencer par `VITE_` ?",
+    "options": [
+      "Vite n'expose que les variables préfixées au code client, protégeant les secrets arbitraires d'une fuite dans le bundle",
+      "Convention uniquement",
+      "Vue exige le préfixe",
+      ".env.local uniquement"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le préfixe est une liste autorisée : les valeurs d'environnement non préfixées restent côté serveur, les préfixées sont intégrées à import.meta.env pour le navigateur.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/tooling.html",
+    "topics": [
+      "vite"
+    ]
+  },
+  {
+    "id": 894,
+    "type": "theoretical",
+    "question": "Ce que le pré-bundling de dépendances Vite (esbuild) améliore en dev ?",
+    "options": [
+      "La taille en production",
+      "Le démarrage dev : les dépendances tierces sont servies pré-bundlées en ESM au lieu de centaines de requêtes brutes",
+      "La vérification de types",
+      "La correction SSR"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le pré-bundling convertit une fois les dépendances CJS/UMD en ESM navigateur, évitant des chaînes de petites requêtes de modules en dev.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/tooling.html",
+    "topics": [
+      "vite",
+      "performance"
+    ]
+  },
+  {
+    "id": 895,
+    "type": "theoretical",
+    "question": "Que `vite build` produit-il par défaut ?",
+    "options": [
+      "Src avec sourcemaps uniquement",
+      "Un serveur Node",
+      "Des assets statiques optimisés dans dist/ (JS/CSS hashés) prêts à déployer",
+      "Uniquement un bundle SSR"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le build de production émet des fichiers statiques minifiés et découpés en code dont les hashes cassent les caches ; les transformations du serveur dev ne sont pas utilisées.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/tooling.html",
+    "topics": [
+      "vite"
+    ]
+  },
+  {
+    "id": 896,
+    "type": "theoretical",
+    "question": "À quoi sert le code splitting dans les builds Vite/Rollup ?",
+    "options": [
+      "Dupliquer du code",
+      "Au HMR",
+      "Au SSR uniquement",
+      "À diviser les imports paresseux de routes/composants en chunks séparés chargés à la demande"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les frontières d'import dynamique deviennent des chunks, donc le chargement initial ne porte que le shell d'entrée et les fonctionnalités se chargent à la navigation.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/tooling.html",
+    "topics": [
+      "vite",
+      "vue-router"
+    ]
+  },
+  {
+    "id": 897,
+    "type": "theoretical",
+    "question": "Que la config `base` de Vite affecte-t-elle dans les URL d'assets construits pour des déploiements en sous-chemin ?",
+    "options": [
+      "Les URL d'assets/index sont préfixées correctement pour des déploiements sous /repo/ plutôt que la racine du domaine",
+      "Rien",
+      "SSR uniquement",
+      "Le port dev"
+    ],
+    "correctIndex": 0,
+    "explanation": "base réécrit les références émises pour que les sous-chemins de sites projet résolvent les assets sans 404.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/tooling.html",
+    "topics": [
+      "vite"
+    ]
+  },
+  {
+    "id": 898,
+    "type": "theoretical",
+    "question": "Que les plugins Vite ajoutent-ils au-delà du plugin Vue ?",
+    "options": [
+      "Uniquement le renommage CSS",
+      "Des hooks transform/load/serve pour assets, env, PWA, images etc. dans les pipelines dev et build",
+      "Des fonctionnalités runtime Vue",
+      "Uniquement la sécurité de type"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'API de plugins intercepte le chargement/transformation des modules en dev comme dans le build Rollup, généralisant des outils comme la prise en charge SFC Vue.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/tooling.html",
+    "topics": [
+      "vite"
+    ]
+  },
+  {
+    "id": 899,
+    "type": "theoretical",
+    "question": "Pourquoi Vite utilise-t-il l'ESM natif en dev au lieu de tout bundler ?",
+    "options": [
+      "Exigence du navigateur",
+      "Des bundles prod plus petits",
+      "Un ESM non bundlé + HMR donne des démarrages à froid quasi instantanés et des mises à jour par module sans attendre un bundle",
+      "Le SSR"
+    ],
+    "correctIndex": 2,
+    "explanation": "Servir les modules transformés directement laisse le navigateur importer le graphe nativement ; seuls les modules modifiés se rechargent via HMR.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/tooling.html",
+    "topics": [
+      "vite",
+      "performance"
+    ]
+  },
+  {
+    "id": 900,
+    "type": "theoretical",
+    "question": "Que fait `vite preview` ?",
+    "options": [
+      "Il lance le serveur dev",
+      "Il exécute les tests",
+      "Il reconstruit",
+      "Il sert le dist/ de production localement pour vérifier que l'artefact construit se comporte comme en déploiement"
+    ],
+    "correctIndex": 3,
+    "explanation": "Preview héberge la sortie de build réelle, attrapant les problèmes base-path/assets que le service dev masque.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/tooling.html",
+    "topics": [
+      "vite"
+    ]
+  },
+  {
+    "id": 901,
+    "type": "theoretical",
+    "question": "Que fait le hoisting statique du compilateur pour un sous-arbre entièrement statique ?",
+    "options": [
+      "Il hisse la création de son vnode hors de la fonction de rendu pour qu'il soit créé une fois et réutilisé",
+      "Il le supprime",
+      "Il le rend côté serveur",
+      "Il le rend réactif"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les vnodes statiques hissés évitent de recréer des nœuds identiques à chaque rendu, économisant allocation et travail de patch pour un balisage inchangé.",
+    "docUrl": "https://vuejs.org/guide/best-practices/performance.html",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 902,
+    "type": "theoretical",
+    "question": "Que `v-memo` saute-t-il lorsque son tableau de dépendances est inchangé ?",
+    "options": [
+      "Son propre montage",
+      "Le patch du sous-arbre mémorisé (réutilisation de l'ancien vnode) même si le parent se re-rend",
+      "La réactivité de Vue entièrement",
+      "L'application CSS"
+    ],
+    "correctIndex": 1,
+    "explanation": "v-memo met un sous-arbre en cache par dépendances ; des dépendances inchangées réutilisent l'ancien arbre vnode, sautant le patch coûteux du sous-arbre.",
+    "docUrl": "https://vuejs.org/guide/best-practices/performance.html",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 903,
+    "type": "theoretical",
+    "question": "Quand `shallowRef` est-il préférable à un `ref` profond pour une grosse liste ?",
+    "options": [
+      "Jamais",
+      "Uniquement pour les primitives",
+      "Lorsque les mises à jour remplacent toute la référence du tableau plutôt que de muter des éléments, évitant le coût deep proxy à chaque lecture imbriquée",
+      "SSR uniquement"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les conteneurs superficiels sautent le proxy profond, idéals pour les patterns de remplacement immuable courants avec de gros jeux de données.",
+    "docUrl": "https://vuejs.org/guide/best-practices/performance.html",
+    "topics": [
+      "performance",
+      "ref"
+    ]
+  },
+  {
+    "id": 904,
+    "type": "theoretical",
+    "question": "Ce que le tree-shaking du build Vue retire ?",
+    "options": [
+      "Les composants",
+      "Uniquement les types",
+      "Le CSS",
+      "Les exports inutilisés/le code mort du bundle du framework lorsque les imports sont nommés/minifiés correctement"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les imports ESM nommés permettent à Rollup d'écarter les API Vue inutilisées, réduisant le JS livré par rapport à l'import de bibliothèques entières.",
+    "docUrl": "https://vuejs.org/guide/best-practices/performance.html",
+    "topics": [
+      "performance",
+      "vite"
+    ]
+  },
+  {
+    "id": 905,
+    "type": "theoretical",
+    "question": "Pourquoi marquer de grosses instances tierces avec `markRaw` dans un état réactif ?",
+    "options": [
+      "Pour empêcher Vue de proxifier des objets qui n'ont pas besoin de réactivité et peuvent casser sous proxy",
+      "Pour les styler",
+      "Pour les sérialiser",
+      "Pour hydrater plus vite uniquement"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les instances de classes/bibliothèques supposent souvent une identité/un comportement this que les proxies perturbent ; markRaw les garde intactes pendant que le conteneur reste réactif.",
+    "docUrl": "https://vuejs.org/guide/best-practices/performance.html",
+    "topics": [
+      "performance",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 906,
+    "type": "theoretical",
+    "question": "Comment le chargement paresseux de composants asynchrones améliore-t-il la performance perçue ?",
+    "options": [
+      "Il supprime du JS",
+      "Il diffère le code lourd des composants jusqu'à la navigation/affichage, réduisant le bundle initial et le temps parse/exécution",
+      "Il met le DOM en cache",
+      "Il désactive l'hydratation"
+    ],
+    "correctIndex": 1,
+    "explanation": "defineAsyncComponent/l'import dynamique scindent les vues rarement visitées hors de la charge initiale.",
+    "docUrl": "https://vuejs.org/guide/best-practices/performance.html",
+    "topics": [
+      "performance",
+      "components"
+    ]
+  },
+  {
+    "id": 907,
+    "type": "theoretical",
+    "question": "Quel est le compromis de coût de la mise en cache par KeepAlive de nombreuses vues ?",
+    "options": [
+      "Aucun coût",
+      "Navigation toujours plus lente",
+      "Mémoire retenue pour les instances/DOM parqués en échange de retours étatiques instantanés",
+      "Casse du SSR"
+    ],
+    "correctIndex": 2,
+    "explanation": "La mise en cache préserve les instances au prix de la mémoire ; max/include bornent ce compromis aux vues qui valent la peine d'être gardées.",
+    "docUrl": "https://vuejs.org/guide/best-practices/performance.html",
+    "topics": [
+      "performance",
+      "keep-alive"
+    ]
+  },
+  {
+    "id": 908,
+    "type": "theoretical",
+    "question": "Pourquoi éviter une logique coûteuse directement dans les expressions de template ?",
+    "options": [
+      "Les templates interdisent les fonctions",
+      "Cela casse les keys",
+      "Cela bloque le SSR",
+      "Elle se ré-exécute à chaque rendu ; déplacez-la vers computed pour une mise en cache selon les dépendances"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les expressions de rendu s'exécutent à chaque patch ; computed met les dérivations en cache et ne recalcule qu'au changement de dépendance.",
+    "docUrl": "https://vuejs.org/guide/best-practices/performance.html",
+    "topics": [
+      "performance",
+      "computed"
+    ]
+  },
+  {
+    "id": 909,
+    "type": "theoretical",
+    "question": "Ce que fait approximativement le patch flag / l'optimisation par blocs dans les renderers Vue 3 ?",
+    "options": [
+      "Il suit les nœuds/props dynamiques pour que les mises à jour patchent uniquement les parties changées au lieu de parcourir tout l'arbre",
+      "Il désactive le diffing",
+      "SSR uniquement",
+      "Suppression du DOM virtuel en dev"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les blocs compilés enregistrent les enfants dynamiques, laissant Vue sauter les sous-arbres statiques pendant les mises à jour — cœur de la vitesse de Vue 3.",
+    "docUrl": "https://vuejs.org/guide/best-practices/performance.html",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 910,
+    "type": "theoretical",
+    "question": "Quand une énorme liste doit-elle être virtualisée plutôt que de rendre toutes les lignes ?",
+    "options": [
+      "Toujours pour les listes de plus de 3",
+      "Lorsque le coût du nombre de lignes/layout lui-même domine, en ne rendant que les lignes de la fenêtre visible",
+      "Jamais dans Vue",
+      "SSR uniquement"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le nombre de nœuds DOM pilote le coût de layout ; le windowing borne les lignes montées pendant le défilement à travers des milliers d'éléments.",
+    "docUrl": "https://vuejs.org/guide/best-practices/performance.html",
+    "topics": [
+      "performance",
+      "v-for"
+    ]
+  },
+  {
+    "id": 911,
+    "type": "practical",
+    "question": "Qu'est-ce qui est rendu ? ``` <script setup> import Badge from \"./Badge.vue\" </script> <template><badge>New</badge></template> ```",
+    "options": [
+      "<badge>New</badge> comme élément natif inconnu, pas le composant Badge",
+      "Une erreur parce que badge est en minuscules",
+      "Le composant Badge rendant son contenu de slot New",
+      "Rien"
+    ],
+    "correctIndex": 2,
+    "explanation": "Vue résout le kebab-case badge vers l'import PascalCase Badge dans les templates, donc le composant se rend.",
+    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html",
+    "topics": [
+      "components"
+    ]
+  },
+  {
+    "id": 912,
+    "type": "practical",
+    "question": "<script setup> définit un ref name \"Ada\" et rend\n\n```\n<UserCard /><UserCard />\n```\n\noù UserCard montre son propre compteur local démarrant à 0. Après un clic sur le compteur de la première carte une fois, qu'affichent les cartes ?",
+    "options": [
+      "1, 1",
+      "Les deux se réinitialisent en erreur",
+      "0, 1",
+      "1, 0"
+    ],
+    "correctIndex": 3,
+    "explanation": "Chaque instance possède son état setup, donc incrémenter la première carte laisse la seconde à son 0 initial.",
+    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html",
+    "topics": [
+      "components",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 913,
+    "type": "practical",
+    "question": "Qu'est-ce qui est rendu ? ``` <script setup> const current = \"div\" </script> <template><component :is=\"current\" class=\"box\">Hi</component></template> ```",
+    "options": [
+      "<div class=\"box\">Hi</div>",
+      "Un composant nommé div",
+      "Rien parce que is exige un composant",
+      "<component class=\"box\">Hi</component>"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un composant dynamique avec un nom de balise chaîne rend cet élément natif et y transmet class/contenu de slot.",
+    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html",
+    "topics": [
+      "components"
+    ]
+  },
+  {
+    "id": 914,
+    "type": "practical",
+    "question": "Un enfant multi-root [HookList] a deux racines <header/> et <main/>. Le parent rend\n\n```\n<HookList class=\"wide\" id=\"top\" />.\n```\n\nQue montre le DOM de l'enfant ?",
+    "options": [
+      "class/id uniquement sur header (première racine)",
+      "Les deux racines reçoivent class=\"wide\" et id=\"top\" par fallthrough",
+      "Les attributs sont abandonnés avec un avertissement",
+      "Les attributs deviennent des props nommées class/id"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les composants multi-root héritent des attributs de fallthrough sur chaque élément racine, contrairement au ciblage single-root.",
+    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html",
+    "topics": [
+      "components",
+      "props"
+    ]
+  },
+  {
+    "id": 915,
+    "type": "practical",
+    "question": "La racine enfant est <button>Go</button>, sans emits déclarés. Parent :\n\n```\n<Child @click=\"n++\" />\n```\n\navec n=0. Après un clic sur le bouton, le parent rend ?",
+    "options": [
+      "0 (listener avalé)",
+      "Erreur en dev uniquement",
+      "1 (le listener de fallthrough sur le bouton racine se déclenche)",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un click non déclaré retombe sur le bouton racine unique, donc le handler du parent s'exécute.",
+    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html",
+    "topics": [
+      "components",
+      "emits"
+    ]
+  },
+  {
+    "id": 916,
+    "type": "practical",
+    "question": "Qu'est-ce qui est rendu ? ``` <script setup> import { ref } from \"vue\" import PanelA from \"./PanelA.vue\" const view = ref(PanelA) </script> <template><component :is=\"view\" /></template> ```",
+    "options": [
+      "Une erreur d'import",
+      "Un élément <component> littéral",
+      "Rien jusqu'à ce que view change",
+      "Le composant PanelA"
+    ],
+    "correctIndex": 3,
+    "explanation": "is accepte directement une définition de composant, donc lier l'objet PanelA importé rend ce composant.",
+    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html",
+    "topics": [
+      "components"
+    ]
+  },
+  {
+    "id": 917,
+    "type": "practical",
+    "question": "Scénario :\n\n```\n<script setup> const showCard = ref(true) </script>\n```\n\nle template rend\n\n```\n<UserCard v-if=\"showCard\" />\n```\n\net le count local de UserCard démarre à 7, l'utilisateur incrémente à 9, puis showCard=false puis true. Nouveau count de la carte ?",
+    "options": [
+      "0 état local initial (instance neuve)",
+      "9 préservé",
+      "7 depuis le cache du module",
+      "Erreur"
+    ],
+    "correctIndex": 0,
+    "explanation": "v-if détruit l'instance à false, donc le retour crée une nouvelle instance avec son état local initial.",
+    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html",
+    "topics": [
+      "components",
+      "v-if"
+    ]
+  },
+  {
+    "id": 918,
+    "type": "practical",
+    "question": "Qu'est-ce qui est rendu ? ``` <script setup> </script> <template><div><MyWidget /></div></template> ``` où la racine de MyWidget est <span>Widget</span>",
+    "options": [
+      "<MyWidget></MyWidget> littéral",
+      "<div><span>Widget</span></div>",
+      "Rien parce qu'auto-fermant",
+      "<div>Widget</div> fusionné"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dans les templates SFC précompilés, les balises de composant auto-fermantes sont valides et rendent la racine enfant dans la div parente.",
+    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html",
+    "topics": [
+      "components",
+      "sfc"
+    ]
+  },
+  {
+    "id": 919,
+    "type": "practical",
+    "question": "Scénario : l'enfant déclare uniquement la prop label, racine <p>{{ label }}</p>. Le parent rend\n\n```\n<Child label=\"Hi\" data-kind=\"note\" />.\n```\n\nQuel DOM l'enfant produit-il ?",
+    "options": [
+      "<p data-kind=\"note\" label=\"Hi\">Hi</p>",
+      "<p>Hi</p> et data-kind devient une prop",
+      "<p data-kind=\"note\">Hi</p>",
+      "Rien, un attribut non déclaré génère une erreur"
+    ],
+    "correctIndex": 2,
+    "explanation": "label est consommé comme prop ; data-kind est du fallthrough et atterrit sur le p racine unique.",
+    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html",
+    "topics": [
+      "components",
+      "props"
+    ]
+  },
+  {
+    "id": 920,
+    "type": "practical",
+    "question": "Qu'est-ce qui est rendu avec view=\"Beta\" où Beta est un nom de composant enregistré sous forme de chaîne ? ``` <script setup> const view = \"Beta\" </script> <template><component :is=\"view\" /></template> ```",
+    "options": [
+      "Erreur : is doit être un objet",
+      "Élément natif <beta>",
+      "Rien",
+      "Le composant Beta"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les valeurs chaîne résolvent les noms de composants enregistrés/importés ; Beta est trouvé et rendu.",
+    "docUrl": "https://vuejs.org/guide/essentials/component-basics.html",
+    "topics": [
+      "components"
+    ]
+  },
+  {
+    "id": 921,
+    "type": "practical",
+    "question": "Quel texte se rend ? ``` <script setup> const user = { name: \"Ada\" } const suffix = \"!\" </script> <template><p>{{ user.name }}{{ suffix }}</p></template> ```",
+    "options": [
+      "Ada!",
+      "{{ user.name }}{{ suffix }} littéral",
+      "user.name!",
+      "Undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les moustaches évaluent les expressions dans le scope setup et concatènent les valeurs texte résultantes.",
+    "docUrl": "https://vuejs.org/guide/essentials/template-syntax.html",
+    "topics": [
+      "templates"
+    ]
+  },
+  {
+    "id": 922,
+    "type": "practical",
+    "question": "Que le paragraphe affiche-t-il ? ``` <script setup> const msg = \"<i>x</i>\" </script> <template><p>{{ msg }}</p></template> ```",
+    "options": [
+      "x en italique",
+      "<i>x</i> littéral comme texte",
+      "Vide",
+      "Erreur de script"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'interpolation insère du contenu texte, donc les caractères de balisage sont échappés plutôt qu'analysés comme HTML.",
+    "docUrl": "https://vuejs.org/guide/essentials/template-syntax.html",
+    "topics": [
+      "templates"
+    ]
+  },
+  {
+    "id": 923,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend ? ``` <script setup> const ok = false </script> <template><p v-html=\"ok ? '<b>Y</b>' : 'N'\"></p></template> ```",
+    "options": [
+      "Y en gras",
+      "Paragraphe vide",
+      "N comme texte analysé en HTML",
+      "ok littéral"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le ternaire donne N, et v-html l'insère comme HTML, affichant ici un simple N.",
+    "docUrl": "https://vuejs.org/guide/essentials/template-syntax.html",
+    "topics": [
+      "templates"
+    ]
+  },
+  {
+    "id": 924,
+    "type": "practical",
+    "question": "Quel est le href de l'ancre ? ``` <script setup> const path = \"/home\" </script> <template><a :href=\"path\">Home</a></template> ```",
+    "options": [
+      "Attribut littéral \":href\"",
+      "Texte path",
+      "Vide",
+      "/home lié depuis path"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le raccourci deux-points lie l'attribut href à la valeur évaluée de path.",
+    "docUrl": "https://vuejs.org/guide/essentials/template-syntax.html",
+    "topics": [
+      "templates",
+      "directives"
+    ]
+  },
+  {
+    "id": 925,
+    "type": "practical",
+    "question": "Quel texte s'affiche ? ``` <script setup> const missing = null </script> <template><p>A{{ missing }}B</p></template> ```",
+    "options": [
+      "AB (null se rend vide)",
+      "AnullB",
+      "AundefinedB",
+      "Erreur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Une interpolation nullish se normalise en texte vide, ne laissant que les A et B statiques.",
+    "docUrl": "https://vuejs.org/guide/essentials/template-syntax.html",
+    "topics": [
+      "templates"
+    ]
+  },
+  {
+    "id": 926,
+    "type": "practical",
+    "question": "Que montre le libellé du bouton après que le clic passe n à 1 ? ``` <script setup> import { ref } from \"vue\" const n = ref(0) </script> <template><button @click=\"n++\">{{ n + 1 }}</button></template> ```",
+    "options": [
+      "1",
+      "2 (l'expression se ré-évalue avec le nouveau n)",
+      "n + 1 littéral",
+      "0"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'interpolation est l'expression réactive n+1, donc après l'incrément elle affiche 2.",
+    "docUrl": "https://vuejs.org/guide/essentials/template-syntax.html",
+    "topics": [
+      "templates",
+      "ref"
+    ]
+  },
+  {
+    "id": 927,
+    "type": "practical",
+    "question": "Quel template est valide pour montrer un attribut title dynamique ? ``` <script setup> const t = \"Help\" </script> <template><span title=\"{{ t }}\">?</span></template> ```",
+    "options": [
+      "Il fonctionne tel quel",
+      "Il rend {{ t }} plus t",
+      "Invalide : les moustaches ne peuvent pas être utilisées dans les attributs ; utilisez :title=\"t\"",
+      "Uniquement avec v-bind:all"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les valeurs d'attributs exigent la syntaxe de liaison ; une moustache dans title= n'est pas interpolée.",
+    "docUrl": "https://vuejs.org/guide/essentials/template-syntax.html",
+    "topics": [
+      "templates"
+    ]
+  },
+  {
+    "id": 928,
+    "type": "practical",
+    "question": "Quel texte se rend ? ``` <script setup> const greet = (who) => \"Hi \" + who </script> <template><p>{{ greet(\"Sam\") }}</p></template> ```",
+    "options": [
+      "Vide",
+      "greet(\"Sam\") littéral",
+      "Source de la fonction",
+      "Hi Sam"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les expressions de template peuvent appeler des fonctions setup avec des arguments littéraux.",
+    "docUrl": "https://vuejs.org/guide/essentials/template-syntax.html",
+    "topics": [
+      "templates"
+    ]
+  },
+  {
+    "id": 929,
+    "type": "practical",
+    "question": "Que se passe-t-il au rendu ? ``` <template><p>{{ user.profile.name }}</p></template> ``` avec user = {}",
+    "options": [
+      "Lève TypeError reading name of undefined",
+      "Rend vide en sécurité",
+      "Rend \"undefined\"",
+      "Vue fait un optional-chaining automatique"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les expressions de template sont du JS simple sans optional chaining implicite, donc accéder à profile de {} lève pendant le rendu.",
+    "docUrl": "https://vuejs.org/guide/essentials/template-syntax.html",
+    "topics": [
+      "templates"
+    ]
+  },
+  {
+    "id": 930,
+    "type": "practical",
+    "question": "Qu'est-ce qui s'affiche ? ``` <script setup> const items = [\"a\", \"b\"] </script> <template><p>{{ items.join(\"-\") }}</p></template> ```",
+    "options": [
+      "items.join(\"-\")",
+      "a-b",
+      "ab",
+      "Erreur : méthodes interdites"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les appels de méthodes sur les valeurs setup sont des expressions de template valides et leur valeur retournée est rendue.",
+    "docUrl": "https://vuejs.org/guide/essentials/template-syntax.html",
+    "topics": [
+      "templates"
+    ]
+  },
+  {
+    "id": 931,
+    "type": "practical",
+    "question": "Quels attributs se rendent ? ``` <script setup> const off = false const on = true </script> <template><button :disabled=\"off\" :hidden=\"on\">Go</button></template> ```",
+    "options": [
+      "disabled=\"false\" hidden=\"true\"",
+      "Aucun des deux attributs",
+      "hidden present uniquement (disabled omis quand false)",
+      "disabled uniquement"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les liaisons booléennes sont omises quand elles valent false et présentes quand elles valent true, donc seul hidden apparaît.",
+    "docUrl": "https://vuejs.org/api/built-in-directives.html",
+    "topics": [
+      "directives"
+    ]
+  },
+  {
+    "id": 932,
+    "type": "practical",
+    "question": "Qu'est-ce qui est rendu après le clic ? ``` <script setup> import { ref } from \"vue\" const show = ref(true) </script> <template><p v-if=\"show\">A</p><button @click=\"show = false\">hide</button></template> ```",
+    "options": [
+      "A reste",
+      "A et le bouton tous deux retirés",
+      "A masqué avec display:none",
+      "A est retiré du DOM"
+    ],
+    "correctIndex": 3,
+    "explanation": "v-if à false détruit l'élément plutôt que de le masquer avec un style.",
+    "docUrl": "https://vuejs.org/api/built-in-directives.html",
+    "topics": [
+      "directives",
+      "v-if"
+    ]
+  },
+  {
+    "id": 933,
+    "type": "practical",
+    "question": "Quel texte ceci montre-t-il ? ``` <script setup> const n = 3 </script> <template><p v-pre>{{ n }}</p></template> ```",
+    "options": [
+      "{{ n }} comme texte littéral",
+      "3",
+      "Vide",
+      "Erreur"
+    ],
+    "correctIndex": 0,
+    "explanation": "v-pre saute la compilation du sous-arbre, laissant la moustache comme texte du document.",
+    "docUrl": "https://vuejs.org/api/built-in-directives.html",
+    "topics": [
+      "directives",
+      "templates"
+    ]
+  },
+  {
+    "id": 934,
+    "type": "practical",
+    "question": "Scénario : un paragraphe a v-once et n lié =1, puis n passe à 2 via un clic. Que le paragraphe montre-t-il toujours ?",
+    "options": [
+      "2 mis à jour",
+      "1 figé par v-once",
+      "Vide",
+      "n littéral"
+    ],
+    "correctIndex": 1,
+    "explanation": "v-once rend une fois et saute les mises à jour futures de ce sous-arbre.",
+    "docUrl": "https://vuejs.org/api/built-in-directives.html",
+    "topics": [
+      "directives",
+      "performance"
+    ]
+  },
+  {
+    "id": 935,
+    "type": "practical",
+    "question": "Quelle classe et quel texte se rendent ? ``` <script setup> </script> <template><p :id=\"'main'\">x</p></template> ```",
+    "options": [
+      "id=\":id\" littéral",
+      "Aucun id",
+      "id=\"main\"",
+      "id=\"{{ 'main' }}\""
+    ],
+    "correctIndex": 2,
+    "explanation": "L'id lié reçoit la chaîne évaluée main.",
+    "docUrl": "https://vuejs.org/api/built-in-directives.html",
+    "topics": [
+      "directives"
+    ]
+  },
+  {
+    "id": 936,
+    "type": "practical",
+    "question": "Que l'input montre-t-il initialement avec text=\"hi\" ? ``` <script setup> import { ref } from \"vue\" const text = ref(\"hi\") </script> <template><input v-model=\"text\"></template> ```",
+    "options": [
+      "Input vide",
+      "Placeholder hi uniquement",
+      "hi plus littéral",
+      "hi depuis le modèle"
+    ],
+    "correctIndex": 3,
+    "explanation": "v-model initialise la valeur de l'input depuis le modèle lié.",
+    "docUrl": "https://vuejs.org/api/built-in-directives.html",
+    "topics": [
+      "directives",
+      "forms"
+    ]
+  },
+  {
+    "id": 937,
+    "type": "practical",
+    "question": "Quelle liste se rend ? ``` <script setup> const list = [10, 20] </script> <template><span v-for=\"n in list\" :key=\"n\">{{ n }}</span></template> ```",
+    "options": [
+      "1020 comme deux spans 10 et 20",
+      "Un span 1020",
+      "Rien (exige un ref)",
+      "Inverse 20 10"
+    ],
+    "correctIndex": 0,
+    "explanation": "v-for répète le span par élément, rendant chaque nombre dans son propre élément.",
+    "docUrl": "https://vuejs.org/api/built-in-directives.html",
+    "topics": [
+      "directives",
+      "v-for"
+    ]
+  },
+  {
+    "id": 938,
+    "type": "practical",
+    "question": "Quel comportement du handler au clic sur le lien ? ``` <script setup> function go() { flag.value = true } import { ref } from \"vue\" const flag = ref(false) </script> <template><a href=\"/next\" @click.prevent=\"go\">Go</a></template> ```",
+    "options": [
+      "Navigue uniquement vers /next",
+      "Navigation empêchée et flag devient true",
+      "Flag reste false",
+      "Lien désactivé"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le modificateur prevent appelle preventDefault, donc seul l'effet de bord du handler se produit.",
+    "docUrl": "https://vuejs.org/api/built-in-directives.html",
+    "topics": [
+      "directives",
+      "event-handling"
+    ]
+  },
+  {
+    "id": 939,
+    "type": "practical",
+    "question": "Avant le montage, avec le CSS [v-cloak]{display:none}, que voit le visiteur de <p v-cloak>{{ msg }}</p> ?",
+    "options": [
+      "Le texte brut {{ msg }}",
+      "La valeur de msg",
+      "Rien (masqué) jusqu'à ce que le montage retire v-cloak",
+      "Erreur"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le CSS cloak masque le balisage non compilé jusqu'à ce que Vue monte et retire l'attribut.",
+    "docUrl": "https://vuejs.org/api/built-in-directives.html",
+    "topics": [
+      "directives",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 940,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend ? ``` <script setup> const html = \"<b>Bold</b>\" </script> <template><p v-text=\"html\">fallback</p></template> ```",
+    "options": [
+      "Bold en gras HTML",
+      "Vide",
+      "fallback",
+      "<b>Bold</b> comme texte littéral remplaçant fallback"
+    ],
+    "correctIndex": 3,
+    "explanation": "v-text définit textContent, donc le balisage reste littéral et l'enfant fallback est remplacé.",
+    "docUrl": "https://vuejs.org/api/built-in-directives.html",
+    "topics": [
+      "directives",
+      "templates"
+    ]
+  },
+  {
+    "id": 941,
+    "type": "practical",
+    "question": "Que se journalise-t-il ? ``` <script setup> import { reactive, watchEffect } from \"vue\" const s = reactive({ a: 1, b: 2 }) watchEffect(() => console.log(s.a)) s.b = 99 </script> ```",
+    "options": [
+      "1 uniquement (b n'a jamais été lu)",
+      "1 puis 99",
+      "99 uniquement",
+      "Erreur"
+    ],
+    "correctIndex": 0,
+    "explanation": "watchEffect a uniquement suivi les lectures de s.a ; changer le s.b non lu ne ré-exécute pas l'effet.",
+    "docUrl": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html",
+    "topics": [
+      "reactivity",
+      "watchEffect"
+    ]
+  },
+  {
+    "id": 942,
+    "type": "practical",
+    "question": "Que le template montre-t-il finalement ? ``` <script setup> import { reactive } from \"vue\" const s = reactive({ n: 1 }) const raw = toRaw(s) raw.n = 5 console.log(s.n) </script> <template><p>{{ s.n }}</p></template> ```",
+    "options": [
+      "1 obsolète car raw contourne le proxy",
+      "5 car raw est le même objet sous-jacent",
+      "Erreur en mutant raw",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "toRaw retourne la cible sous-jacente, donc raw.n=5 écrit le même objet que lit le proxy.",
+    "docUrl": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html",
+    "topics": [
+      "reactivity"
+    ]
+  },
+  {
+    "id": 943,
+    "type": "practical",
+    "question": "Scénario :\n\n```\nstate = reactive({user:{name:\"A\"}});\n```\n\nun computed lit state.user.name. Le code fait state.user = {name:\"B\"}. Qu'est-ce qui se rend ?",
+    "options": [
+      "A (cache obsolète)",
+      "Erreur",
+      "B (le remplacement notifie les lecteurs de user)",
+      "Vide"
+    ],
+    "correctIndex": 2,
+    "explanation": "Assigner un nouvel objet imbriqué via le proxy notifie les dépendants de user, donc computed re-dérive B.",
+    "docUrl": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html",
+    "topics": [
+      "reactivity",
+      "computed"
+    ]
+  },
+  {
+    "id": 944,
+    "type": "practical",
+    "question": "Que se journalise-t-il ? ``` <script setup> import { reactive, toRaw, watchEffect } from \"vue\" const s = reactive({ n: 1 }) watchEffect(() => console.log(toRaw(s).n)) s.n = 2 </script> ```",
+    "options": [
+      "1 puis 2",
+      "1 puis 1 (ré-exécution mais même lecture brute)",
+      "2 uniquement",
+      "1 uniquement (la lecture brute contourne le suivi du proxy, donc aucune ré-exécution)"
+    ],
+    "correctIndex": 3,
+    "explanation": "toRaw retourne la cible simple, donc lire via elle n'enregistre aucune dépendance ; changer s.n ne ré-exécute pas cet effet.",
+    "docUrl": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html",
+    "topics": [
+      "reactivity"
+    ]
+  },
+  {
+    "id": 945,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend ? ``` <script setup> import { reactive, markRaw } from \"vue\" const lib = markRaw({ n: 1 }) const s = reactive({ lib }) </script> <template><p>{{ s.lib.n }}</p></template> ``` après s.lib.n = 2 hors logique de template",
+    "options": [
+      "La valeur est 2 à la lecture, mais lib lui-même n'a jamais été proxifié",
+      "Toujours suivi réactivement en profondeur",
+      "Erreur en marquant raw",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "markRaw empêche la conversion en proxy ; l'objet simple contient toujours les mutations, elles ne sont simplement pas suivies.",
+    "docUrl": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html",
+    "topics": [
+      "reactivity",
+      "performance"
+    ]
+  },
+  {
+    "id": 946,
+    "type": "practical",
+    "question": "Scénario : un effet lit Object.keys(state) où state=reactive({a:1}). Puis state.b=2 est ajouté. Que se passe-t-il ?",
+    "options": [
+      "Aucune ré-exécution (keys mis en cache)",
+      "L'effet se ré-exécute car les dépendants d'itération sont notifiés à l'ajout",
+      "Erreur à l'ajout de clé",
+      "Keys retourne un tableau figé"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'itération s'abonne à l'ensemble des clés, et ajouter une propriété notifie les effets d'itération.",
+    "docUrl": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html",
+    "topics": [
+      "reactivity"
+    ]
+  },
+  {
+    "id": 947,
+    "type": "practical",
+    "question": "Qu'est-ce qui est rendu ? ``` <script setup> import { reactive } from \"vue\" const s = reactive({ n: 1 }) </script> <template><p>{{ s.n }}</p></template> ``` puis s.n++ dans un handler de clic",
+    "options": [
+      "s.n littéral",
+      "1 (lecture template obsolète)",
+      "2",
+      "Erreur"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'effet de template a suivi s.n via le proxy, donc l'incrément re-rend avec 2.",
+    "docUrl": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html",
+    "topics": [
+      "reactivity"
+    ]
+  },
+  {
+    "id": 948,
+    "type": "practical",
+    "question": "Quelle valeur se trouve dans la variable simple déstructurée après un changement d'état computed ? ``` <script setup> import { reactive } from \"vue\" const s = reactive({ n: 1 }) const { n } = s s.n = 9 </script> ``` (n est un const simple)",
+    "options": [
+      "9",
+      "undefined",
+      "Erreur en mettant à jour const",
+      "1 (instantané déstructuré)"
+    ],
+    "correctIndex": 3,
+    "explanation": "La déstructuration copie la valeur primitive ; des écritures ultérieures du proxy ne coulent pas dans la variable simple détachée.",
+    "docUrl": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html",
+    "topics": [
+      "reactivity"
+    ]
+  },
+  {
+    "id": 949,
+    "type": "practical",
+    "question": "Que se journalise-t-il initialement et après changement ? ``` <script setup> import { ref, watchEffect } from \"vue\" const flag = ref(true) const a = ref(\"A\") const b = ref(\"B\") watchEffect(() => console.log(flag.value ? a.value : b.value)) </script> ``` lorsque flag passe à false",
+    "options": [
+      "A, puis B ; ultérieurement un changement de a seul ne re-déclenche plus",
+      "A, puis A pour toujours",
+      "B d'abord",
+      "Rien au basculement"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le suivi conditionnel change de dépendances : après flag=false l'effet lit b, pas a.",
+    "docUrl": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html",
+    "topics": [
+      "reactivity",
+      "watchEffect"
+    ]
+  },
+  {
+    "id": 950,
+    "type": "practical",
+    "question": "Scénario : un effectScope.run() crée watchEffect A hors de tout composant, un autre scope crée B. Arrêt du scope A uniquement : que s'exécute-t-il encore lorsque le ref partagé change ?",
+    "options": [
+      "A et B tous deux",
+      "B uniquement (A était dans le scope arrêté)",
+      "Aucun des deux",
+      "A uniquement"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les scopes disposent des effets collectés dans leur propre run(), donc arrêter A laisse actifs les effets du scope B.",
+    "docUrl": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html",
+    "topics": [
+      "reactivity"
+    ]
+  },
+  {
+    "id": 951,
+    "type": "practical",
+    "question": "Que se journalise-t-il ? ``` <script setup> import { ref, isRef } from \"vue\" const n = ref(0) console.log(isRef(n), isRef(0)) </script> ```",
+    "options": [
+      "true true",
+      "false false",
+      "true false",
+      "Erreur"
+    ],
+    "correctIndex": 2,
+    "explanation": "isRef distingue les conteneurs ref des valeurs simples.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "ref"
+    ]
+  },
+  {
+    "id": 952,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend après l'assignation de la même valeur ? ``` <script setup> import { ref, watchEffect } from \"vue\" const n = ref(1) let runs = 0 watchEffect(() => { runs++; n.value }) n.value = 1 </script> <template><p>{{ runs }}</p></template> ```",
+    "options": [
+      "Erreur",
+      "2",
+      "0",
+      "1 (aucune ré-exécution sur une assignation égale selon Object.is)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les refs suppriment la notification lorsque la nouvelle primitive est égale à l'ancienne, donc l'effet ne se ré-exécute pas.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "ref",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 953,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend ? ``` <script setup> import { reactive, ref } from \"vue\" const inner = ref(5) const s = reactive({ inner }) </script> <template><p>{{ s.inner }}</p></template> ``` puis inner.value = 6",
+    "options": [
+      "6 (ref imbriqué déballé dans les lectures réactives)",
+      "5 obsolète",
+      "[object Object]",
+      "Erreur"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'accès aux propriétés réactives déballe les refs imbriqués, et mettre à jour le ref met à jour la lecture déballée.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "ref",
+      "reactive"
+    ]
+  },
+  {
+    "id": 954,
+    "type": "practical",
+    "question": "Que vaut s.value.n après mutation ? cas shallow : ``` <script setup> import { shallowRef } from \"vue\" const s = shallowRef({ n: 1 }) s.value.n = 4 console.log(s.value.n) </script> ```",
+    "options": [
+      "Erreur",
+      "4 comme mutation simple (aucun trigger requis pour cette lecture)",
+      "1",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'objet imbriqué est stocké tel quel ; des lectures directes voient la mutation même si les dépendants n'ont pas été notifiés.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "ref",
+      "performance"
+    ]
+  },
+  {
+    "id": 955,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend après push ? ``` <script setup> import { ref } from \"vue\" const list = ref([\"a\"]) </script> <template><span v-for=\"x in list\" :key=\"x\">{{ x }}</span></template> ``` puis list.value.push(\"b\")",
+    "options": [
+      "a uniquement",
+      "b uniquement",
+      "a et b (le tableau ref profond notifie)",
+      "Erreur"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un ref profond enveloppe le tableau, donc push notifie les dépendants d'itération et la nouvelle ligne se rend.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "ref",
+      "v-for"
+    ]
+  },
+  {
+    "id": 956,
+    "type": "practical",
+    "question": "Que donne unref ? ``` <script setup> import { ref, unref } from \"vue\" const r = ref(8) console.log(unref(r), unref(3)) </script> ```",
+    "options": [
+      "objet ref et 3",
+      "Erreur",
+      "8 et undefined",
+      "8 et 3"
+    ],
+    "correctIndex": 3,
+    "explanation": "unref retourne .value pour les refs et la valeur elle-même sinon.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "ref"
+    ]
+  },
+  {
+    "id": 957,
+    "type": "practical",
+    "question": "Scénario : une fonction stocke un callback dans un ref sans l'appeler.\n\n```\nconst cb = ref(() => hits++);\n```\n\nun bouton de template appelle cb() au clic. Après le clic, hits ?",
+    "options": [
+      "hits incrémenté lorsqu'appelé explicitement",
+      "Erreur de syntaxe en stockant une fonction",
+      "cb auto-appelé à la création",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "ref stocke les valeurs fonction comme des données ; seul un appel explicite les invoque.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "ref"
+    ]
+  },
+  {
+    "id": 958,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend ? ``` <script setup> import { ref } from \"vue\" const holder = ref([{ label: \"x\" }]) </script> <template><p>{{ holder[0].label }}</p></template> ``` puis holder.value[0].label = \"y\"",
+    "options": [
+      "x obsolète",
+      "y (le template déballe automatiquement holder et l'objet profond est réactif)",
+      "Erreur",
+      "holder littéral"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le template déballe holder vers sa valeur proxy réactive profonde, donc des écritures imbriquées de label mettent à jour le rendu.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "ref",
+      "templates"
+    ]
+  },
+  {
+    "id": 959,
+    "type": "practical",
+    "question": "Que se journalise-t-il ? ``` <script setup> import { ref, triggerRef } from \"vue\" const s = ref({ n: 1 }) let seen = 0 import { watchEffect } from \"vue\" watchEffect(() => { seen = s.value.n }) s.value.n = 2 triggerRef(s) console.log(seen) </script> ```",
+    "options": [
+      "1 (triggerRef toujours requis)",
+      "Erreur shallow uniquement",
+      "2 après que triggerRef force la notification",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "triggerRef notifie manuellement les dépendants (conçu pour les cas shallow), donc l'effet relit n comme 2 ici.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "ref"
+    ]
+  },
+  {
+    "id": 960,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend ? ``` <script setup> import { ref } from \"vue\" const plain = { count: ref(3) } </script> <template><p>{{ plain.count }}</p></template> ```",
+    "options": [
+      "3 déballé automatiquement",
+      "Erreur",
+      "plain.count littéral",
+      "Objet ref stringifié comme [object Object]"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les refs dans des objets simples non réactifs ne sont pas déballés par les templates, contrairement aux refs de premier niveau/imbriqués réactifs.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "ref",
+      "templates"
+    ]
+  },
+  {
+    "id": 961,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend ? ``` <script setup> import { reactive } from \"vue\" const s = reactive({ user: { name: \"Ada\" } }) </script> <template><p>{{ s.user.name }}</p></template> ``` puis s.user.name = \"Bo\"",
+    "options": [
+      "Bo (lecture du proxy imbriqué suivie)",
+      "Ada obsolète",
+      "Erreur",
+      "s.user.name littéral"
+    ],
+    "correctIndex": 0,
+    "explanation": "Accéder à s.user retourne un proxy réactif imbriqué, donc les écritures de name notifient l'effet de template.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "reactive"
+    ]
+  },
+  {
+    "id": 962,
+    "type": "practical",
+    "question": "Que se journalise-t-il ? ``` <script setup> import { reactive, isReactive } from \"vue\" const raw = { n: 1 } const p = reactive(raw) console.log(isReactive(p), isReactive(raw), reactive(p) === p) </script> ```",
+    "options": [
+      "true true false",
+      "true false true",
+      "false false false",
+      "Erreur"
+    ],
+    "correctIndex": 1,
+    "explanation": "isReactive identifie le proxy (pas la cible brute), et ré-envelopper retourne le proxy mis en cache.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "reactive"
+    ]
+  },
+  {
+    "id": 963,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend ? ``` <script setup> import { shallowReactive } from \"vue\" const s = shallowReactive({ nested: { n: 1 }, top: 1 }) </script> <template><p>{{ s.nested.n }}-{{ s.top }}</p></template> ``` puis s.top = 2",
+    "options": [
+      "Erreur",
+      "1-1 obsolète",
+      "1-2 (premier niveau suivi)",
+      "2-2"
+    ],
+    "correctIndex": 2,
+    "explanation": "shallowReactive suit les propriétés de premier niveau ; changer top re-rend tandis que nested reste simple.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "reactive",
+      "performance"
+    ]
+  },
+  {
+    "id": 964,
+    "type": "practical",
+    "question": "Scénario : reactive({list:[1]}) rendu avec v-for. Le code fait\n\n```\ns.list.push(2).\n```\n\nQu'est-ce qui se rend ?",
+    "options": [
+      "1 uniquement",
+      "2 uniquement",
+      "Erreur (push sur imbriqué)",
+      "1 et 2"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un tableau imbriqué accédé via le proxy est réactif, donc push notifie les dépendants length/itération.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "reactive",
+      "v-for"
+    ]
+  },
+  {
+    "id": 965,
+    "type": "practical",
+    "question": "Que se passe-t-il ? ``` <script setup> import { reactive } from \"vue\" const s = reactive({ a: 1 }) delete s.a console.log(\"a\" in s) </script> <template><p>{{ \"a\" in s }}</p></template> ```",
+    "options": [
+      "false (retiré via le trap delete du proxy)",
+      "true toujours présent",
+      "Erreur à la suppression",
+      "undefined uniquement"
+    ],
+    "correctIndex": 0,
+    "explanation": "delete via le proxy déclenche deleteProperty, retirant la clé et notifiant les dépendants.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "reactive"
+    ]
+  },
+  {
+    "id": 966,
+    "type": "practical",
+    "question": "Quelle valeur une méthode d'instance de classe voit-elle ? ``` <script setup> import { reactive } from \"vue\" class Box { constructor(){ this.n = 1 } inc(){ this.n++ } } const box = reactive(new Box()) box.inc() </script> <template><p>{{ box.n }}</p></template> ```",
+    "options": [
+      "1 (this non lié)",
+      "2 (appelé via le proxy, this est le proxy)",
+      "Erreur sur la classe",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les méthodes invoquées sur le proxy conservent le proxy comme récepteur, donc les écritures this.n sont suivies.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "reactive"
+    ]
+  },
+  {
+    "id": 967,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend après l'ajout d'une clé qu'un v-for sur Object.entries lit ? Le template montre le nombre d'entrées.\n\n```\ns = reactive({a:1}); s.b = 2\n```",
+    "options": [
+      "Le compte reste à 1",
+      "Erreur à l'ajout d'une clé réactive",
+      "Le compte devient 2 (dépendants d'itération notifiés à l'ajout)",
+      "Vide"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les effets d'itération s'abonnent à l'ensemble des clés, donc des ajouts les ré-exécutent.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "reactive",
+      "v-for"
+    ]
+  },
+  {
+    "id": 968,
+    "type": "practical",
+    "question": "Que se journalise-t-il ? ``` <script setup> import { reactive } from \"vue\" const p = reactive(0) console.log(typeof p, p) </script> ```",
+    "options": [
+      "number 0 comme ref-like",
+      "Objet Ref",
+      "Erreur toujours levée en prod",
+      "0 retourné/averti comme non-objet non proxifiable utilement"
+    ],
+    "correctIndex": 3,
+    "explanation": "reactive exige une cible objet ; les primitives ne sont pas proxifiées, donc reactive(0) est une erreur de modélisation — utilisez ref pour les primitives.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "reactive",
+      "ref"
+    ]
+  },
+  {
+    "id": 969,
+    "type": "practical",
+    "question": "Scénario :\n\n```\ns = reactive({ nested: { n: 1 } }); const copy = {...s}; copy.nested.n = 9.\n```\n\nQue lit s.nested.n ?",
+    "options": [
+      "9 car spread partage l'objet imbriqué, tandis que les emplacements de premier niveau sont détachés",
+      "1 (objet imbriqué cloné par spread)",
+      "Erreur",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "Spread copie uniquement les emplacements de premier niveau ; l'objet imbriqué est partagé par référence, donc muter copy.nested se voit via s, tandis que de nouvelles clés de premier niveau sur la copie sont détachées.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "reactive"
+    ]
+  },
+  {
+    "id": 970,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend ? ``` <script setup> import { reactive } from \"vue\" const s = reactive({ items: [] }) </script> <template><p>{{ s.items.length }}</p></template> ``` puis s.items = [1,2,3]",
+    "options": [
+      "0 obsolète",
+      "3 (le remplacement via le proxy notifie les lecteurs de length)",
+      "Erreur",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Remplacer la propriété items notifie les effets qui ont lu s.items, donc length se re-rend comme 3.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "reactive"
+    ]
+  },
+  {
+    "id": 971,
+    "type": "practical",
+    "question": "Combien de fois le getter s'exécute-t-il ? ``` <script setup> import { ref, computed } from \"vue\" let calls = 0 const n = ref(2) const d = computed(() => { calls++; return n.value * 2 }) console.log(d.value, d.value, calls) </script> ```",
+    "options": [
+      "2 (une fois par lecture)",
+      "0 paresseux pour toujours",
+      "1 (mis en cache entre les lectures)",
+      "3"
+    ],
+    "correctIndex": 2,
+    "explanation": "Computed s'évalue paresseusement une fois, puis sert la valeur mise en cache jusqu'à ce qu'une dépendance change.",
+    "docUrl": "https://vuejs.org/guide/essentials/computed.html",
+    "topics": [
+      "computed"
+    ]
+  },
+  {
+    "id": 972,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend ? ``` <script setup> import { ref, computed } from \"vue\" const flag = ref(true) const a = ref(1) const b = ref(100) const pick = computed(() => flag.value ? a.value : b.value) </script> <template><p>{{ pick }}</p></template> ``` puis flag=false",
+    "options": [
+      "1",
+      "Erreur",
+      "101",
+      "100 (le changement de branche re-dérive)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Basculer flag invalide pick, et la nouvelle branche lit b.",
+    "docUrl": "https://vuejs.org/guide/essentials/computed.html",
+    "topics": [
+      "computed"
+    ]
+  },
+  {
+    "id": 973,
+    "type": "practical",
+    "question": "Scénario : computed readonly\n\n```\nfull = computed(()=>first+\" \"+last).\n```\n\nLe code assigne full.value=\"X\". En dev, que devient first ?",
+    "options": [
+      "Avertissement, first inchangé",
+      "first devient X",
+      "Le setter de full écrit last",
+      "Erreur levée en prod"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un computed getter uniquement n'a pas de setter ; l'assignation avertit en dev et n'écrit pas les sources.",
+    "docUrl": "https://vuejs.org/guide/essentials/computed.html",
+    "topics": [
+      "computed"
+    ]
+  },
+  {
+    "id": 974,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend après l'assignation d'un computed inscriptible ? ``` <script setup> import { ref, computed } from \"vue\" const cents = ref(100) const dollars = computed({ get: () => cents.value / 100, set: v => cents.value = v * 100 }) dollars.value = 3 </script> <template><p>{{ cents }}</p></template> ```",
+    "options": [
+      "100",
+      "300 (le setter reconvertit en cents)",
+      "3",
+      "Erreur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le set d'un computed inscriptible convertit les dollars assignés en cents sources.",
+    "docUrl": "https://vuejs.org/guide/essentials/computed.html",
+    "topics": [
+      "computed"
+    ]
+  },
+  {
+    "id": 975,
+    "type": "practical",
+    "question": "Qu'est-ce qui est rendu ? ``` <script setup> import { ref, computed } from \"vue\" const n = ref(1) const d = computed(() => ({ v: n.value })) console.log(d.value === d.value) </script> <template><p>{{ d.v }}</p></template> ```",
+    "options": [
+      "false nouvel objet à chaque lecture",
+      "Erreur en retournant un objet",
+      "true même objet mis en cache jusqu'à invalidation",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un computed mis en cache retourne la référence d'objet identique lors de lectures répétées sans changement de dépendances.",
+    "docUrl": "https://vuejs.org/guide/essentials/computed.html",
+    "topics": [
+      "computed"
+    ]
+  },
+  {
+    "id": 976,
+    "type": "practical",
+    "question": "Scénario : un template appelle expensiveMethod() versus un label computed. Le parent se re-rend avec un changement de prop sans rapport. Que deviennent les appels de méthode ?",
+    "options": [
+      "Méthode mise en cache comme computed",
+      "Les deux sautés",
+      "Computed se ré-exécute aussi à chaque rendu",
+      "La méthode se ré-exécute à chaque rendu"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les méthodes s'exécutent par rendu ; computed ne re-dérive que lorsque ses dépendances suivies changent.",
+    "docUrl": "https://vuejs.org/guide/essentials/computed.html",
+    "topics": [
+      "computed",
+      "performance"
+    ]
+  },
+  {
+    "id": 977,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend ? ``` <script setup> import { ref, computed } from \"vue\" const base = ref(2) const doubled = computed(() => base.value * 2) const plusOne = computed(() => doubled.value + 1) </script> <template><p>{{ plusOne }}</p></template> ``` puis base=10",
+    "options": [
+      "21 (l'invalidation se propage dans la chaîne)",
+      "5",
+      "20",
+      "Erreur de chaîne"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le computed dépendant recalcule depuis la valeur doubled nouvellement invalidée : 21.",
+    "docUrl": "https://vuejs.org/guide/essentials/computed.html",
+    "topics": [
+      "computed"
+    ]
+  },
+  {
+    "id": 978,
+    "type": "practical",
+    "question": "Qu'est-ce qui s'affiche lorsque un ref sans rapport change mais pas les dépendances du computed ? ``` <script setup> import { ref, computed } from \"vue\" const shown = ref(\"S\") const other = ref(0) const label = computed(() => shown.value) </script> <template><p>{{ label }} {{ other }}</p></template> ```",
+    "options": [
+      "Tout le paragraphe figé",
+      "Le template re-rend other, label reste mis en cache à S",
+      "label devient other",
+      "Erreur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Des changements sans rapport re-rendent les nœuds texte lisant other, mais le getter de label n'est pas ré-exécuté.",
+    "docUrl": "https://vuejs.org/guide/essentials/computed.html",
+    "topics": [
+      "computed",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 979,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend ? Cas de branche conditionnelle : flag true lit a=1 ; bascule à false dont la branche lit b=2 ; puis change a à 99 alors que flag est false. pick ?",
+    "options": [
+      "99 (dépendance obsolète toujours suivie)",
+      "1",
+      "2 (a n'est plus une dépendance)",
+      "Erreur"
+    ],
+    "correctIndex": 2,
+    "explanation": "Après le basculement de branche, les dépendances sont recollectées ; a n'est pas lu donc son changement n'invalide pas pick.",
+    "docUrl": "https://vuejs.org/guide/essentials/computed.html",
+    "topics": [
+      "computed",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 980,
+    "type": "practical",
+    "question": "Scénario : un total computed utilisé pour l'affichage du panier devrait être pur. Le getter appelle aussi saveToServer(total). Pourquoi est-ce faux ?",
+    "options": [
+      "Pattern acceptable",
+      "Le serveur doit être dans watch uniquement",
+      "Computed ne peut pas lire de refs",
+      "Les effets de bord dans les getters se ré-exécutent de façon imprévisible et appartiennent aux watchers/actions"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les getters doivent être des dérivations pures ; les effets de bord de persistance appartiennent aux watchers ou actions explicites.",
+    "docUrl": "https://vuejs.org/guide/essentials/computed.html",
+    "topics": [
+      "computed",
+      "watchers"
+    ]
+  },
+  {
+    "id": 981,
+    "type": "practical",
+    "question": "Que se journalise-t-il ? ``` <script setup> import { ref, watch } from \"vue\" const a = ref(1) const b = ref(2) watch([a, b], (now, before) => console.log(now.join(\",\"), before.join(\",\"))) a.value = 5 </script> ```",
+    "options": [
+      "5,2 1,2",
+      "5 1",
+      "Rien (source tableau non prise en charge)",
+      "2 5"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un watch multi-source livre des tableaux new/old alignés dans l'ordre des sources.",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "topics": [
+      "watchers"
+    ]
+  },
+  {
+    "id": 982,
+    "type": "practical",
+    "question": "Scénario :\n\n```\nwatch(n, (v) => { if (v >= 2) stop(); }, ...)\n```\n\navec stop référençant son propre handle après assignation, pattern gardé. Après que n atteint 2 puis ultérieurement 3, nombre d'invocations du callback pour 3 ?",
+    "options": [
+      "S'exécute encore pour 3",
+      "Ne s'exécute pas (le watcher s'est arrêté lui-même à 2)",
+      "Lève en référençant stop",
+      "S'exécute deux fois par changement"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un watcher peut s'arrêter lui-même via son handle une fois une condition remplie ; les changements ultérieurs n'invoquent plus le callback.",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "topics": [
+      "watchers"
+    ]
+  },
+  {
+    "id": 983,
+    "type": "practical",
+    "question": "Que se journalise-t-il avec un flush post lisant le DOM ? ``` <script setup> import { ref, watch } from \"vue\" const msg = ref(\"a\") const el = ref(null) watch(msg, async () => { await Promise.resolve(); console.log(el.value.textContent) }, { flush: \"post\" }) msg.value = \"b\" </script> <template><p ref=\"el\">{{ msg }}</p></template> ```",
+    "options": [
+      "a obsolète",
+      "Vide",
+      "b (le flush post s'exécute après le patch DOM)",
+      "Erreur pas de el"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les watchers post-flush s'exécutent après le rendu, donc le paragraphe montre déjà b.",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "topics": [
+      "watchers",
+      "nextTick"
+    ]
+  },
+  {
+    "id": 984,
+    "type": "practical",
+    "question": "Que se journalise-t-il ? ``` <script setup> import { reactive, watch } from \"vue\" const s = reactive({ count: 1, other: 0 }) watch(() => s.count, v => console.log(\"count\", v)) s.other = 5 s.count = 2 </script> ```",
+    "options": [
+      "count journalisé deux fois",
+      "Rien",
+      "other 5",
+      "count 2 une seule fois"
+    ],
+    "correctIndex": 3,
+    "explanation": "Une source getter suit uniquement les lectures de count, donc des mutations de other ne la déclenchent pas.",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "topics": [
+      "watchers",
+      "reactive"
+    ]
+  },
+  {
+    "id": 985,
+    "type": "practical",
+    "question": "Scénario : un composable stocke\n\n```\nstop = watch(query, fetchResults)\n```\n\ndans setup et appelle stop() dans onUnmounted. Après le démontage, query change dans un ref parent survivant. Que devient fetchResults ?",
+    "options": [
+      "Il s'exécute une fois de plus",
+      "Il ne s'exécute plus jamais (watcher arrêté au cleanup du démontage)",
+      "Il lève une erreur",
+      "Il ne s'exécute que côté serveur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Appeler le handle stop stocké détache le watcher ; associé à onUnmounted, il empêche les récupérations depuis des instances de composants mortes.",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "topics": [
+      "watchers",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 986,
+    "type": "practical",
+    "question": "Scénario :\n\n```\nwatch(state.obj, cb, {deep:true});\n```\n\ncb reçoit new et old. Le code compare new===old. Résultat ?",
+    "options": [
+      "false instantané cloné",
+      "true même référence d'objet muté",
+      "old est undefined la première fois toujours",
+      "Erreur deep"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un watch profond observe la mutation sur place d'un seul objet, donc les deux arguments sont la même référence.",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "topics": [
+      "watchers",
+      "reactive"
+    ]
+  },
+  {
+    "id": 987,
+    "type": "practical",
+    "question": "Que se journalise-t-il ? ``` <script setup> import { ref, watch } from \"vue\" const n = ref(0) watch(n, v => console.log(v), { flush: \"sync\" }) n.value = 1 n.value = 2 </script> ```",
+    "options": [
+      "2 uniquement (fusionné)",
+      "Rien",
+      "1 puis 2 (le flush sync livre chaque valeur intermédiaire)",
+      "Erreur : sync invalide pour watch"
+    ],
+    "correctIndex": 2,
+    "explanation": "flush:\"sync\" invoque le watcher immédiatement à chaque écriture, contrairement au flush mis en file par défaut qui fusionne les changements du même tick.",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "topics": [
+      "watchers"
+    ]
+  },
+  {
+    "id": 988,
+    "type": "practical",
+    "question": "Scénario : le callback d'un watcher écrit sa propre source n++ à chaque exécution sans garde. Que se passe-t-il ?",
+    "options": [
+      "S'exécute une fois en sécurité",
+      "S'arrête à la première écriture",
+      "Vue déduplique pour toujours",
+      "Se re-déclenche répétitivement (boucle infinie potentielle)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Écrire la source surveillée dans son callback replanifie le watcher, bouclant sans garde.",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "topics": [
+      "watchers",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 989,
+    "type": "practical",
+    "question": "Que se journalise-t-il ? ``` <script setup> import { ref, watch } from \"vue\" const q = ref(\"\") watch(q, v => console.log(\"search:\" + v)) q.value = \"a\" q.value = \"ab\" </script> ```",
+    "options": [
+      "search:ab uniquement (le job mis en file fusionne les sets du même tick vers la dernière valeur)",
+      "search:a uniquement",
+      "search:a puis search:ab",
+      "Rien"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le flush async par défaut met un job de watcher en file par tick, donc des sets synchrones a puis ab livrent uniquement la dernière (ab) ; flush:\"sync\" livrerait les deux.",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "topics": [
+      "watchers"
+    ]
+  },
+  {
+    "id": 990,
+    "type": "practical",
+    "question": "Que se journalise-t-il avec immediate ? ``` <script setup> import { ref, watch } from \"vue\" const n = ref(4) watch(n, (now, before) => console.log(now, before), { immediate: true }) </script> ```",
+    "options": [
+      "Rien jusqu'au changement",
+      "4 undefined tout de suite",
+      "4 0",
+      "Erreur"
+    ],
+    "correctIndex": 1,
+    "explanation": "immediate invoque le callback tout de suite avec la valeur courante et undefined comme précédente.",
+    "docUrl": "https://vuejs.org/guide/essentials/watchers.html",
+    "topics": [
+      "watchers"
+    ]
+  },
+  {
+    "id": 991,
+    "type": "practical",
+    "question": "Quel est l'ordre des hooks journalisés au montage ? ``` <script setup> import { onBeforeMount, onMounted } from \"vue\" onBeforeMount(() => console.log(\"before\")) onMounted(() => console.log(\"mounted\")) </script> <template><p>x</p></template> ```",
+    "options": [
+      "mounted, before",
+      "Uniquement mounted",
+      "before, mounted",
+      "before deux fois"
+    ],
+    "correctIndex": 2,
+    "explanation": "onBeforeMount précède l'insertion DOM et onMounted la suit.",
+    "docUrl": "https://vuejs.org/guide/essentials/lifecycle.html",
+    "topics": [
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 992,
+    "type": "practical",
+    "question": "Scénario : parent et enfant journalisent tous deux onMounted. Ordre de montage initial ?",
+    "options": [
+      "Parent puis enfant",
+      "Uniquement le parent (racine)",
+      "Aléatoire",
+      "Enfant puis parent"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les enfants finissent de se monter avant que le hook mounted du parent ne s'exécute.",
+    "docUrl": "https://vuejs.org/guide/essentials/lifecycle.html",
+    "topics": [
+      "lifecycle",
+      "components"
+    ]
+  },
+  {
+    "id": 993,
+    "type": "practical",
+    "question": "Que se journalise-t-il lorsque show passe true->false (composant avec les deux hooks) ? ``` onBeforeUnmount logs \"before\", onUnmounted logs \"after\" ```",
+    "options": [
+      "before puis after",
+      "after puis before",
+      "Uniquement before",
+      "Uniquement after"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le démontage reflète le setup : beforeUnmount pendant que le DOM reste, onUnmounted après le retrait.",
+    "docUrl": "https://vuejs.org/guide/essentials/lifecycle.html",
+    "topics": [
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 994,
+    "type": "practical",
+    "question": "Scénario : un composable useTimer() appelé en haut de setup enregistre onMounted/onUnmounted. Le composant se démonte. Les minuteurs sont-ils nettoyés ?",
+    "options": [
+      "Non, les hooks de composable sont ignorés",
+      "Oui, les hooks de même instance nettoient",
+      "Uniquement s'ils sont retournés",
+      "Erreur en appelant des hooks dans un composable"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les hooks enregistrés de façon synchrone dans setup se lient à l'instance appelante et exécutent son nettoyage.",
+    "docUrl": "https://vuejs.org/guide/essentials/lifecycle.html",
+    "topics": [
+      "lifecycle",
+      "composables"
+    ]
+  },
+  {
+    "id": 995,
+    "type": "practical",
+    "question": "Que peut lire un el ref dans setup versus onMounted ? ``` const el = ref(null) console.log(el.value) onMounted(() => console.log(el.value?.tagName)) ``` template <p ref=\"el\">",
+    "options": [
+      "setup : élément P, mounted : null",
+      "Les deux P",
+      "setup : null, mounted : P",
+      "Les deux null"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les refs sont null avant le premier rendu et peuplés au moment de mounted.",
+    "docUrl": "https://vuejs.org/guide/essentials/lifecycle.html",
+    "topics": [
+      "lifecycle",
+      "ref"
+    ]
+  },
+  {
+    "id": 996,
+    "type": "practical",
+    "question": "Scénario : un handler de clic (après setup) appelle\n\n```\nonMounted(() => log).\n```\n\nQue se passe-t-il au montage ultérieur ?",
+    "options": [
+      "S'enregistre normalement",
+      "S'enregistre sur le parent",
+      "Lève toujours une erreur",
+      "Ne fait rien/avertit : aucune instance active pendant le handler"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'enregistrement de cycle de vie exige une instance setup active ; des appels tardifs depuis des handlers ne peuvent pas s'attacher.",
+    "docUrl": "https://vuejs.org/guide/essentials/lifecycle.html",
+    "topics": [
+      "lifecycle",
+      "composables"
+    ]
+  },
+  {
+    "id": 997,
+    "type": "practical",
+    "question": "Quel ordre se journalise-t-il à la mise à jour ? ``` onBeforeUpdate log \"before\", onUpdated log \"after\" ``` lorsque l'état change et que le DOM patche",
+    "options": [
+      "before, after",
+      "after, before",
+      "Uniquement after",
+      "before deux fois"
+    ],
+    "correctIndex": 0,
+    "explanation": "beforeUpdate s'exécute avant patch et updated après patch.",
+    "docUrl": "https://vuejs.org/guide/essentials/lifecycle.html",
+    "topics": [
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 998,
+    "type": "practical",
+    "question": "Scénario : un enfant lève une erreur dans setup, l'errorCaptured du parent journalise et retourne false, le grand-parent journaliserait. Que s'imprime-t-il ?",
+    "options": [
+      "parent et grand-parent",
+      "parent uniquement (false arrête la propagation)",
+      "grand-parent uniquement",
+      "Rien"
+    ],
+    "correctIndex": 1,
+    "explanation": "Retourner false depuis errorCaptured arrête la propagation vers le haut après la gestion.",
+    "docUrl": "https://vuejs.org/guide/essentials/lifecycle.html",
+    "topics": [
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 999,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend/se journalise pour la première apparition d'un enfant KeepAlive ? ``` onMounted log \"m\", onActivated log \"a\" ```",
+    "options": [
+      "a puis m",
+      "Uniquement a",
+      "m puis a",
+      "Uniquement m"
+    ],
+    "correctIndex": 2,
+    "explanation": "La première activation suit le montage : mounted d'abord, puis activated.",
+    "docUrl": "https://vuejs.org/guide/essentials/lifecycle.html",
+    "topics": [
+      "lifecycle",
+      "keep-alive"
+    ]
+  },
+  {
+    "id": 1000,
+    "type": "practical",
+    "question": "Scénario : setup d'un composant SSR lit window.innerWidth directement. Au rendu serveur ?",
+    "options": [
+      "Fonctionne bien",
+      "L'hydratation corrige automatiquement",
+      "Retourne 0 silencieusement dans tous les cas",
+      "ReferenceError/avertissement : window undefined côté serveur ; gardez avec un check client/onMounted"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les globaux du navigateur n'existent pas pendant le setup serveur, donc un accès non gardé plante le SSR.",
+    "docUrl": "https://vuejs.org/guide/essentials/lifecycle.html",
+    "topics": [
+      "lifecycle",
+      "ssr"
+    ]
+  },
+  {
+    "id": 1001,
+    "type": "practical",
+    "question": "Que rend Child ? ``` <Child count=\"5\" /> ``` Child : defineProps({count: Number}), template {{ count }}:{{ typeof count }}",
+    "options": [
+      "5:string (attribut statique)",
+      "5:number",
+      "Erreur le mismatch de type bloque le rendu",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les attributs statiques sont des chaînes ; les props numériques exigent une liaison :count=\"5\" pour conserver le type nombre.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "props"
+    ]
+  },
+  {
+    "id": 1002,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend ? ``` <Child :count=\"5\" /> ``` Child count Number template {{ count + 1 }}",
+    "options": [
+      "51 concaténation de chaînes",
+      "6 addition numérique",
+      "Erreur",
+      "5 littéral"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'expression liée passe un vrai nombre, donc l'arithmétique fonctionne numériquement.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "props"
+    ]
+  },
+  {
+    "id": 1003,
+    "type": "practical",
+    "question": "Scénario : Child définit items default: () => []. Deux instances poussent localement (mauvaise pratique mise à part), partagent-elles le tableau ?",
+    "options": [
+      "Oui défaut littéral partagé",
+      "La fabrique s'exécute une fois globalement",
+      "Non, la fabrique donne à chaque instance son propre tableau",
+      "Erreur pour un défaut tableau"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les défauts fabrique s'exécutent par instance, empêchant des défauts mutables partagés entre enfants.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "props"
+    ]
+  },
+  {
+    "id": 1004,
+    "type": "practical",
+    "question": "Que se passe-t-il en dev ? Child validateur age v>=0, le parent passe\n\n```\n:age=\"-1\".\n```\n\nRendu ?",
+    "options": [
+      "Lève et démonte",
+      "Valeur du parent rejetée silencieusement vers undefined",
+      "Contrainte à 0",
+      "Avertissement console, rend toujours -1"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les validateurs avertissent en développement mais ne contraignent ni ne bloquent le rendu.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "props"
+    ]
+  },
+  {
+    "id": 1005,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend ? ``` <Child max-count=\"3\" /> ``` Child définit maxCount Number, template {{ maxCount }} typeof",
+    "options": [
+      "3 chaîne dû au kebab+statique",
+      "Undefined mismatch camel",
+      "3 nombre analysé automatiquement",
+      "Erreur"
+    ],
+    "correctIndex": 0,
+    "explanation": "kebab se mappe vers la prop camelCase, mais la valeur statique reste une chaîne malgré la déclaration Number.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "props"
+    ]
+  },
+  {
+    "id": 1006,
+    "type": "practical",
+    "question": "Scénario : composant avec inheritAttrs:false racine\n\n```\n<section><slot/></section>,\n```\n\nle parent passe class=\"panel\" et data-x=\"1\". Où les attrs atterrissent-ils ?",
+    "options": [
+      "Sur section automatiquement",
+      "Nulle part statiquement ; disponibles comme $attrs pour liaison manuelle par le composant",
+      "Sur body",
+      "Abandonnés avec avertissement toujours"
+    ],
+    "correctIndex": 1,
+    "explanation": "Désactiver l'héritage expose les attrs via $attrs pour que le composant choisisse leur cible parfois interne.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "props",
+      "components"
+    ]
+  },
+  {
+    "id": 1007,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend après que le parent change la prop ? Template enfant {{ title }}, ref title du parent \"A\" puis \"B\".",
+    "options": [
+      "A figé à la création",
+      "title.value",
+      "B (les props coulent de façon réactive)",
+      "Erreur le parent ne peut pas mettre à jour"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les props sont des entrées réactives rafraîchies par le re-rendu du parent avec de nouvelles valeurs.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "props",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 1008,
+    "type": "practical",
+    "question": "Que passe l'objet v-bind ? ``` <Child v-bind=\"{ label: 'Hi', count: 2 }\" /> ``` Child props label/count",
+    "options": [
+      "Uniquement label (objet ignoré)",
+      "Erreur v-bind objet sur composant",
+      "count comme chaîne \"2\"",
+      "label Hi et count 2 comme props"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le spread d'objet lie chaque clé comme attribut/prop en préservant les types d'expression.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "props",
+      "directives"
+    ]
+  },
+  {
+    "id": 1009,
+    "type": "practical",
+    "question": "Scénario : un enfant tente props.count++ dans sa propre méthode (déstructuration setup classique mise à part). Comportement en dev ?",
+    "options": [
+      "Avertissement mutation readonly prop, changement local non autoritaire",
+      "Le count du parent se met à jour",
+      "Persiste silencieusement vers le parent",
+      "Lève en prod"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les props sont unidirectionnelles ; l'assignation directe avertit en dev et le parent reste la source de vérité.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "props",
+      "emits"
+    ]
+  },
+  {
+    "id": 1010,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend ? Title requis manquant : ``` <Child /> ``` Child title String requis, template {{ title ?? \"none\" }}",
+    "options": [
+      "Erreur dure page blanche",
+      "Avertissement dev requis manquant, rend none",
+      "Chaîne vide sans avertissement en dev",
+      "title littéral"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les props requises avertissent en développement lorsqu'elles sont omises ; le rendu continue avec undefined.",
+    "docUrl": "https://vuejs.org/guide/components/props.html",
+    "topics": [
+      "props"
+    ]
+  },
+  {
+    "id": 1011,
+    "type": "practical",
+    "question": "Quelle charge le parent reçoit-il ? ``` <script setup> const emit = defineEmits([\"save\"]) emit(\"save\", { id: 4, ok: true }) </script> <template><Child @save=\"onSave\" /></template> ```",
+    "options": [
+      "Undefined",
+      "\"save\" chaîne",
+      "{ id: 4, ok: true } objet charge",
+      "Instance du composant"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les emits déclarés livrent l'objet charge exact au listener du parent.",
+    "docUrl": "https://vuejs.org/guide/components/events.html",
+    "topics": [
+      "emits"
+    ]
+  },
+  {
+    "id": 1012,
+    "type": "practical",
+    "question": "Scénario : Child émet \"ping\" non déclaré avec 7, le parent écoute @ping sur Child. Dev + comportement ?",
+    "options": [
+      "Le parent reçoit undefined",
+      "Erreur dure aucune livraison",
+      "Retombe sur le ping DOM racine",
+      "Avertissement emit non déclaré ; le listener reçoit toujours 7"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les emits non déclarés se déclenchent toujours au runtime mais avertissent en développement ; la déclaration affecte fallthrough/documentation.",
+    "docUrl": "https://vuejs.org/guide/components/events.html",
+    "topics": [
+      "emits"
+    ]
+  },
+  {
+    "id": 1013,
+    "type": "practical",
+    "question": "Que reçoit le handler du parent au clic ? ``` const emit = defineEmits([\"chosen\"]) </script> <template><button @click=\"emit('chosen', 'a')\">A</button></template> ``` parent @chosen=\"picked = $event\"",
+    "options": [
+      "Chaîne a",
+      "MouseEvent",
+      "Nom d'événement chosen",
+      "Élément bouton cliqué"
+    ],
+    "correctIndex": 0,
+    "explanation": "$event dans un listener de composant est la charge émise, ici la chaîne a.",
+    "docUrl": "https://vuejs.org/guide/components/events.html",
+    "topics": [
+      "emits",
+      "event-handling"
+    ]
+  },
+  {
+    "id": 1014,
+    "type": "practical",
+    "question": "Scénario : validateur\n\n```\ndefineEmits({ save: p => typeof p === \"string\" })\n```\n\net emit(\"save\", 42). En dev ?",
+    "options": [
+      "42 livré silencieusement",
+      "Avertissement charge d'emit invalide, toujours livrée",
+      "Lève",
+      "Contrainte à \"42\""
+    ],
+    "correctIndex": 1,
+    "explanation": "Les validateurs d'emit avertissent en dev pour des charges invalides sans bloquer ni contraindre la livraison.",
+    "docUrl": "https://vuejs.org/guide/components/events.html",
+    "topics": [
+      "emits"
+    ]
+  },
+  {
+    "id": 1015,
+    "type": "practical",
+    "question": "Que se passe-t-il avec @save.once sur un composant ?",
+    "options": [
+      "Syntaxe invalide sur les composants",
+      "Save émis une fois globalement",
+      "Le handler s'exécute uniquement pour le premier emit save",
+      "Listener retiré du DOM racine uniquement"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les modificateurs d'événement s'appliquent aux listeners de composants, donc .once se désabonne après la première livraison.",
+    "docUrl": "https://vuejs.org/guide/components/events.html",
+    "topics": [
+      "emits",
+      "event-handling"
+    ]
+  },
+  {
+    "id": 1016,
+    "type": "practical",
+    "question": "Child déclare emits [\"click\"] mais la racine est <button>. Parent @click=\"n++\" sur Child. Clic sur le bouton enfant : n ?",
+    "options": [
+      "Incrémente via fallthrough (déclaré donc toujours ?)",
+      "Erreur",
+      "Natif et emit double-déclenchés tous deux",
+      "Le click déclaré est réservé : le listener du parent reçoit l'emit du composant uniquement si l'enfant l'émet ; un clic DOM simple n'émet pas automatiquement"
+    ],
+    "correctIndex": 3,
+    "explanation": "Déclarer click le réserve comme événement de composant ; sans emit explicite, le handler du parent n'est pas déclenché par la sémantique de bullage native d'un événement personnalisé.",
+    "docUrl": "https://vuejs.org/guide/components/events.html",
+    "topics": [
+      "emits",
+      "components"
+    ]
+  },
+  {
+    "id": 1017,
+    "type": "practical",
+    "question": "Que émet un enfant defineModel lorsque son modèle est défini à \"New\" ? Le title parent lié démarre à \"Old\".",
+    "options": [
+      "update:title (nommé) / update:modelValue (par défaut) avec New, le parent se met à jour",
+      "Rien ; le parent lit le DOM",
+      "Événement natif \"change\"",
+      "Contenu de slot"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les écritures de modèle émettent des événements update que le parent applique à sa variable liée.",
+    "docUrl": "https://vuejs.org/guide/components/events.html",
+    "topics": [
+      "emits",
+      "v-model"
+    ]
+  },
+  {
+    "id": 1018,
+    "type": "practical",
+    "question": "Scénario : une méthode de composant Options appelle\n\n```\nthis.$emit(\"close\").\n```\n\nLe parent @close définit open=false. À l'appel, open ?",
+    "options": [
+      "Reste true",
+      "false (événement personnalisé reçu directement, aucun bullage requis)",
+      "Clic DOM déclenché",
+      "Erreur $emit manquant"
+    ],
+    "correctIndex": 1,
+    "explanation": "$emit livre directement au listener du composant parent.",
+    "docUrl": "https://vuejs.org/guide/components/events.html",
+    "topics": [
+      "emits",
+      "options-api"
+    ]
+  },
+  {
+    "id": 1019,
+    "type": "practical",
+    "question": "Quelle liste de charges le parent collecte-t-il après deux emits save(1), save(2) avec handler push($event) ?",
+    "options": [
+      "[1]",
+      "2 uniquement",
+      "[1, 2]",
+      "Erreur deuxième emit ignoré"
+    ],
+    "correctIndex": 2,
+    "explanation": "Chaque emit invoque le listener avec sa charge ; le handler accumule les deux.",
+    "docUrl": "https://vuejs.org/guide/components/events.html",
+    "topics": [
+      "emits"
+    ]
+  },
+  {
+    "id": 1020,
+    "type": "practical",
+    "question": "Scénario : click non déclaré sur un enfant multi-root. Handler @click du parent. Comportement ?",
+    "options": [
+      "Devient prop click",
+      "Réservé automatiquement",
+      "Abandonné entièrement",
+      "Retombe sur toutes les racines comme les autres attrs (peut se déclencher par clic de racine)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les listeners non déclarés sont des attrs de fallthrough ; sur les enfants multi-root ils héritent vers les racines (même réserve que les autres fallthrough).",
+    "docUrl": "https://vuejs.org/guide/components/events.html",
+    "topics": [
+      "emits",
+      "components"
+    ]
+  },
+  {
+    "id": 1021,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend ? ``` <Card><template #header><h2>Top</h2></template><p>Body</p></Card> ``` Card : <slot name=\"header\">H</slot><slot>B</slot>",
+    "options": [
+      "Titre Top puis Body",
+      "H puis Body (slot nommé ignoré)",
+      "Body uniquement",
+      "Top uniquement"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le template nommé remplit l'outlet header ; le contenu simple remplit l'outlet par défaut.",
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "topics": [
+      "slots"
+    ]
+  },
+  {
+    "id": 1022,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend sans enfants ? Template enfant\n\n```\n<slot>Empty</slot>\n```",
+    "options": [
+      "Rien",
+      "Fallback Empty",
+      "slot littéral",
+      "Erreur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le contenu de fallback se rend lorsque le parent n'en fournit aucun.",
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "topics": [
+      "slots"
+    ]
+  },
+  {
+    "id": 1023,
+    "type": "practical",
+    "question": "Que reçoit le contenu du parent ? ``` <List v-slot=\"{ item }\">{{ item.label }}</List> ``` List rend <slot :item=\"{label:'One'}\" />",
+    "options": [
+      "Instance de List",
+      "item littéral",
+      "One",
+      "Undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les props du slot scopé arrivent comme argument de slot déstructuré par le parent.",
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "topics": [
+      "slots"
+    ]
+  },
+  {
+    "id": 1024,
+    "type": "practical",
+    "question": "Scénario : label parent=\"P\", label enfant=\"C\", contenu de slot {{ label }}. Rendu dans le slot ?",
+    "options": [
+      "C scope enfant",
+      "Les deux",
+      "Vide",
+      "P scope parent (contenu compilé dans le parent)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le contenu de slot s'évalue dans le scope du parent plus les props de slot, pas les données de l'enfant.",
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "topics": [
+      "slots"
+    ]
+  },
+  {
+    "id": 1025,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend ? L'enfant a deux outlets par défaut\n\n```\n<slot/><slot/>\n```\n\ncontenu parent <b>X</b>",
+    "options": [
+      "X deux fois dupliqué",
+      "X une fois (le second supprimé)",
+      "Vide",
+      "Erreur slot dupliqué"
+    ],
+    "correctIndex": 0,
+    "explanation": "Chaque outlet rend le contenu fourni indépendamment.",
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "topics": [
+      "slots"
+    ]
+  },
+  {
+    "id": 1026,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend ? ``` <Layout><template #footer>Foot</template>Body</Layout> ``` Layout n'a qu'un <slot>Def</slot> par défaut",
+    "options": [
+      "Foot",
+      "Body uniquement (le contenu footer n'a pas d'outlet, donc il n'est pas rendu)",
+      "Fallback Def (slot par défaut vide)",
+      "Erreur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Layout n'a qu'un outlet par défaut, donc le contenu simple Body s'y rend ; le contenu #footer n'a pas d'outlet correspondant et n'est pas rendu.",
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "topics": [
+      "slots"
+    ]
+  },
+  {
+    "id": 1027,
+    "type": "practical",
+    "question": "Quel texte se rend par itération ? ``` <List v-for=\"e in entries\" :key=\"e.id\" v-slot=\"{item}\">{{ item.name }}</List> ``` Slot List par entrée :item=\"e\"",
+    "options": [
+      "Un nom répété",
+      "e.name littéral",
+      "Chaque nom d'entrée dans l'ordre",
+      "Rien"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le parent boucle sur les instances de List ; chaque invocation de slot scopé fournit l'item de cette itération.",
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "topics": [
+      "slots",
+      "v-for"
+    ]
+  },
+  {
+    "id": 1028,
+    "type": "practical",
+    "question": "Scénario : le parent écrit <template v-slot:header> sans le raccourci # autour de <h2>. Slot enfant nommé header. Se rend ?",
+    "options": [
+      "Défaut",
+      "Rien (v-slot:header invalide)",
+      "Deux-points littéral",
+      "h2 d'en-tête"
+    ],
+    "correctIndex": 3,
+    "explanation": "v-slot:header est la forme longue de #header et remplit l'outlet nommé.",
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "topics": [
+      "slots",
+      "templates"
+    ]
+  },
+  {
+    "id": 1029,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend lorsque le parent fournit un contenu par défaut mais que l'enfant a un fallback ?",
+    "options": [
+      "Contenu fourni (fallback supprimé)",
+      "Fallback",
+      "Les deux empilés",
+      "Erreur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le contenu fourni remplace le fallback pour ce slot.",
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "topics": [
+      "slots"
+    ]
+  },
+  {
+    "id": 1030,
+    "type": "practical",
+    "question": "Que fait la liaison de prop de slot sur l'enfant ? ``` <slot :user=\"{ name: 'Ada' }\" /> ``` parent v-slot=\"p\" {{ p.user.name }}",
+    "options": [
+      "p est le composant",
+      "Ada",
+      "user objet littéral",
+      "Undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les liaisons sur l'outlet de slot deviennent des propriétés de l'argument de slot du parent.",
+    "docUrl": "https://vuejs.org/guide/components/slots.html",
+    "topics": [
+      "slots"
+    ]
+  },
+  {
+    "id": 1031,
+    "type": "practical",
+    "question": "Que rend la feuille ? Root provide(\"theme\",\"red\"), Middle (aucun provide) rend Leaf, Leaf inject(\"theme\")",
+    "options": [
+      "undefined",
+      "blue par défaut",
+      "red du fournisseur ancêtre le plus proche",
+      "Erreur manquant"
+    ],
+    "correctIndex": 2,
+    "explanation": "Inject parcourt les ancêtres et trouve le provide racine à travers les intermédiaires.",
+    "docUrl": "https://vuejs.org/guide/components/provide-inject.html",
+    "topics": [
+      "provide-inject"
+    ]
+  },
+  {
+    "id": 1032,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend ? ``` <script setup> import { provide, inject } from \"vue\" provide(\"n\", 7) const v = inject(\"n\", 0) </script> <template><p>{{ v }}</p></template> ``` dans un composant descendant",
+    "options": [
+      "0 par défaut",
+      "Erreur auto-inject",
+      "undefined",
+      "7 fourni"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le descendant trouve le provide ancêtre ; le défaut ne sert que lorsqu'il est absent.",
+    "docUrl": "https://vuejs.org/guide/components/provide-inject.html",
+    "topics": [
+      "provide-inject"
+    ]
+  },
+  {
+    "id": 1033,
+    "type": "practical",
+    "question": "Scénario : le frère A fournit \"x\"=1, le frère B injecte \"x\" défaut 9 (même parent, ni ancêtre). B obtient ?",
+    "options": [
+      "9 par défaut / avertissement undefined (les frères ne peuvent pas injecter)",
+      "1 depuis le frère",
+      "Valeur du parent",
+      "Erreur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le scope de provide concerne uniquement les descendants ; les frères ne sont pas des ancêtres.",
+    "docUrl": "https://vuejs.org/guide/components/provide-inject.html",
+    "topics": [
+      "provide-inject",
+      "components"
+    ]
+  },
+  {
+    "id": 1034,
+    "type": "practical",
+    "question": "Que deviennent les mises à jour de valeurs simples ? Le fournisseur fournit theme=\"dark\" chaîne ; le fournisseur change ensuite sa variable locale mais l'appel provide s'est exécuté une fois avec la chaîne. Que voit le descendant ?",
+    "options": [
+      "Mises à jour vivantes automatiquement",
+      "dark obsolète sauf si la valeur fournie est ref/reactive",
+      "Undefined après le changement",
+      "Erreur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les valeurs fournies simples sont des instantanés ; la réactivité exige de fournir un ref/objet réactif.",
+    "docUrl": "https://vuejs.org/guide/components/provide-inject.html",
+    "topics": [
+      "provide-inject",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 1035,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend après que le descendant incrémente le ref fourni ? Le parent fournit count ref(0), template parent {{count}}, feuille count.value++ au clic puis le parent montre ?",
+    "options": [
+      "0 obsolète",
+      "Erreur readonly",
+      "1 tous deux partagent le même ref",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le ref fourni est un état vivant partagé ; parent et feuille lisent/écrivent le même ref.",
+    "docUrl": "https://vuejs.org/guide/components/provide-inject.html",
+    "topics": [
+      "provide-inject",
+      "ref"
+    ]
+  },
+  {
+    "id": 1036,
+    "type": "practical",
+    "question": "Scénario : un composant fournit une clé puis injecte la même clé dans son propre setup. Résultat ?",
+    "options": [
+      "Sa propre valeur fournie",
+      "Erreur toujours",
+      "Valeur DOM",
+      "Échec/avertissement (inject cherche chez les ancêtres, pas chez soi)"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'auto-provide enregistre pour les descendants ; son propre inject cherche vers le haut.",
+    "docUrl": "https://vuejs.org/guide/components/provide-inject.html",
+    "topics": [
+      "provide-inject"
+    ]
+  },
+  {
+    "id": 1037,
+    "type": "practical",
+    "question": "Que la feuille injecte-t-elle lorsque le milieu fait de l'ombre ? Root theme red, Middle provide theme blue, Leaf inject",
+    "options": [
+      "blue fournisseur le plus proche",
+      "red racine gagne",
+      "undefined",
+      "Les deux fusionnés"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le fournisseur ancêtre le plus proche gagne/fait de l'ombre aux plus lointains.",
+    "docUrl": "https://vuejs.org/guide/components/provide-inject.html",
+    "topics": [
+      "provide-inject"
+    ]
+  },
+  {
+    "id": 1038,
+    "type": "practical",
+    "question": "Que journalise inject(\"missing\",\"fb\") ? Descendant sans fournisseur pour missing",
+    "options": [
+      "undefined",
+      "fb depuis l'argument par défaut",
+      "Erreur",
+      "Clé chaîne missing"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le deuxième argument sert lorsqu'aucun ancêtre ne fournit la clé.",
+    "docUrl": "https://vuejs.org/guide/components/provide-inject.html",
+    "topics": [
+      "provide-inject"
+    ]
+  },
+  {
+    "id": 1039,
+    "type": "practical",
+    "question": "Scénario : le fournisseur passe readonly(state). Le descendant tente state.n=2. Dev + valeur ?",
+    "options": [
+      "Les écritures réussissent",
+      "Le parent plante",
+      "Avertissement bloqué, valeur inchangée via la vue readonly",
+      "Inject retourne le brut"
+    ],
+    "correctIndex": 2,
+    "explanation": "La vue fournie readonly bloque les écritures avec un avertissement dev tandis que les lectures restent vivantes.",
+    "docUrl": "https://vuejs.org/guide/components/provide-inject.html",
+    "topics": [
+      "provide-inject",
+      "readonly"
+    ]
+  },
+  {
+    "id": 1040,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend via une clé Symbol ? Fournisseur provide(SYM, \"lib\"), descendant inject(SYM) dans le template",
+    "options": [
+      "undefined sauf si chaîne",
+      "Erreur symboles non autorisés",
+      "[object Symbol]",
+      "lib (même référence de Symbol)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les clés d'identité Symbol correspondent par référence, évitant les collisions.",
+    "docUrl": "https://vuejs.org/guide/components/provide-inject.html",
+    "topics": [
+      "provide-inject"
+    ]
+  },
+  {
+    "id": 1041,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend après inc() ? ``` <script setup> import { ref } from \"vue\" function useCounter(){ const n = ref(10); return { n, inc: () => n.value++ } } const { n, inc } = useCounter() </script> <template><button @click=\"inc\">{{ n }}</button></template> ```",
+    "options": [
+      "11",
+      "10",
+      "n littéral",
+      "Erreur ref déstructuré"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le ref retourné reste vivant dans le template (déballé automatiquement) et inc mute .value.",
+    "docUrl": "https://vuejs.org/guide/reusability/composables.html",
+    "topics": [
+      "composables"
+    ]
+  },
+  {
+    "id": 1042,
+    "type": "practical",
+    "question": "Scénario : A et B appellent chacun useCounter() créant leur propre ref. A incrémente une fois. B rend ?",
+    "options": [
+      "Incrémenté partagé",
+      "Inchangé son propre initial (état par appel)",
+      "Erreur deux appels",
+      "B reflète A"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les refs créés dans le corps du composable sont par appelant sauf s'ils sont partagés au niveau module.",
+    "docUrl": "https://vuejs.org/guide/reusability/composables.html",
+    "topics": [
+      "composables"
+    ]
+  },
+  {
+    "id": 1043,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend ? Un composable retourne ref(5) directement :\n\n```\nconst n = useCount();\n```\n\ntemplate {{ n }}",
+    "options": [
+      "undefined",
+      "Objet Ref",
+      "5",
+      "useCount littéral"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les refs de template de premier niveau se déballent automatiquement, affichant 5.",
+    "docUrl": "https://vuejs.org/guide/reusability/composables.html",
+    "topics": [
+      "composables",
+      "ref"
+    ]
+  },
+  {
+    "id": 1044,
+    "type": "practical",
+    "question": "Scénario : useDouble(source) avec toValue(source)*2, source est un getter () => base.value, base 3 puis 4. Doubled rendu ?",
+    "options": [
+      "6 figé",
+      "3",
+      "Erreur getter non pris en charge",
+      "8 après changement de base (getter normalisé de façon réactive)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les composables MaybeRefOrGetter lisent via toValue dans un computed, restant réactifs aux sources getter.",
+    "docUrl": "https://vuejs.org/guide/reusability/composables.html",
+    "topics": [
+      "composables",
+      "computed"
+    ]
+  },
+  {
+    "id": 1045,
+    "type": "practical",
+    "question": "Scénario : useMouse enregistre un listener dans onMounted et ne le retire pas. Démontage/remontage répété du composant. Conséquence ?",
+    "options": [
+      "Des listeners fuités s'accumulent (cleanup manquant)",
+      "Vue les retire automatiquement",
+      "Les listeners deviennent des props",
+      "Erreur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un cleanup symétrique onUnmounted est requis ; omettre le retrait fuite des handlers.",
+    "docUrl": "https://vuejs.org/guide/reusability/composables.html",
+    "topics": [
+      "composables",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 1046,
+    "type": "practical",
+    "question": "Scénario : un ref sharedCount au scope module dans le fichier du composable ; deux composants appellent useShared(). L'un incrémente. L'autre rend ?",
+    "options": [
+      "Inchangé",
+      "Valeur partagée incrémentée",
+      "Erreur ref module",
+      "Les deux se réinitialisent"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un état créé hors de la fonction au scope module est un singleton partagé entre appelants.",
+    "docUrl": "https://vuejs.org/guide/reusability/composables.html",
+    "topics": [
+      "composables"
+    ]
+  },
+  {
+    "id": 1047,
+    "type": "practical",
+    "question": "Que se passe-t-il si useFeature() (appelant onMounted/inject) est invoqué dans un handler de clic plutôt que dans setup ?",
+    "options": [
+      "Fonctionne normalement",
+      "S'enregistre sur la racine",
+      "Les hooks/inject échouent à se lier (aucune instance active), avertissement/rien",
+      "Devient global"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les composables liés à une instance doivent être appelés de façon synchrone pendant setup.",
+    "docUrl": "https://vuejs.org/guide/reusability/composables.html",
+    "topics": [
+      "composables",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 1048,
+    "type": "practical",
+    "question": "Que montre le template de l'appelant ? Le composable retourne { doubled } computed depuis un ref count 2, incrémenté à 3. doubled ?",
+    "options": [
+      "4 obsolète",
+      "Erreur computed dans un objet",
+      "3",
+      "6"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le computed retourné reste réactif chez l'appelant et recalcule depuis count=3.",
+    "docUrl": "https://vuejs.org/guide/reusability/composables.html",
+    "topics": [
+      "composables",
+      "computed"
+    ]
+  },
+  {
+    "id": 1049,
+    "type": "practical",
+    "question": "Scénario : un composable déstructure un objet d'options passé comme instantané simple {limit:1} ; la limite du parent passe à 5 mais le composable a utilisé l'instantané. Comportement ?",
+    "options": [
+      "1 obsolète (exige ref/getter toValue pour des options réactives)",
+      "Mises à jour vivantes",
+      "Erreur",
+      "Prop parent automatique"
+    ],
+    "correctIndex": 0,
+    "explanation": "Des options instantané simples se figent ; des options réactives exigent une normalisation ref/getter.",
+    "docUrl": "https://vuejs.org/guide/reusability/composables.html",
+    "topics": [
+      "composables",
+      "watchers"
+    ]
+  },
+  {
+    "id": 1050,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend ? ``` <script setup> import { ref } from \"vue\" function useTotal(initial){ const total = ref(initial); return total } const t = useTotal(9) </script> <template><p>{{ t }}</p></template> ```",
+    "options": [
+      "total littéral",
+      "9",
+      "[object Object]",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le ref retourné se déballe dans le template vers 9.",
+    "docUrl": "https://vuejs.org/guide/reusability/composables.html",
+    "topics": [
+      "composables",
+      "ref"
+    ]
+  },
+  {
+    "id": 1051,
+    "type": "practical",
+    "question": "Que le parent rend-il après une écriture de modèle enfant ? ``` <script setup> const model = defineModel() function bump(){ model.value++ } </script> ``` Parent <Child v-model=\"count\"/> count=1, clic bump une fois",
+    "options": [
+      "1",
+      "model littéral",
+      "2 (aller-retour update:modelValue)",
+      "Erreur écriture defineModel"
+    ],
+    "correctIndex": 2,
+    "explanation": "Écrire le ref de modèle émet update:modelValue et le parent assigne count=2.",
+    "docUrl": "https://vuejs.org/guide/components/v-model.html",
+    "topics": [
+      "v-model"
+    ]
+  },
+  {
+    "id": 1052,
+    "type": "practical",
+    "question": "Quel texte subsiste après la frappe de \" hi \" (espaces) dans <input v-model.trim=\"text\"> ?",
+    "options": [
+      "\" hi \" avec espaces",
+      "Erreur trim non pris en charge",
+      "Vide",
+      "\"hi\" rogné à la synchronisation"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le modificateur trim retire les espaces environnants de la valeur liée.",
+    "docUrl": "https://vuejs.org/guide/components/v-model.html",
+    "topics": [
+      "v-model",
+      "forms"
+    ]
+  },
+  {
+    "id": 1053,
+    "type": "practical",
+    "question": "Quand le texte se met-il à jour avec v-model.lazy après la frappe de \"a\" (pas encore de blur/change) ?",
+    "options": [
+      "Uniquement à l'événement change (blur/enter)",
+      "Immédiatement à l'input",
+      "Jamais",
+      "Au clic uniquement"
+    ],
+    "correctIndex": 0,
+    "explanation": "lazy fait passer la synchronisation à l'événement change.",
+    "docUrl": "https://vuejs.org/guide/components/v-model.html",
+    "topics": [
+      "v-model",
+      "forms"
+    ]
+  },
+  {
+    "id": 1054,
+    "type": "practical",
+    "question": "Que contient la case à cocher cochée ? ``` <input type=\"checkbox\" v-model=\"agree\" true-value=\"yes\" false-value=\"no\"> ``` agree initialement \"no\"",
+    "options": [
+      "true booléen",
+      "\"yes\" chaîne lorsque coché",
+      "\"on\"",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "La true-value personnalisée remplace le stockage booléen par défaut lorsque coché.",
+    "docUrl": "https://vuejs.org/guide/components/v-model.html",
+    "topics": [
+      "v-model",
+      "forms"
+    ]
+  },
+  {
+    "id": 1055,
+    "type": "practical",
+    "question": "Que contient picked ? Radios valeur a/b, v-model picked ref \"b\", radio b coché dans le template. Picked rendu ?",
+    "options": [
+      "\"a\"",
+      "true",
+      "\"b\"",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le modèle est égal à la valeur b du bouton radio coché.",
+    "docUrl": "https://vuejs.org/guide/components/v-model.html",
+    "topics": [
+      "v-model",
+      "forms"
+    ]
+  },
+  {
+    "id": 1056,
+    "type": "practical",
+    "question": "Quelle valeur après la frappe de 12px dans un input texte v-model.number ?",
+    "options": [
+      "\"12px\"",
+      "Erreur",
+      "NaN",
+      "12 nombre (parseFloat)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le modificateur number applique parseFloat, donnant 12 depuis 12px.",
+    "docUrl": "https://vuejs.org/guide/components/v-model.html",
+    "topics": [
+      "v-model",
+      "forms"
+    ]
+  },
+  {
+    "id": 1057,
+    "type": "practical",
+    "question": "Scénario :\n\n```\n<Child v-model:title=\"page\"/>\n```\n\navec defineModel(\"title\") dans l'enfant ; l'enfant définit title=\"New\". Page du parent ?",
+    "options": [
+      "New via update:title",
+      "Inchangée",
+      "Old plus New concaténés",
+      "Erreur modèle nommé"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les modèles nommés émettent update:<name> vers la variable liée du parent.",
+    "docUrl": "https://vuejs.org/guide/components/v-model.html",
+    "topics": [
+      "v-model"
+    ]
+  },
+  {
+    "id": 1058,
+    "type": "practical",
+    "question": "Que contient un select multiple après avoir coché A et C ? picked=[] cases à cocher valeur A/B/C v-model picked",
+    "options": [
+      "\"AC\" chaîne",
+      "Tableau [\"A\",\"C\"]",
+      "true",
+      "Dernier C unique"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les cases à cocher liées à un tableau collectent les valeurs cochées dans l'ordre d'application.",
+    "docUrl": "https://vuejs.org/guide/components/v-model.html",
+    "topics": [
+      "v-model",
+      "forms"
+    ]
+  },
+  {
+    "id": 1059,
+    "type": "practical",
+    "question": "Scénario : l'enfant utilise le pattern manuel prop modelValue + emit update:modelValue à l'input. Parent v-model=\"name\". Taper \"x\" rend name ?",
+    "options": [
+      " undefined",
+      "DOM uniquement",
+      "\"x\" après assignation d'emit",
+      "Erreur pattern manuel"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le contrat manuel reflète defineModel : l'emit déclenche l'assignation du parent.",
+    "docUrl": "https://vuejs.org/guide/components/v-model.html",
+    "topics": [
+      "v-model",
+      "emits"
+    ]
+  },
+  {
+    "id": 1060,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend ? ``` <input v-model=\"text\"> <p>{{ text }}</p> ``` text ref \"hi\", l'utilisateur tape \"yo\" en remplaçant le contenu",
+    "options": [
+      "hi obsolète",
+      "hi yo",
+      "Vide",
+      "yo (synchro à l'événement input)"
+    ],
+    "correctIndex": 3,
+    "explanation": "v-model par défaut synchronise à l'input, le paragraphe re-rend yo.",
+    "docUrl": "https://vuejs.org/guide/components/v-model.html",
+    "topics": [
+      "v-model",
+      "forms"
+    ]
+  },
+  {
+    "id": 1061,
+    "type": "practical",
+    "question": "Qu'est-ce qui est dans le DOM ? ``` <script setup> const show = ref(false) </script> <template><p v-if=\"show\">A</p><p v-else>B</p></template> ```",
+    "options": [
+      "B uniquement (A retiré)",
+      "A uniquement",
+      "A et B tous deux",
+      "Aucun des deux"
+    ],
+    "correctIndex": 0,
+    "explanation": "La branche v-if fausse est absente ; la branche else rend B.",
+    "docUrl": "https://vuejs.org/guide/essentials/conditional.html",
+    "topics": [
+      "v-if"
+    ]
+  },
+  {
+    "id": 1062,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend pour day=\"Sat\" ? ``` <p v-if=\"day === 'Weekday'\">Work</p><p v-else-if=\"day === 'Sat'\">Rest</p><p v-else>?</p> ```",
+    "options": [
+      "Work",
+      "Rest (la deuxième branche correspond)",
+      "?",
+      "Erreur comparaison de chaînes dans v-if"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'égalité de chaînes dans la branche else-if sélectionne Rest lorsque day vaut Sat.",
+    "docUrl": "https://vuejs.org/guide/essentials/conditional.html",
+    "topics": [
+      "v-if"
+    ]
+  },
+  {
+    "id": 1063,
+    "type": "practical",
+    "question": "Scénario : un input dans une branche v-if tapé \"x\", la branche bascule off/on avec la même balise sans key. Valeur de l'input au retour ?",
+    "options": [
+      "x préservé",
+      "x déplacé vers else",
+      "Vide/réinitialisé (élément recréé)",
+      "Erreur"
+    ],
+    "correctIndex": 2,
+    "explanation": "v-if détruit le DOM à false ; la recréation est un élément neuf sans l'état tapé (distinction de key mise à part).",
+    "docUrl": "https://vuejs.org/guide/essentials/conditional.html",
+    "topics": [
+      "v-if"
+    ]
+  },
+  {
+    "id": 1064,
+    "type": "practical",
+    "question": "Quel style s'applique ? ``` <script setup> const ok=false </script> <template><p v-show=\"ok\">x</p></template> ```",
+    "options": [
+      "Retiré du DOM",
+      "Erreur v-show false",
+      "Classe visibility hidden uniquement",
+      "Style inline display:none, élément présent"
+    ],
+    "correctIndex": 3,
+    "explanation": "v-show conserve l'élément et définit display:none lorsque false.",
+    "docUrl": "https://vuejs.org/guide/essentials/conditional.html",
+    "topics": [
+      "v-if"
+    ]
+  },
+  {
+    "id": 1065,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend lorsque ok=true ? ``` <template v-if=\"ok\"><span>A</span><span>B</span></template> ```",
+    "options": [
+      "Spans A et B, aucun nœud wrapper",
+      "Rien wrapper",
+      "A uniquement",
+      "template littéral"
+    ],
+    "correctIndex": 0,
+    "explanation": "v-if sur template regroupe les enfants sous une condition sans wrapper DOM.",
+    "docUrl": "https://vuejs.org/guide/essentials/conditional.html",
+    "topics": [
+      "v-if"
+    ]
+  },
+  {
+    "id": 1066,
+    "type": "practical",
+    "question": "Scénario : deux inputs de même balise en if/else avec des keys différentes, le premier tapé \"x\", basculement de branche. Valeur du second input ?",
+    "options": [
+      "x réutilisé",
+      "Vide (key différente force la recréation)",
+      "x plus avertissement",
+      "Modèle partagé"
+    ],
+    "correctIndex": 1,
+    "explanation": "Une key changée empêche la réutilisation de l'élément entre branches.",
+    "docUrl": "https://vuejs.org/guide/essentials/conditional.html",
+    "topics": [
+      "v-if"
+    ]
+  },
+  {
+    "id": 1067,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend pour score exactement 70 ? ``` <p v-if=\"score >= 90\">Gold</p><p v-else-if=\"score >= 70\">Silver</p><p v-else>None</p> ```",
+    "options": [
+      "Gold",
+      "None",
+      "Silver (70 satisfait >= 70 dans la branche else-if)",
+      "Toutes les branches"
+    ],
+    "correctIndex": 2,
+    "explanation": "90 échoue, puis 70 >= 70 passe, donc la branche else-if Silver se rend.",
+    "docUrl": "https://vuejs.org/guide/essentials/conditional.html",
+    "topics": [
+      "v-if"
+    ]
+  },
+  {
+    "id": 1068,
+    "type": "practical",
+    "question": "Qu'est-ce qui est retiré ? ``` <p v-if=\"ok\">A</p><p v-show=\"ok\">B</p> ``` ok=false",
+    "options": [
+      "Les deux ont display none",
+      "Aucun des deux",
+      "A masqué, B absent",
+      "A absent du DOM, B présent masqué"
+    ],
+    "correctIndex": 3,
+    "explanation": "v-if retire ; v-show masque avec un style.",
+    "docUrl": "https://vuejs.org/guide/essentials/conditional.html",
+    "topics": [
+      "v-if"
+    ]
+  },
+  {
+    "id": 1069,
+    "type": "practical",
+    "question": "Scénario : un ref show bascule un composant off/on ; le compteur local enfant était à 3 avant off. Après on (sans KeepAlive), compteur ?",
+    "options": [
+      "Compteur initial (instance neuve)",
+      "3 préservé",
+      "Erreur",
+      "Le compteur du parent se synchronise"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le démontage v-if détruit l'état d'instance ; la recréation initialise à neuf.",
+    "docUrl": "https://vuejs.org/guide/essentials/conditional.html",
+    "topics": [
+      "v-if",
+      "components"
+    ]
+  },
+  {
+    "id": 1070,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend pour count=0 ? ``` <p v-if=\"count\">Has</p><p v-else>Zero</p> ```",
+    "options": [
+      "Has (0 chaîne truthy)",
+      "Zero (0 falsy)",
+      "Les deux",
+      "Erreur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vérité JS : 0 est falsy, la branche else se rend.",
+    "docUrl": "https://vuejs.org/guide/essentials/conditional.html",
+    "topics": [
+      "v-if"
+    ]
+  },
+  {
+    "id": 1071,
+    "type": "practical",
+    "question": "Quel texte se rend ? ``` <template><span v-for=\"ch in 'abc'\" :key=\"ch\">{{ ch }}.</span></template> ```",
+    "options": [
+      "abc comme une seule chaîne",
+      "a.b.c. (un span par caractère de la chaîne)",
+      "Erreur : les chaînes ne peuvent pas être itérées",
+      "3 spans avec indices uniquement"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les sources chaîne sont itérables caractère par caractère dans v-for, avec chaque ch lié par itération.",
+    "docUrl": "https://vuejs.org/guide/essentials/list.html",
+    "topics": [
+      "v-for"
+    ]
+  },
+  {
+    "id": 1072,
+    "type": "practical",
+    "question": "Quel texte se rend ? ``` <span v-for=\"n in 3\" :key=\"n\">{{ n }}</span> ```",
+    "options": [
+      "Erreur source nombre",
+      "012",
+      "3 une fois",
+      "123"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un v-for numérique itère 1..3 inclus.",
+    "docUrl": "https://vuejs.org/guide/essentials/list.html",
+    "topics": [
+      "v-for"
+    ]
+  },
+  {
+    "id": 1073,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend ? ``` <span v-for=\"(v,k,i) in {a:1,b:2}\" :key=\"k\">{{ i }}-{{ k }}={{ v }} </span> ```",
+    "options": [
+      "0-a=1 1-b=2",
+      "a=1 b=2 sans indices",
+      "Erreur ordre d'objet",
+      "1-a=1 2-b=2"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les alias d'objet sont valeur, clé, index dans l'ordre d'énumération.",
+    "docUrl": "https://vuejs.org/guide/essentials/list.html",
+    "topics": [
+      "v-for"
+    ]
+  },
+  {
+    "id": 1074,
+    "type": "practical",
+    "question": "Scénario : liste [A,B] avec keys d'id, compteur local de A à 3, liste inversée. Où se trouve le compteur/état ?",
+    "options": [
+      "Reste à la première position",
+      "Se déplace avec A vers la deuxième (identité de key)",
+      "Perdu",
+      "Copié sur les deux"
+    ],
+    "correctIndex": 1,
+    "explanation": "Des keys stables lient l'identité DOM/composant à l'élément de données à travers le réordonnancement.",
+    "docUrl": "https://vuejs.org/guide/essentials/list.html",
+    "topics": [
+      "v-for"
+    ]
+  },
+  {
+    "id": 1075,
+    "type": "practical",
+    "question": "Scénario : même réordonnancement mais key=index. Compteur de A à 3 en position0, liste inversée. Le compteur apparaît ?",
+    "options": [
+      "Avec A à sa nouvelle position",
+      "Réinitialisé",
+      "En position0 sur B (réutilisation positionnelle)",
+      "Erreur"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les keys d'index réutilisent par emplacement, donc l'état colle à la position et non à l'élément.",
+    "docUrl": "https://vuejs.org/guide/essentials/list.html",
+    "topics": [
+      "v-for"
+    ]
+  },
+  {
+    "id": 1076,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend ? ``` <script setup> const nums=[3,1,2] </script> <template><span v-for=\"n in [...nums].sort((a,b)=>a-b)\" :key=\"n\">{{ n }}</span></template> ```",
+    "options": [
+      "312 original",
+      "21 3",
+      "Erreur sort dans le template",
+      "123 copie triée"
+    ],
+    "correctIndex": 3,
+    "explanation": "Trier une copie spread dans l'expression rend en ordre croissant sans muter la source.",
+    "docUrl": "https://vuejs.org/guide/essentials/list.html",
+    "topics": [
+      "v-for"
+    ]
+  },
+  {
+    "id": 1077,
+    "type": "practical",
+    "question": "Quel texte après un reverse réactif ? ``` <script setup> import {ref} from \"vue\" const items=ref([\"a\",\"b\"]) items.value.reverse() </script> <template><span v-for=\"i in items\" :key=\"i\">{{ i }}</span></template> ```",
+    "options": [
+      "ba",
+      "ab",
+      "Erreur reverse",
+      "Vide"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le reverse d'un tableau réactif notifie et les lignes se rendent dans le nouvel ordre avec des keys stables.",
+    "docUrl": "https://vuejs.org/guide/essentials/list.html",
+    "topics": [
+      "v-for",
+      "reactive"
+    ]
+  },
+  {
+    "id": 1078,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend pour un v-for sur tableau vide avec le texte environnant \"Done\" ?",
+    "options": [
+      "Done plus une ligne vide",
+      "Done uniquement, zéro ligne",
+      "Erreur vide",
+      "Done répété"
+    ],
+    "correctIndex": 1,
+    "explanation": "Une source vide itère zéro fois.",
+    "docUrl": "https://vuejs.org/guide/essentials/list.html",
+    "topics": [
+      "v-for"
+    ]
+  },
+  {
+    "id": 1079,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend ? ``` <template v-for=\"i in [1,2]\" :key=\"i\"><b>{{ i }}</b><i>x</i></template> ```",
+    "options": [
+      "Une paire b/i",
+      "Erreur template v-for",
+      "Deux paires : 1x et 2x, sans wrapper",
+      "Uniquement les éléments i"
+    ],
+    "correctIndex": 2,
+    "explanation": "v-for sur template répète les enfants du fragment par élément.",
+    "docUrl": "https://vuejs.org/guide/essentials/list.html",
+    "topics": [
+      "v-for"
+    ]
+  },
+  {
+    "id": 1080,
+    "type": "practical",
+    "question": "Scénario :\n\n```\n<li v-for=\"u in users\" v-if=\"u.active\">\n```\n\nfiltrage voulu. Résultat de préséance Vue3 avertissement/comportement ?",
+    "options": [
+      "Fonctionne comme filtrage par élément",
+      "Uniquement le premier utilisateur",
+      "Les actifs toujours affichés",
+      "v-if évalué avant le scope d'alias v-for : u undefined/erreur — utilisez un wrapper template ou un filtre computed"
+    ],
+    "correctIndex": 3,
+    "explanation": "La préséance supérieure de v-if dans Vue3 casse le filtrage sur le même élément dépendant d'un alias.",
+    "docUrl": "https://vuejs.org/guide/essentials/list.html",
+    "topics": [
+      "v-for",
+      "v-if"
+    ]
+  },
+  {
+    "id": 1081,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend après avoir pressé Entrée dans l'input, puis \"a\" ? ``` <script setup> import { ref } from \"vue\" const saved = ref(0) </script> <template><input @keyup.enter=\"saved++\"><p>{{ saved }}</p></template> ```",
+    "options": [
+      "1 (Entrée uniquement incrémente ; \"a\" est filtré)",
+      "2 (chaque keyup s'exécute)",
+      "0 (modificateur enter invalide)",
+      "Erreur sur keyup"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le modificateur de touche .enter filtre les événements keyup vers Entrée uniquement, donc la frappe \"a\" n'incrémente pas.",
+    "docUrl": "https://vuejs.org/guide/essentials/event-handling.html",
+    "topics": [
+      "event-handling"
+    ]
+  },
+  {
+    "id": 1082,
+    "type": "practical",
+    "question": "Scénario : div extérieure @click handler et bouton intérieur @click.stop. Clic sur le bouton : handler extérieur ?",
+    "options": [
+      "S'exécute aussi",
+      "Ne s'exécute pas (stopPropagation)",
+      "S'exécute deux fois",
+      "Erreur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le modificateur stop empêche le bullage vers le handler extérieur.",
+    "docUrl": "https://vuejs.org/guide/essentials/event-handling.html",
+    "topics": [
+      "event-handling"
+    ]
+  },
+  {
+    "id": 1083,
+    "type": "practical",
+    "question": "Que reçoit le handler comme premier argument avec @click=\"save\" (référence de méthode) ?",
+    "options": [
+      "Aucun argument",
+      "Composant",
+      "Objet Event natif",
+      "Props de slot"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les handlers par référence de méthode reçoivent l'événement.",
+    "docUrl": "https://vuejs.org/guide/essentials/event-handling.html",
+    "topics": [
+      "event-handling"
+    ]
+  },
+  {
+    "id": 1084,
+    "type": "practical",
+    "question": "Quelle valeur @click=\"save(item.id)\" transmet-il ?",
+    "options": [
+      "Événement uniquement",
+      "Fonction save",
+      "Rien",
+      "item.id évalué ; événement disponible comme $event si transmis"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les appels inline évaluent des arguments explicites dans le scope.",
+    "docUrl": "https://vuejs.org/guide/essentials/event-handling.html",
+    "topics": [
+      "event-handling"
+    ]
+  },
+  {
+    "id": 1085,
+    "type": "practical",
+    "question": "Scénario : div @click.self=\"n++\", clic sur un span intérieur (pas la div elle-même). n ?",
+    "options": [
+      "Inchangé (self exige que la cible soit l'élément lui-même)",
+      "Incrémente",
+      "Incrémente deux fois",
+      "Erreur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le modificateur self ignore les événements bullés dont la cible est un descendant.",
+    "docUrl": "https://vuejs.org/guide/essentials/event-handling.html",
+    "topics": [
+      "event-handling"
+    ]
+  },
+  {
+    "id": 1086,
+    "type": "practical",
+    "question": "Que se passe-t-il en pressant Entrée seule versus Ctrl+Entrée avec @keydown.enter.exact=\"save\" ?",
+    "options": [
+      "Les deux sauvegardent",
+      "Entrée seule sauvegarde ; Ctrl+Entrée non (.exact interdit une touche système supplémentaire)",
+      "Ctrl uniquement",
+      "Aucun des deux"
+    ],
+    "correctIndex": 1,
+    "explanation": "exact exige l'ensemble exact de modificateurs, donc Ctrl+Entrée manque le handler Entrée simple.",
+    "docUrl": "https://vuejs.org/guide/essentials/event-handling.html",
+    "topics": [
+      "event-handling"
+    ]
+  },
+  {
+    "id": 1087,
+    "type": "practical",
+    "question": "Que se passe-t-il à la soumission de formulaire avec @submit.prevent=\"send\" ?",
+    "options": [
+      "Page recharge puis send",
+      "Send bloqué",
+      "Par défaut empêché, send s'exécute sans navigation",
+      "Validation uniquement"
+    ],
+    "correctIndex": 2,
+    "explanation": "prevent appelle preventDefault avant/avec le handler.",
+    "docUrl": "https://vuejs.org/guide/essentials/event-handling.html",
+    "topics": [
+      "event-handling",
+      "forms"
+    ]
+  },
+  {
+    "id": 1088,
+    "type": "practical",
+    "question": "Scénario : @click=\"() => n++\" flèche inline, deux clics. n rendu ?",
+    "options": [
+      "0",
+      "Erreur handler flèche",
+      "Objet événement",
+      "2"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le handler flèche inline s'exécute à chaque clic.",
+    "docUrl": "https://vuejs.org/guide/essentials/event-handling.html",
+    "topics": [
+      "event-handling"
+    ]
+  },
+  {
+    "id": 1089,
+    "type": "practical",
+    "question": "Que fait @[evt]=\"handler\" avec evt=\"focus\" ?",
+    "options": [
+      "Écoute l'événement focus nommé par evt",
+      "Événement dynamique invalide",
+      "Lie la classe focus",
+      "Crée un slot"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les arguments dynamiques de v-on s'évaluent en un nom d'événement.",
+    "docUrl": "https://vuejs.org/guide/essentials/event-handling.html",
+    "topics": [
+      "event-handling",
+      "directives"
+    ]
+  },
+  {
+    "id": 1090,
+    "type": "practical",
+    "question": "Scénario : listener capture sur div extérieure @click.capture versus ordre du handler bubble intérieur lors d'un clic intérieur ?",
+    "options": [
+      "Intérieur d'abord",
+      "Capture extérieure d'abord (descendant avant le bubble cible)",
+      "Simultanés",
+      "Erreur capture non prise en charge"
+    ],
+    "correctIndex": 1,
+    "explanation": "La phase de capture s'exécute d'ancêtre en descendant avant les handlers de la cible.",
+    "docUrl": "https://vuejs.org/guide/essentials/event-handling.html",
+    "topics": [
+      "event-handling"
+    ]
+  },
+  {
+    "id": 1091,
+    "type": "practical",
+    "question": "Quelle classe se rend ? ``` <script setup> const active=true const error=false </script> <template><div :class=\"{active, error}\">x</div></template> ```",
+    "options": [
+      "active error",
+      "error uniquement",
+      "active uniquement",
+      "Vide"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les clés d'objet aux valeurs truthy sont incluses ; error falsy est exclue.",
+    "docUrl": "https://vuejs.org/guide/essentials/class-and-style.html",
+    "topics": [
+      "class-style-binding"
+    ]
+  },
+  {
+    "id": 1092,
+    "type": "practical",
+    "question": "Quel style inline se rend ? ``` <script setup> const a = { color: \"red\" } const b = { background: \"yellow\" } </script> <template><div :style=\"[a, b]\">x</div></template> ```",
+    "options": [
+      "color:red uniquement",
+      "background:yellow uniquement",
+      "Les deux styles écrasés à vide",
+      "color:red et background:yellow (les clés non conflictuelles fusionnent)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les tableaux de styles fusionnent tous les objets ; seules les propriétés conflictuelles sont écrasées par les entrées ultérieures, des clés distinctes des deux objets s'appliquent.",
+    "docUrl": "https://vuejs.org/guide/essentials/class-and-style.html",
+    "topics": [
+      "class-style-binding"
+    ]
+  },
+  {
+    "id": 1093,
+    "type": "practical",
+    "question": "Quelles classes ? ``` <div class=\"base\" :class=\"['extra', {on:true, off:false}]\">x</div> ```",
+    "options": [
+      "base extra on (statique fusionné)",
+      "extra uniquement",
+      "base on off",
+      "off uniquement"
+    ],
+    "correctIndex": 0,
+    "explanation": "La classe statique fusionne avec les entrées dynamiques tableau/objet ; off falsy est exclue.",
+    "docUrl": "https://vuejs.org/guide/essentials/class-and-style.html",
+    "topics": [
+      "class-style-binding"
+    ]
+  },
+  {
+    "id": 1094,
+    "type": "practical",
+    "question": "Quel style ? ``` <script setup> const size=12 </script> <template><div :style=\"{fontSize: size + 'px'}\">x</div></template> ```",
+    "options": [
+      "font-size:12 (unité manquante invalide)",
+      "font-size:12px",
+      "size littéral",
+      "classe size"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'expression concatène px, lié comme style font-size.",
+    "docUrl": "https://vuejs.org/guide/essentials/class-and-style.html",
+    "topics": [
+      "class-style-binding"
+    ]
+  },
+  {
+    "id": 1095,
+    "type": "practical",
+    "question": "Quel style pour une taille numérique sans px ? ``` <div :style=\"{width: 10}\">x</div> ```",
+    "options": [
+      "width:10 sans unité invalide abandonné",
+      "width:\"10\" texte littéral",
+      "width:10px ajouté automatiquement pour une propriété dimensionnelle",
+      "Erreur"
+    ],
+    "correctIndex": 2,
+    "explanation": "Vue ajoute px aux valeurs numériques des propriétés dimensionnelles.",
+    "docUrl": "https://vuejs.org/guide/essentials/class-and-style.html",
+    "topics": [
+      "class-style-binding"
+    ]
+  },
+  {
+    "id": 1096,
+    "type": "practical",
+    "question": "Scénario : isActive bascule true->false sur\n\n```\n:class=\"{active:isActive}\".\n```\n\nClasse après ?",
+    "options": [
+      "active colle",
+      "Erreur",
+      "class=\"false\"",
+      "active retirée au patch"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les liaisons dynamiques de classes se diffent à chaque rendu et retirent les clés falsy.",
+    "docUrl": "https://vuejs.org/guide/essentials/class-and-style.html",
+    "topics": [
+      "class-style-binding"
+    ]
+  },
+  {
+    "id": 1097,
+    "type": "practical",
+    "question": "Quelle variable CSS style ? ``` <div :style=\"{'--theme': color}\">x</div> ``` color=\"red\"",
+    "options": [
+      "--theme:red défini",
+      "Propriété personnalisée invalide",
+      "classe --theme",
+      "Ignorée"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les clés avec tirets sont transmises comme propriétés personnalisées CSS.",
+    "docUrl": "https://vuejs.org/guide/essentials/class-and-style.html",
+    "topics": [
+      "class-style-binding"
+    ]
+  },
+  {
+    "id": 1098,
+    "type": "practical",
+    "question": "Quelle couleur ? ``` <div :style=\"{color: warn ? 'red' : 'black'}\">x</div> ``` warn=false",
+    "options": [
+      "red",
+      "black",
+      "warn littéral",
+      "Undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'expression ternaire sélectionne la valeur liée black.",
+    "docUrl": "https://vuejs.org/guide/essentials/class-and-style.html",
+    "topics": [
+      "class-style-binding"
+    ]
+  },
+  {
+    "id": 1099,
+    "type": "practical",
+    "question": "Quelles classes avec un tableau imbriqué ? ``` <div :class=\"[[ 'a', {b:true}], 'c']\">x</div> ```",
+    "options": [
+      "a uniquement",
+      "c uniquement",
+      "a b c",
+      "Erreur imbriqué"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les tableaux de classes imbriqués s'aplatissent récursivement avec les clés d'objet truthy.",
+    "docUrl": "https://vuejs.org/guide/essentials/class-and-style.html",
+    "topics": [
+      "class-style-binding"
+    ]
+  },
+  {
+    "id": 1100,
+    "type": "practical",
+    "question": "Style statique color:red plus\n\n```\n:style=\"{color:'blue'}\"\n```\n\nfusionne vers ?",
+    "options": [
+      "red (le statique gagne)",
+      "Aucun style",
+      "Les deux invalides",
+      "blue (le dynamique écrase la propriété)"
+    ],
+    "correctIndex": 3,
+    "explanation": "La liaison dynamique de style écrase les propriétés inline statiques correspondantes tout en fusionnant les autres.",
+    "docUrl": "https://vuejs.org/guide/essentials/class-and-style.html",
+    "topics": [
+      "class-style-binding"
+    ]
+  },
+  {
+    "id": 1101,
+    "type": "practical",
+    "question": "Après la frappe de \"x\", le paragraphe montre ? ``` <script setup> import {ref} from \"vue\" const text=ref(\"\") </script> <template><input v-model=\"text\"><p>{{ text }}</p></template> ```",
+    "options": [
+      "x (synchro input)",
+      "Vide",
+      "text littéral",
+      "Erreur"
+    ],
+    "correctIndex": 0,
+    "explanation": "La synchro par défaut à l'événement input met à jour modèle et paragraphe.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "forms"
+    ]
+  },
+  {
+    "id": 1102,
+    "type": "practical",
+    "question": "Avec les cases A et C cochées (valeurs A,B,C v-model picked=[]), picked contient ?",
+    "options": [
+      "\"A\" dernier uniquement",
+      "[\"A\",\"C\"] tableau",
+      "true",
+      "{A:true,C:true}"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le modèle tableau de cases à cocher collecte les valeurs cochées.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "forms"
+    ]
+  },
+  {
+    "id": 1103,
+    "type": "practical",
+    "question": "Que vaut typeof n après la frappe de 5 dans un input v-model.number (n ref 0) ? Template {{ typeof n }}",
+    "options": [
+      "string",
+      "undefined",
+      "number",
+      "object"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le modificateur number analyse la saisie numérique en un nombre.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "forms"
+    ]
+  },
+  {
+    "id": 1104,
+    "type": "practical",
+    "question": "Que contient initialement un select multiple ? picked ref [\"b\"], options valeurs a/b/c",
+    "options": [
+      "Undefined",
+      "Toutes les options",
+      "\"b\" chaîne",
+      "[\"b\"] avec b sélectionné"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le modèle d'un select multiple est un tableau correspondant aux valeurs d'options sélectionnées.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "forms"
+    ]
+  },
+  {
+    "id": 1105,
+    "type": "practical",
+    "question": "Que le textarea affiche-t-il ? bio ref \"from model\", texte interne du textarea \"inner\" avec v-model bio",
+    "options": [
+      "from model (le modèle gagne)",
+      "inner",
+      "Les deux concaténés",
+      "Vide"
+    ],
+    "correctIndex": 0,
+    "explanation": "v-model est propriétaire de la valeur du textarea ; le texte interne est ignoré.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "forms"
+    ]
+  },
+  {
+    "id": 1106,
+    "type": "practical",
+    "question": "Scénario : option :value=\"{id:2}\" objets, picked ref le deuxième objet. L'option sélectionnée montre son libellé ; type de picked ?",
+    "options": [
+      "Chaîne \"2\"",
+      "Objet {id:2} identité",
+      "Index 1",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": ":value lié préserve l'identité d'objet pour l'appariement du modèle.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "forms"
+    ]
+  },
+  {
+    "id": 1107,
+    "type": "practical",
+    "question": "Scénario : un template tente\n\n```\n<input type=\"file\" v-model=\"pickedFile\">\n```\n\npour lier le fichier choisi. Pourquoi est-ce la mauvaise approche dans Vue ?",
+    "options": [
+      "v-model sur les inputs fichier fonctionne et stocke le File",
+      "Les navigateurs refusent des valeurs fichier définies par script ; gérez l'événement change et gardez vous-même le File/FormData",
+      "Il faut .number",
+      "vue-router bloque les fichiers"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les valeurs d'inputs fichier ne peuvent pas être définies programmatiquement pour des raisons de sécurité, donc la doc Vue utilise un handler change lisant event.target.files dans FormData au lieu de v-model.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "forms"
+    ]
+  },
+  {
+    "id": 1108,
+    "type": "practical",
+    "question": "Scénario : une seule case à cocher v-model agree (pas de tableau), cochée. agree ?",
+    "options": [
+      "[\"on\"] tableau",
+      "undefined",
+      "\"checked\" chaîne",
+      "true booléen par défaut"
+    ],
+    "correctIndex": 3,
+    "explanation": "Une seule case à cocher vaut par défaut true/false booléens.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "forms"
+    ]
+  },
+  {
+    "id": 1109,
+    "type": "practical",
+    "question": "Que se passe-t-il à la frappe dans un input v-model.lazy avant blur/change ?",
+    "options": [
+      "Modèle inchangé jusqu'à l'événement change",
+      "Le modèle se met à jour à chaque frappe",
+      "Le modèle se vide",
+      "Erreur"
+    ],
+    "correctIndex": 0,
+    "explanation": "lazy diffère la synchronisation au change.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "forms"
+    ]
+  },
+  {
+    "id": 1110,
+    "type": "practical",
+    "question": "Groupe radio picked ref null, l'utilisateur clique le radio valeur \"b\". picked ?",
+    "options": [
+      "null",
+      "\"b\"",
+      "true",
+      "Index 1"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sélectionner un radio stocke sa valeur dans le modèle.",
+    "docUrl": "https://vuejs.org/guide/essentials/forms.html",
+    "topics": [
+      "forms"
+    ]
+  },
+  {
+    "id": 1111,
+    "type": "practical",
+    "question": "Où le nœud DOM est-il inséré ? ``` <Teleport to=\"body\"><p>Moved</p></Teleport> ```",
+    "options": [
+      "Sur place uniquement",
+      "Dans la balise Teleport dans le DOM",
+      "Ajouté/déplacé vers la cible body",
+      "Supprimé"
+    ],
+    "correctIndex": 2,
+    "explanation": "Teleport place physiquement les enfants à la cible tandis que le parent logique reste.",
+    "docUrl": "https://vuejs.org/guide/built-ins/teleport.html",
+    "topics": [
+      "teleport"
+    ]
+  },
+  {
+    "id": 1112,
+    "type": "practical",
+    "question": "Où le span apparaît-il lorsque disabled=true ? ``` <div><Teleport to=\"body\" disabled><span>Here</span></Teleport></div> ```",
+    "options": [
+      "body",
+      "Head",
+      "Nulle part",
+      "Dans la div sur place"
+    ],
+    "correctIndex": 3,
+    "explanation": "disabled rend les enfants à l'emplacement d'origine.",
+    "docUrl": "https://vuejs.org/guide/built-ins/teleport.html",
+    "topics": [
+      "teleport"
+    ]
+  },
+  {
+    "id": 1113,
+    "type": "practical",
+    "question": "Scénario : un handler @click du parent logique enveloppe un Teleport vers body contenant un bouton. Clic sur le bouton téléporté : handler du parent logique ?",
+    "options": [
+      "Déclenché (bullage logique préservé)",
+      "Non déclenché (arbre physique)",
+      "Déclenché deux fois",
+      "Erreur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Teleport préserve la propagation logique des événements vers les ancêtres.",
+    "docUrl": "https://vuejs.org/guide/built-ins/teleport.html",
+    "topics": [
+      "teleport",
+      "event-handling"
+    ]
+  },
+  {
+    "id": 1114,
+    "type": "practical",
+    "question": "Deux Teleports vers body dans l'ordre First puis Second. Ordre en fin de body ?",
+    "options": [
+      "Second puis First",
+      "First puis Second ajoutés dans l'ordre",
+      "Entrelacés aléatoirement",
+      "Uniquement le dernier"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les fragments s'ajoutent à la cible dans l'ordre du template/montage.",
+    "docUrl": "https://vuejs.org/guide/built-ins/teleport.html",
+    "topics": [
+      "teleport"
+    ]
+  },
+  {
+    "id": 1115,
+    "type": "practical",
+    "question": "Scénario : Teleport disabled bascule true->false pour un composant compteur à 3. Compteur après déplacement ?",
+    "options": [
+      "Réinitialisé 0",
+      "Dupliqué",
+      "Préservé 3 (même instance déplacée)",
+      "Erreur"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le basculement de placement déplace le même sous-arbre sans remontage.",
+    "docUrl": "https://vuejs.org/guide/built-ins/teleport.html",
+    "topics": [
+      "teleport"
+    ]
+  },
+  {
+    "id": 1116,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend lorsque le ref open est false à l'intérieur de Teleport ? ``` <Teleport to=\"body\"><p v-if=\"open\">Modal</p></Teleport> ```",
+    "options": [
+      "Modal dans body",
+      "Erreur",
+      "Modal sur place masqué",
+      "Rien de téléporté (v-if intérieur contrôle)"
+    ],
+    "correctIndex": 3,
+    "explanation": "v-if à l'intérieur de Teleport gouverne le rendu de l'enfant comme d'habitude.",
+    "docUrl": "https://vuejs.org/guide/built-ins/teleport.html",
+    "topics": [
+      "teleport",
+      "v-if"
+    ]
+  },
+  {
+    "id": 1117,
+    "type": "practical",
+    "question": "Scénario : Teleport to=\"#missing\" sans tel élément et sans defer. Comportement en dev ?",
+    "options": [
+      "Avertissement cible introuvée, contenu possiblement mal placé",
+      "Silencieux sur place",
+      "Crée une div #missing",
+      "Lève setup toujours"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les cibles manquantes avertissent car le placement ne peut pas se résoudre.",
+    "docUrl": "https://vuejs.org/guide/built-ins/teleport.html",
+    "topics": [
+      "teleport"
+    ]
+  },
+  {
+    "id": 1118,
+    "type": "practical",
+    "question": "Scénario : le contenu téléporté lit un provide d'un ancêtre logique et injecte theme dark. Se rend ?",
+    "options": [
+      "undefined contexte physique body",
+      "dark via inject logique",
+      "Erreur teleport casse inject",
+      "body theme"
+    ],
+    "correctIndex": 1,
+    "explanation": "La hiérarchie logique (inject) n'est pas affectée par la relocalisation physique.",
+    "docUrl": "https://vuejs.org/guide/built-ins/teleport.html",
+    "topics": [
+      "teleport",
+      "provide-inject"
+    ]
+  },
+  {
+    "id": 1119,
+    "type": "practical",
+    "question": "Quelle mise à jour se produit ? Paragraphe téléporté {{ msg }}, le ref msg change a->b pendant qu'il est dans body",
+    "options": [
+      "a figé",
+      "Dupliqué sur place",
+      "b (même sous-arbre réactif)",
+      "Erreur"
+    ],
+    "correctIndex": 2,
+    "explanation": "Teleport ne fait pas d'instantané ; la réactivité continue à la cible.",
+    "docUrl": "https://vuejs.org/guide/built-ins/teleport.html",
+    "topics": [
+      "teleport",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 1120,
+    "type": "practical",
+    "question": "Avec defer sur un Teleport vers un conteneur rendu plus tard dans le même montage, placement ?",
+    "options": [
+      "Échoue définitivement",
+      "Désactivé",
+      "Se rend dans head",
+      "Résolu après le montage vers la cible"
+    ],
+    "correctIndex": 3,
+    "explanation": "defer attend la fin du montage principal avant de résoudre la cible.",
+    "docUrl": "https://vuejs.org/guide/built-ins/teleport.html",
+    "topics": [
+      "teleport"
+    ]
+  },
+  {
+    "id": 1121,
+    "type": "practical",
+    "question": "Que s'affiche pendant qu'Async est en attente ? ``` <Suspense><template #default><Async/></template><template #fallback><p>Loading</p></template></Suspense> ```",
+    "options": [
+      "Fallback Loading",
+      "Async partiel",
+      "Blanc",
+      "Erreur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Une frontière en attente affiche le slot fallback.",
+    "docUrl": "https://vuejs.org/guide/built-ins/suspense.html",
+    "topics": [
+      "suspense"
+    ]
+  },
+  {
+    "id": 1122,
+    "type": "practical",
+    "question": "Scénario : Async se résout avec\n\n```\n<p>Ready</p>.\n```\n\nAprès résolution, Suspense montre ?",
+    "options": [
+      "Loading",
+      "Contenu Ready par défaut",
+      "Les deux empilés",
+      "Blanc"
+    ],
+    "correctIndex": 1,
+    "explanation": "Une frontière résolue échange fallback contre le slot par défaut.",
+    "docUrl": "https://vuejs.org/guide/built-ins/suspense.html",
+    "topics": [
+      "suspense"
+    ]
+  },
+  {
+    "id": 1123,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend sans dépendances async ? ``` <Suspense><template #default><p>{{x}}</p></template><template #fallback>Load</template></Suspense> ``` x=1",
+    "options": [
+      "Load",
+      "Erreur",
+      "1 immédiatement",
+      "x littéral"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un contenu synchrone satisfait la frontière sans phase d'attente.",
+    "docUrl": "https://vuejs.org/guide/built-ins/suspense.html",
+    "topics": [
+      "suspense"
+    ]
+  },
+  {
+    "id": 1124,
+    "type": "practical",
+    "question": "Scénario : extérieur résolu, enfant async d'un Suspense intérieur en attente dans le défaut extérieur. Visible ?",
+    "options": [
+      "Contenu intérieur partiel",
+      "Tout le fallback extérieur",
+      "Blanc",
+      "Contenu extérieur plus fallback intérieur à l'emplacement intérieur"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les frontières imbriquées sont en attente indépendamment à leur emplacement.",
+    "docUrl": "https://vuejs.org/guide/built-ins/suspense.html",
+    "topics": [
+      "suspense"
+    ]
+  },
+  {
+    "id": 1125,
+    "type": "practical",
+    "question": "Scénario : un enfant async setup() rejette, errorCaptured ancêtre journalise caught. Fallback montré ?",
+    "options": [
+      "Erreur propagée à errorCaptured (fallback est pour l'attente, pas l'échec)",
+      "Fallback indéfiniment sans erreur",
+      "Ready vide",
+      "Boucle de réessai"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un rejet est une erreur, pas une attente ; la gestion d'erreurs prend le relais.",
+    "docUrl": "https://vuejs.org/guide/built-ins/suspense.html",
+    "topics": [
+      "suspense",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 1126,
+    "type": "practical",
+    "question": "Que s'affiche pendant le chargement defineAsyncComponent sans setup await d'un ancêtre Suspense ?",
+    "options": [
+      "Fallback automatiquement",
+      "Dépend de la gestion loader/loadingComponent/delay du composant asynchrone lui-même",
+      "Erreur toujours",
+      "Blanc uniquement"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les composants asynchrones ont leurs propres options loading/delay/error distinctes de l'attente Suspense.",
+    "docUrl": "https://vuejs.org/guide/built-ins/suspense.html",
+    "topics": [
+      "suspense",
+      "components"
+    ]
+  },
+  {
+    "id": 1127,
+    "type": "practical",
+    "question": "Scénario : la key change la racine du sous-arbre par défaut de Suspense vers un nouveau composant asynchrone après résolution. Frontière ?",
+    "options": [
+      "Conserve l'ancien contenu pour toujours",
+      "Plante",
+      "Revient au fallback pendant que le nouveau est en attente",
+      "Montre les deux"
+    ],
+    "correctIndex": 2,
+    "explanation": "Une nouvelle dépendance en attente re-suspend la frontière.",
+    "docUrl": "https://vuejs.org/guide/built-ins/suspense.html",
+    "topics": [
+      "suspense"
+    ]
+  },
+  {
+    "id": 1128,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend pendant qu'un seul de deux frères asynchrones dans le même slot par défaut est en attente, l'autre résolu ?",
+    "options": [
+      "Frère résolu seul",
+      "Erreur",
+      "Les deux partiels",
+      "Fallback de frontière jusqu'à ce que les deux soient prêts (frontière atomique)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Une frontière affiche le fallback jusqu'à ce que tout son sous-arbre par défaut se résolve.",
+    "docUrl": "https://vuejs.org/guide/built-ins/suspense.html",
+    "topics": [
+      "suspense"
+    ]
+  },
+  {
+    "id": 1129,
+    "type": "practical",
+    "question": "Scénario : le slot fallback lui-même contient un async setup sans Suspense imbriqué. Résultat ?",
+    "options": [
+      "Suspend/erreur improprement la frontière — exige son propre Suspense",
+      "Fonctionne comme fallback en attente",
+      "Se rend statique",
+      "Teleport"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un contenu asynchrone dans le fallback exige sa propre frontière pour être en attente indépendamment.",
+    "docUrl": "https://vuejs.org/guide/built-ins/suspense.html",
+    "topics": [
+      "suspense"
+    ]
+  },
+  {
+    "id": 1130,
+    "type": "practical",
+    "question": "Scénario SSR : une section Suspense lente, le reste rapide avec streaming. Premier flush de la réponse ?",
+    "options": [
+      "Rien jusqu'au plus lent",
+      "Sections rapides diffusées, frontière lente plus tard",
+      "Erreur exige renderToString",
+      "Uniquement fallback toute la page"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le SSR en streaming envoie progressivement les frontières prêtes.",
+    "docUrl": "https://vuejs.org/guide/built-ins/suspense.html",
+    "topics": [
+      "suspense",
+      "ssr"
+    ]
+  },
+  {
+    "id": 1131,
+    "type": "practical",
+    "question": "Scénario : une vue KeepAlive Alpha compteur incrémenté à 5, bascule vers Beta, retour à Alpha. Compteur Alpha ?",
+    "options": [
+      "Réinitialisé 0",
+      "Erreur",
+      "Préservé 5 (instance mise en cache)",
+      "Compteur Beta"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'instance/état Alpha désactivé est parqué et restauré.",
+    "docUrl": "https://vuejs.org/guide/built-ins/keep-alive.html",
+    "topics": [
+      "keep-alive"
+    ]
+  },
+  {
+    "id": 1132,
+    "type": "practical",
+    "question": "Que se journalise-t-il lorsqu'un enfant mis en cache est masqué par un basculement v-if off ? Hooks onDeactivated/onUnmounted présents.",
+    "options": [
+      "unmounted",
+      "Rien",
+      "mounted",
+      "deactivated (pas unmounted)"
+    ],
+    "correctIndex": 3,
+    "explanation": "KeepAlive désactive plutôt que de démonter les enfants mis en cache.",
+    "docUrl": "https://vuejs.org/guide/built-ins/keep-alive.html",
+    "topics": [
+      "keep-alive",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 1133,
+    "type": "practical",
+    "question": "Avec include=\"Alpha\", Beta basculé away/back : texte local de Beta ?",
+    "options": [
+      "Réinitialisé (Beta non mis en cache, démonté)",
+      "Préservé comme Alpha",
+      "Erreur include",
+      "Téléporté"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les composants non appariés ne sont pas mis en cache et perdent leur état.",
+    "docUrl": "https://vuejs.org/guide/built-ins/keep-alive.html",
+    "topics": [
+      "keep-alive"
+    ]
+  },
+  {
+    "id": 1134,
+    "type": "practical",
+    "question": "Avec max=1, A visité puis B (évince A), retour à A. État de A ?",
+    "options": [
+      "Préservé",
+      "Réinitialisé neuf (A évincé LRU)",
+      "Erreur max",
+      "État B partagé"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un cache dépassant max évince l'entrée la moins récente A.",
+    "docUrl": "https://vuejs.org/guide/built-ins/keep-alive.html",
+    "topics": [
+      "keep-alive"
+    ]
+  },
+  {
+    "id": 1135,
+    "type": "practical",
+    "question": "Ordre des hooks à la première apparition pour un enfant KeepAlive journalisant mounted+activated ?",
+    "options": [
+      "activated uniquement",
+      "activated puis mounted",
+      "mounted puis activated",
+      "Aucun des deux"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un enfant neuf mis en cache se monte puis s'active ; les retours activent uniquement.",
+    "docUrl": "https://vuejs.org/guide/built-ins/keep-alive.html",
+    "topics": [
+      "keep-alive",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 1136,
+    "type": "practical",
+    "question": "Scénario : une page mise en cache onActivated re-récupère la liste. Retour après 1h, mounted ne s'exécute pas mais activated oui. Effet ?",
+    "options": [
+      "Obsolète pour toujours",
+      "Remonte quand même",
+      "Erreur",
+      "La logique de rafraîchissement dans activated s'exécute"
+    ],
+    "correctIndex": 3,
+    "explanation": "Activated est le point de rafraîchissement pour les vues mises en cache.",
+    "docUrl": "https://vuejs.org/guide/built-ins/keep-alive.html",
+    "topics": [
+      "keep-alive",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 1137,
+    "type": "practical",
+    "question": "Que met en cache ? ``` <KeepAlive include=\"Alpha\"><component :is=\"view\"/></KeepAlive> ``` view Beta nom Beta",
+    "options": [
+      "Beta démonté normalement (non inclus)",
+      "Beta mis en cache",
+      "Les deux",
+      "Erreur dynamique"
+    ],
+    "correctIndex": 0,
+    "explanation": "Include correspond au nom du composant Beta qui n'est pas dans la liste.",
+    "docUrl": "https://vuejs.org/guide/built-ins/keep-alive.html",
+    "topics": [
+      "keep-alive",
+      "components"
+    ]
+  },
+  {
+    "id": 1138,
+    "type": "practical",
+    "question": "Scénario : même type de composant, paramètre de route id change 1->2 avec key=route.fullPath dans un routeur KeepAlive. Instances ?",
+    "options": [
+      "Une réutilisée",
+      "Des entrées de cache séparées par key",
+      "Erreur key fullPath",
+      "Aucun paramètre de cache"
+    ],
+    "correctIndex": 1,
+    "explanation": "La key distingue l'identité de cache pour les variantes de paramètres.",
+    "docUrl": "https://vuejs.org/guide/built-ins/keep-alive.html",
+    "topics": [
+      "keep-alive",
+      "vue-router"
+    ]
+  },
+  {
+    "id": 1139,
+    "type": "practical",
+    "question": "Que se passe-t-il au basculement de vue Alpha->Beta sans KeepAlive versus avec (état) ?",
+    "options": [
+      "Même préservation les deux",
+      "Avec détruit plus vite",
+      "Sans : Alpha détruit ; avec : désactivé préservé",
+      "Erreur"
+    ],
+    "correctIndex": 2,
+    "explanation": "KeepAlive change le démontage en désactivation pour les enfants inclus.",
+    "docUrl": "https://vuejs.org/guide/built-ins/keep-alive.html",
+    "topics": [
+      "keep-alive"
+    ]
+  },
+  {
+    "id": 1140,
+    "type": "practical",
+    "question": "Scénario : exclude=\"Temp\" enfant nommé Temp dans KeepAlive. État au départ/retour ?",
+    "options": [
+      "Préservé",
+      "Mis en cache dans body",
+      "Erreur",
+      "Réinitialisé (exclu)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Exclude empêche la mise en cache quels que soient les défauts include.",
+    "docUrl": "https://vuejs.org/guide/built-ins/keep-alive.html",
+    "topics": [
+      "keep-alive"
+    ]
+  },
+  {
+    "id": 1141,
+    "type": "practical",
+    "question": "Lorsque show passe false->true avec une Transition sans nom, quelles classes au début de l'entrée ? (classes CSS de transition)",
+    "options": [
+      "v-enter-active + v-enter-from",
+      "v-leave-active",
+      "fade-enter",
+      "v-enter-to uniquement"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'entrée commence avec les classes from+active, puis to remplace from.",
+    "docUrl": "https://vuejs.org/guide/built-ins/transition.html",
+    "topics": [
+      "transitions"
+    ]
+  },
+  {
+    "id": 1142,
+    "type": "practical",
+    "question": "Pendant toute la durée de leave, quelle classe reste appliquée ?",
+    "options": [
+      "v-enter-from",
+      "v-leave-active",
+      "v-enter-active",
+      "appear"
+    ],
+    "correctIndex": 1,
+    "explanation": "leave-active porte le timing pendant toute la phase de sortie.",
+    "docUrl": "https://vuejs.org/guide/built-ins/transition.html",
+    "topics": [
+      "transitions"
+    ]
+  },
+  {
+    "id": 1143,
+    "type": "practical",
+    "question": "Avec mode=\"out-in\" échangeant A->B via v-if, ordre d'animation ?",
+    "options": [
+      "B entre puis A sort",
+      "Les deux simultanément",
+      "A sort complètement, puis B entre",
+      "Aucun leave"
+    ],
+    "correctIndex": 2,
+    "explanation": "out-in sérialise leave avant enter.",
+    "docUrl": "https://vuejs.org/guide/built-ins/transition.html",
+    "topics": [
+      "transitions"
+    ]
+  },
+  {
+    "id": 1144,
+    "type": "practical",
+    "question": "Avec mode=\"in-out\", ordre à l'échange ?",
+    "options": [
+      "A sort puis B",
+      "Erreur in-out invalide",
+      "Les deux entrent",
+      "B entre pendant que A est encore présent, puis A sort (chevauchement)"
+    ],
+    "correctIndex": 3,
+    "explanation": "in-out commence la nouvelle entrée avant la fin de l'ancienne sortie.",
+    "docUrl": "https://vuejs.org/guide/built-ins/transition.html",
+    "topics": [
+      "transitions"
+    ]
+  },
+  {
+    "id": 1145,
+    "type": "practical",
+    "question": "Avec :css=\"false\" le hook leave n'a pas appelé done, l'élément sortant ?",
+    "options": [
+      "Reste jusqu'à l'appel done()",
+      "Retiré immédiatement",
+      "Dupliqué",
+      "Erreur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les transitions JS attendent le callback done pour terminer le séquençage de phase.",
+    "docUrl": "https://vuejs.org/guide/built-ins/transition.html",
+    "topics": [
+      "transitions"
+    ]
+  },
+  {
+    "id": 1146,
+    "type": "practical",
+    "question": "Quelles classes au montage initial avec appear et name=\"fade\" ?",
+    "options": [
+      "Aucune",
+      "fade-enter-from + fade-enter-active au début",
+      "fade-leave",
+      "v-enter uniquement"
+    ],
+    "correctIndex": 1,
+    "explanation": "appear nommé déclenche les classes d'entrée préfixées à la première insertion.",
+    "docUrl": "https://vuejs.org/guide/built-ins/transition.html",
+    "topics": [
+      "transitions"
+    ]
+  },
+  {
+    "id": 1147,
+    "type": "practical",
+    "question": "Réordonnancement TransitionGroup avec keys : quelle classe anime le déplacement ?",
+    "options": [
+      "*-leave-to",
+      "*-enter-active",
+      "*-move",
+      "appearing"
+    ],
+    "correctIndex": 2,
+    "explanation": "La classe move pilote l'animation de position FLIP pour les éléments à keys réordonnés.",
+    "docUrl": "https://vuejs.org/guide/built-ins/transition.html",
+    "topics": [
+      "transitions",
+      "v-for"
+    ]
+  },
+  {
+    "id": 1148,
+    "type": "practical",
+    "question": "Que se passe-t-il lorsque show passe true->false dans une Transition de base ?",
+    "options": [
+      "Disparition instantanée sans classes",
+      "Erreur règle d'enfant unique",
+      "L'élément reste masqué",
+      "Les classes leave s'exécutent puis l'élément est retiré"
+    ],
+    "correctIndex": 3,
+    "explanation": "La phase leave s'anime avant le retrait DOM final.",
+    "docUrl": "https://vuejs.org/guide/built-ins/transition.html",
+    "topics": [
+      "transitions"
+    ]
+  },
+  {
+    "id": 1149,
+    "type": "practical",
+    "question": "Scénario : Transition enveloppe deux éléments frères alternés par v-if (pas un composant racine unique). Résultat ?",
+    "options": [
+      "Transition attend un enfant unique ; un enfant multi-root casse/indéfini — enveloppez dans un composant/élément",
+      "Les deux s'animent parfaitement",
+      "Seul le premier s'anime de façon définie",
+      "Erreur toujours en prod"
+    ],
+    "correctIndex": 0,
+    "explanation": "Transition anime un enfant à la fois ; des racines groupées exigent un composant/élément wrapper.",
+    "docUrl": "https://vuejs.org/guide/built-ins/transition.html",
+    "topics": [
+      "transitions",
+      "components"
+    ]
+  },
+  {
+    "id": 1150,
+    "type": "practical",
+    "question": "Avec name=\"fade\" le CSS d'entrée définit\n\n```\n.fade-enter-active{transition:opacity .3s}.\n```\n\nLes classes appliquées utilisent le préfixe ?",
+    "options": [
+      "v-enter-active",
+      "fade-enter-active",
+      "enter-active",
+      "transition"
+    ],
+    "correctIndex": 1,
+    "explanation": "name namespace les classes générées avec le préfixe fade-.",
+    "docUrl": "https://vuejs.org/guide/built-ins/transition.html",
+    "topics": [
+      "transitions"
+    ]
+  },
+  {
+    "id": 1151,
+    "type": "practical",
+    "question": "Quel style s'applique après le changement de valeur vers \"danger\" ? ``` const vPaint = { updated(el, b) { el.style.color = b.value === \"danger\" ? \"red\" : \"black\" } } <p v-paint=\"level\">x</p> ``` level démarre \"safe\", puis défini à \"danger\"",
+    "options": [
+      "Aucun résultat de directive (updated journalise uniquement)",
+      "Le texte reste par défaut pour toujours",
+      "La couleur du paragraphe devient red lorsque updated voit danger",
+      "Erreur : updated ne peut pas définir de styles"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le hook updated réévalue binding.value aux mises à jour de l'hôte et peint red pour danger, black sinon.",
+    "docUrl": "https://vuejs.org/guide/reusability/custom-directives.html",
+    "topics": [
+      "custom-directives"
+    ]
+  },
+  {
+    "id": 1152,
+    "type": "practical",
+    "question": "Que se journalise-t-il ? ``` <script setup> const kind = \"background\" const vColor = { mounted(el, b) { console.log(b.arg) } } </script> <template><p v-color:[kind]>x</p></template> ```",
+    "options": [
+      "\"[kind]\" littéral",
+      "background (argument dynamique évalué depuis kind)",
+      "x",
+      "undefined"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les arguments de directive entre crochets sont des expressions dynamiques, donc [kind] s'évalue à \"background\" comme binding.arg.",
+    "docUrl": "https://vuejs.org/guide/reusability/custom-directives.html",
+    "topics": [
+      "custom-directives"
+    ]
+  },
+  {
+    "id": 1153,
+    "type": "practical",
+    "question": "Après n 0->1, que journalise la directive updated ? ``` const vLog={updated:(el,b)=>console.log(b.value)} const n=ref(0) <p v-log=\"n\">{{n}}</p> ``` clic incrémente",
+    "options": [
+      "1 à la mise à jour",
+      "Rien (updated pas pour l'hôte)",
+      "0 uniquement au montage",
+      "Erreur nom de hook updated"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le hook updated voit la nouvelle valeur de binding après la mise à jour de l'hôte.",
+    "docUrl": "https://vuejs.org/guide/reusability/custom-directives.html",
+    "topics": [
+      "custom-directives"
+    ]
+  },
+  {
+    "id": 1154,
+    "type": "practical",
+    "question": "Que se passe-t-il ? ``` const vMark = { beforeMount(el) { el.dataset.prepped = \"yes\" } } <p v-mark>text</p> ```",
+    "options": [
+      "Erreur : beforeMount n'est pas un hook de directive",
+      "Le flag dataset est défini avant l'insertion de l'élément dans son parent",
+      "Rien jusqu'à updated",
+      "L'élément est retiré"
+    ],
+    "correctIndex": 1,
+    "explanation": "beforeMount est un hook de directive valide qui s'exécute avant l'insertion, donc des écritures DOM préparatoires comme des flags dataset se produisent avant le montage.",
+    "docUrl": "https://vuejs.org/guide/reusability/custom-directives.html",
+    "topics": [
+      "custom-directives",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 1155,
+    "type": "practical",
+    "question": "Que vaut String(binding.modifiers.right) pour <p v-mark.right> ? Directive mounted le journalise",
+    "options": [
+      "\"right\"",
+      "\"false\"",
+      "\"true\"",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les modificateurs après le point sont des flags booléens sur binding.modifiers.",
+    "docUrl": "https://vuejs.org/guide/reusability/custom-directives.html",
+    "topics": [
+      "custom-directives"
+    ]
+  },
+  {
+    "id": 1156,
+    "type": "practical",
+    "question": "Directive fonction simple\n\n```\nconst vLog=(el,b)=>console.log(\"u\"+b.value);\n```\n\nn change 0->1 mise à jour de l'hôte. Journalise ?",
+    "options": [
+      "Uniquement le montage",
+      "Rien",
+      "Uniquement le démontage",
+      "Invocations montage et mise à jour"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le raccourci fonction s'exécute à mounted et updated.",
+    "docUrl": "https://vuejs.org/guide/reusability/custom-directives.html",
+    "topics": [
+      "custom-directives"
+    ]
+  },
+  {
+    "id": 1157,
+    "type": "practical",
+    "question": "Scénario : une directive ajoute un listener window dans mounted, le retire dans beforeUnmount. Hôte retiré : listener ?",
+    "options": [
+      "Retiré dans le hook beforeUnmount",
+      "Fuite",
+      "S'exécute pour toujours",
+      "Erreur"
+    ],
+    "correctIndex": 0,
+    "explanation": "beforeUnmount est le point de démontage d'une directive.",
+    "docUrl": "https://vuejs.org/guide/reusability/custom-directives.html",
+    "topics": [
+      "custom-directives",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 1158,
+    "type": "practical",
+    "question": "Que vaut binding.oldValue au premier journal mounted pour v-log=\"5\" ?",
+    "options": [
+      "5",
+      "undefined",
+      "0",
+      "Élément"
+    ],
+    "correctIndex": 1,
+    "explanation": "Aucune valeur précédente n'existe au montage initial.",
+    "docUrl": "https://vuejs.org/guide/reusability/custom-directives.html",
+    "topics": [
+      "custom-directives"
+    ]
+  },
+  {
+    "id": 1159,
+    "type": "practical",
+    "question": "Scénario :\n\n```\napp.directive(\"hide\", {mounted(el){el.style.display=\"none\"}}),\n```\n\ntemplate <p v-hide>x</p>. Se rend ?",
+    "options": [
+      "x visible",
+      "Erreur directive globale",
+      "p masqué (directive appliquée)",
+      "Slot"
+    ],
+    "correctIndex": 2,
+    "explanation": "La définition de directive globale s'exécute pour toute utilisation v-hide.",
+    "docUrl": "https://vuejs.org/guide/reusability/custom-directives.html",
+    "topics": [
+      "custom-directives"
+    ]
+  },
+  {
+    "id": 1160,
+    "type": "practical",
+    "question": "Que se journalise-t-il ? ``` const vTag={mounted:(el)=>console.log(el.tagName)} <input v-tag> ```",
+    "options": [
+      "undefined",
+      "input minuscules",
+      "div",
+      "INPUT"
+    ],
+    "correctIndex": 3,
+    "explanation": "el.tagName est en majuscules pour les éléments HTML ; la directive reçoit l'élément réel.",
+    "docUrl": "https://vuejs.org/guide/reusability/custom-directives.html",
+    "topics": [
+      "custom-directives"
+    ]
+  },
+  {
+    "id": 1161,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend ? ``` <script> const mixin={data:()=>({count:1,x:1})} export default { mixins:[mixin], data:()=>({count:2}), template:\"{{count}}-{{x}}\" } </script> ```",
+    "options": [
+      "2-1 (le composant gagne count, x du mixin conservé)",
+      "1-1",
+      "2-2",
+      "Erreur de fusion"
+    ],
+    "correctIndex": 0,
+    "explanation": "Data fusionne avec les valeurs du composant écrasant les mêmes clés.",
+    "docUrl": "https://vuejs.org/api/options-composition.html",
+    "topics": [
+      "mixins",
+      "options-api"
+    ]
+  },
+  {
+    "id": 1162,
+    "type": "practical",
+    "question": "Quelle salutation se rend ? Méthode greet mixin \"mixin\", greet composant \"component\", template {{greet()}}",
+    "options": [
+      "mixin",
+      "component (écrasement même clé)",
+      "Les deux concaténés",
+      "Erreur de conflit"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les options de méthodes écrasent par clé contrairement à la composition de cycle de vie.",
+    "docUrl": "https://vuejs.org/api/options-composition.html",
+    "topics": [
+      "mixins"
+    ]
+  },
+  {
+    "id": 1163,
+    "type": "practical",
+    "question": "Ordre de journalisation des hooks ? Le mixin mounted journalise mixin, le composant mounted journalise comp",
+    "options": [
+      "comp uniquement",
+      "comp puis mixin",
+      "mixin puis comp",
+      "Erreur les deux"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les hooks de cycle de vie se composent mixin d'abord.",
+    "docUrl": "https://vuejs.org/api/options-composition.html",
+    "topics": [
+      "mixins",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 1164,
+    "type": "practical",
+    "question": "Deux mixins a x=10 b x=20 + composant sans x. x rendu ?",
+    "options": [
+      "10 premier gagne",
+      "Les deux",
+      "Erreur",
+      "20 le mixin ultérieur gagne"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les mixins ultérieurs écrasent les antérieurs pour la même clé de data pendant la séquence de fusion.",
+    "docUrl": "https://vuejs.org/api/options-composition.html",
+    "topics": [
+      "mixins"
+    ]
+  },
+  {
+    "id": 1165,
+    "type": "practical",
+    "question": "Scénario : la méthode label() du mixin retourne \"from mixin\", aucun écrasement du composant. Template {{label()}} ?",
+    "options": [
+      "from mixin",
+      "Erreur",
+      "undefined",
+      "label littéral"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les méthodes de mixin non conflictuelles sont disponibles sur l'instance.",
+    "docUrl": "https://vuejs.org/api/options-composition.html",
+    "topics": [
+      "mixins"
+    ]
+  },
+  {
+    "id": 1166,
+    "type": "practical",
+    "question": "Le mixin et le composant surveillent tous deux n en journalisant. n change : journalise ?",
+    "options": [
+      "Composant uniquement",
+      "Les deux handlers (watch fusionne en tableau)",
+      "Mixin uniquement",
+      "Erreur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les options watch se composent plutôt que de s'écraser.",
+    "docUrl": "https://vuejs.org/api/options-composition.html",
+    "topics": [
+      "mixins",
+      "watchers"
+    ]
+  },
+  {
+    "id": 1167,
+    "type": "practical",
+    "question": "Scénario :\n\n```\napp.mixin({created(){log}})\n```\n\nglobal. Chaque composant créé journalise ?",
+    "options": [
+      "Racine uniquement",
+      "Aucun Vue3 a retiré",
+      "Chaque instance de composant",
+      "Uniquement les routes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les mixins globaux fusionnent dans tous les composants.",
+    "docUrl": "https://vuejs.org/api/options-composition.html",
+    "topics": [
+      "mixins"
+    ]
+  },
+  {
+    "id": 1168,
+    "type": "practical",
+    "question": "extends base avec data {msg:\"base\"} data composant {extra:1}. Template {{msg}} ?",
+    "options": [
+      "Erreur extends non pris en charge",
+      "extra",
+      "Vide",
+      "base (fusionné)"
+    ],
+    "correctIndex": 3,
+    "explanation": "extends fusionne les options simples sous les options du composant.",
+    "docUrl": "https://vuejs.org/api/options-composition.html",
+    "topics": [
+      "mixins",
+      "options-api"
+    ]
+  },
+  {
+    "id": 1169,
+    "type": "practical",
+    "question": "Scénario : deux composants utilisent la même fabrique de data de mixin count 0. L'instance A incrémente. Count de B ?",
+    "options": [
+      "0 objet fabrique propre",
+      "Incrément partagé",
+      "Erreur",
+      "Les deux se réinitialisent"
+    ],
+    "correctIndex": 0,
+    "explanation": "Une fonction data par instance isole l'état malgré une définition de mixin partagée.",
+    "docUrl": "https://vuejs.org/api/options-composition.html",
+    "topics": [
+      "mixins",
+      "options-api"
+    ]
+  },
+  {
+    "id": 1170,
+    "type": "practical",
+    "question": "Le mixin définit la prop size défaut 1, le composant définit size défaut 9 (aucune valeur parente). Size rendu ?",
+    "options": [
+      "1 mixin",
+      "9 la définition du composant gagne",
+      "Erreur de conflit",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "La déclaration de prop du composant écrase la définition de même clé du mixin.",
+    "docUrl": "https://vuejs.org/api/options-composition.html",
+    "topics": [
+      "mixins",
+      "props"
+    ]
+  },
+  {
+    "id": 1171,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend après le mount inc ? ``` <script> export default { data(){return{n:0}}, methods:{add(){this.n++}}, mounted(){this.add()} } </script> <template>{{n}}</template> ```",
+    "options": [
+      "0",
+      "Erreur this non lié",
+      "1",
+      "n littéral"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les méthodes Options sont liées à l'instance ; mounted appelle add incrémentant la data réactive.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "options-api"
+    ]
+  },
+  {
+    "id": 1172,
+    "type": "practical",
+    "question": "Scénario : const add=this.add extrait dans mounted(méthode objet) puis add() appelé. Fonctionne ?",
+    "options": [
+      "Erreur this undefined",
+      "Se lie au DOM",
+      "Uniquement les méthodes fléchées",
+      "Fonctionne : les méthodes sont auto-liées à l'instance"
+    ],
+    "correctIndex": 3,
+    "explanation": "Vue lie les méthodes pour que des références détachées conservent le this d'instance.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "options-api"
+    ]
+  },
+  {
+    "id": 1173,
+    "type": "practical",
+    "question": "Que se journalise-t-il à la création et au changement ? ``` <script> export default { data(){ return { n: 2 } }, watch: { n: { handler(now, before){ console.log(now, before) }, immediate: true } } } </script> ``` puis n défini à 5",
+    "options": [
+      "2 undefined immédiatement, puis 5 2",
+      "5 2 uniquement",
+      "Rien jusqu'au changement",
+      "Erreur immediate dans l'objet watch"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un watch forme objet avec immediate:true se déclenche à la création avec une précédente undefined, puis aux changements avec des paires new/old.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "options-api",
+      "watchers"
+    ]
+  },
+  {
+    "id": 1174,
+    "type": "practical",
+    "question": "Que se journalise-t-il lorsque n passe 2->5 ?\n\n```\nwatch:{n(now,before){console.log(now,before,this.n)}}\n```",
+    "options": [
+      "2 5 2",
+      "5 2 5",
+      "Rien",
+      "Erreur arguments du handler"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le handler watch Options reçoit new, old et un this lié à l'instance montrant la nouvelle valeur.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "options-api",
+      "watchers"
+    ]
+  },
+  {
+    "id": 1175,
+    "type": "practical",
+    "question": "Scénario : les counts data de deux instances de composants indépendants. A incrémente à 1. B ?",
+    "options": [
+      "1 objet partagé",
+      "Erreur partagé",
+      "0 (fabrique data par instance)",
+      "Les deux parent"
+    ],
+    "correctIndex": 2,
+    "explanation": "La data d'un composant doit être une fonction retournant un objet neuf par instance.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "options-api"
+    ]
+  },
+  {
+    "id": 1176,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend après un clic sur add (n démarre à 1) ? Bouton Options @click=\"add\" {{n}}",
+    "options": [
+      "1",
+      "Erreur méthode introuvable",
+      "add littéral",
+      "2"
+    ],
+    "correctIndex": 3,
+    "explanation": "La référence de méthode incrémente this.n de façon réactive.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "options-api",
+      "event-handling"
+    ]
+  },
+  {
+    "id": 1177,
+    "type": "practical",
+    "question": "Scénario : le code de démontage utilise le nom de hook destroyed() dans Vue3 Options. S'exécute-t-il au démontage ?",
+    "options": [
+      "Non, renommé unmounted ; destroyed n'est pas appelé",
+      "Oui alias",
+      "Uniquement en dev",
+      "Côté serveur uniquement"
+    ],
+    "correctIndex": 0,
+    "explanation": "Vue3 a renommé destroyed en unmounted.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "options-api",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 1178,
+    "type": "practical",
+    "question": "Que se passe-t-il en utilisant l'option filters {{ msg | capitalize }} dans Vue3 ?",
+    "options": [
+      "Fonctionne comme Vue2",
+      "Retiré : les filters ne sont plus pris en charge, utilisez méthode/computed",
+      "Méthode auto",
+      "SSR uniquement"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vue3 a retiré les filters de template ; appelez des fonctions à la place.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "options-api",
+      "templates"
+    ]
+  },
+  {
+    "id": 1179,
+    "type": "practical",
+    "question": "Scénario : $listeners accédé dans Vue3 Options en attendant un objet de listeners du parent. Valeur ?",
+    "options": [
+      "Objet $listeners séparé",
+      "Nœuds DOM",
+      "Undefined/fusionné dans $attrs (les listeners sont des attrs de fallthrough)",
+      "Erreur toujours"
+    ],
+    "correctIndex": 2,
+    "explanation": "Vue3 a fusionné $listeners dans $attrs.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "options-api",
+      "emits"
+    ]
+  },
+  {
+    "id": 1180,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend ? mounted mesure this.$refs.box offsetWidth après que le montage ajoute une classe. Ref DOM disponible ?",
+    "options": [
+      "null dans mounted",
+      "Uniquement updated",
+      "Erreur $refs retiré",
+      "Élément présent dans mounted"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les refs de template se peuplent après le montage initial.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "options-api",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 1181,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend au clic inc ? ``` <script> import { ref } from \"vue\" export default { setup() { const count = ref(10); const inc = () => count.value++; return { count, inc } }, template: '<button @click=\"inc\">{{ count }}</button>' } </script> ```",
+    "options": [
+      "11 (liaisons retournées exposées au template ; ref déballé)",
+      "count objet ref",
+      "Erreur : les liaisons setup exigent .value dans le template",
+      "10 figé"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les liaisons retournées depuis setup sont exposées au template avec déballage des refs de premier niveau, donc inc met à jour le 11 affiché.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "composition-api",
+      "templates"
+    ]
+  },
+  {
+    "id": 1182,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend ? ``` <script> import { h, ref } from \"vue\" export default { setup() { const n = ref(3); return () => h(\"p\", n.value) } } </script> ```",
+    "options": [
+      "Le texte de l'objet ref",
+      "<p>3</p> depuis la fonction de rendu retournée",
+      "setup littéral",
+      "Erreur : setup doit retourner des liaisons"
+    ],
+    "correctIndex": 1,
+    "explanation": "setup() peut retourner directement une fonction de rendu ; elle ferme sur le ref et rend sa valeur courante.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "composition-api"
+    ]
+  },
+  {
+    "id": 1183,
+    "type": "practical",
+    "question": "Ordre de journalisation des hooks ? ``` onBeforeMount log before; onMounted log mounted ``` en script setup",
+    "options": [
+      "mounted before",
+      "Uniquement mounted",
+      "before mounted",
+      "setup uniquement"
+    ],
+    "correctIndex": 2,
+    "explanation": "Before-mount précède mounted dans le cycle de vie.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "composition-api",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 1184,
+    "type": "practical",
+    "question": "Scénario : un setup asynchrone récupère user await ; rendu dans le défaut Suspense. Pendant l'attente, montre ?",
+    "options": [
+      "Erreur user.name",
+      "SSR uniquement",
+      "Vide pour toujours",
+      "Fallback Suspense"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un setup asynchrone suspend vers le fallback du Suspense le plus proche.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "composition-api",
+      "suspense"
+    ]
+  },
+  {
+    "id": 1185,
+    "type": "practical",
+    "question": "Le parent change la prop count 3->8, l'enfant script setup déstructuré\n\n```\nconst {count}=defineProps([\"count\"])\n```\n\nVue3.5 template {{count}}. Se rend ?",
+    "options": [
+      "8 prop déstructurée réactive",
+      "3 figé",
+      "Erreur destructure",
+      "count objet ref"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les props déstructurées Vue3.5 restent réactives aux mises à jour du parent.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "composition-api",
+      "props"
+    ]
+  },
+  {
+    "id": 1186,
+    "type": "practical",
+    "question": "Scénario : setup() retourne un objet de liaisons {count} (non-SFC), le template utilise le ref count. Le template affiche déballé ?",
+    "options": [
+      "Objet Ref",
+      "Valeur nombre",
+      "Erreur liaisons",
+      "count littéral"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les liaisons retournées sont exposées au rendu/template avec déballage des refs.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "composition-api",
+      "ref"
+    ]
+  },
+  {
+    "id": 1187,
+    "type": "practical",
+    "question": "Qu'est-ce que this dans setup() flèche/fonction au scope module ?",
+    "options": [
+      "Proxy d'instance",
+      "Parent",
+      "undefined (pas de this dans setup)",
+      "DOM"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le setup de la Composition API ne dépend pas de this.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "composition-api"
+    ]
+  },
+  {
+    "id": 1188,
+    "type": "practical",
+    "question": "Scénario : setup appelé une fois, des changements de prop déclenchent le rendu mais setup ne se ré-exécute pas. Un ref local créé dans setup persiste ?",
+    "options": [
+      "Réinitialisé à chaque rendu",
+      "Seul computed persiste",
+      "Erreur",
+      "Persiste à travers les mises à jour"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'initialisation setup s'exécute une fois par instance ; les refs persistent.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "composition-api",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 1189,
+    "type": "practical",
+    "question": "Que fait context.emit dans un setup simple(props, ctx) ? Handler @save du parent charge 5 via\n\n```\nctx.emit(\"save\",5)\n```",
+    "options": [
+      "Le parent reçoit 5",
+      "Rien",
+      "Événement DOM",
+      "Erreur ctx"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'emit du contexte setup est l'émetteur d'événements du composant.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "composition-api",
+      "emits"
+    ]
+  },
+  {
+    "id": 1190,
+    "type": "practical",
+    "question": "Scénario : un composable appelé dans setup enregistre onUnmounted cleanup du minuteur. Le démontage nettoie-t-il ?",
+    "options": [
+      "Non, hooks hors setup",
+      "Oui le cleanup s'exécute",
+      "Le minuteur fuit toujours",
+      "Erreur composable"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'enregistrement synchrone dans setup lie le cycle de vie à l'instance.",
+    "docUrl": "https://vuejs.org/guide/introduction.html",
+    "topics": [
+      "composition-api",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 1191,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend ? ``` <script setup> const greet=(name)=>\"Hello \"+name </script> <template>{{ greet(\"Vue\") }}</template> ```",
+    "options": [
+      "Function",
+      "greet littéral",
+      "Hello Vue",
+      "Erreur template setup"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les liaisons de setup de premier niveau sont exposées au template SFC et invocables.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/sfc.html",
+    "topics": [
+      "sfc",
+      "templates"
+    ]
+  },
+  {
+    "id": 1192,
+    "type": "practical",
+    "question": "Quels paragraphes sont rouges ? ``` <template><p>inside</p></template> <style scoped>p{color:red}</style> ``` plus parent <p>outside</p> après le composant",
+    "options": [
+      "Les deux rouges",
+      "Aucun",
+      "Uniquement outside",
+      "Uniquement le p intérieur du composant"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les styles scopés ajoutent un attribut hash ne correspondant qu'aux propres éléments.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/sfc.html",
+    "topics": [
+      "sfc"
+    ]
+  },
+  {
+    "id": 1193,
+    "type": "practical",
+    "question": "Quelle classe l'élément reçoit-il ? ``` <style module>.title{color:red}</style> <template><h1 :class=\"$style.title\">T</h1></template> ```",
+    "options": [
+      "Classe title hashée générée par le module CSS",
+      "title littéral",
+      "Aucune classe",
+      "module title"
+    ],
+    "correctIndex": 0,
+    "explanation": "$style.title se mappe vers le nom de classe scopé généré.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/sfc.html",
+    "topics": [
+      "sfc"
+    ]
+  },
+  {
+    "id": 1194,
+    "type": "practical",
+    "question": "Scénario : un template ref parent accède à l'enfant exposé {n:5} via defineExpose. Le parent lit childRef.value.n ?",
+    "options": [
+      "undefined (clos)",
+      "5 exposé",
+      "Élément DOM",
+      "Erreur defineExpose"
+    ],
+    "correctIndex": 1,
+    "explanation": "defineExpose publie des liaisons sélectionnées vers les refs/proxy du parent.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/sfc.html",
+    "topics": [
+      "sfc",
+      "ref"
+    ]
+  },
+  {
+    "id": 1195,
+    "type": "practical",
+    "question": "Scénario : SFC sans defineExpose, le ref parent vers l'enfant tente childRef.value.secretState. Résultat ?",
+    "options": [
+      "Valeur secrète",
+      "Tout le setup",
+      "undefined (non exposé en script setup)",
+      "DOM"
+    ],
+    "correctIndex": 2,
+    "explanation": "Script setup est clos par défaut ; seul defineExpose franchit la frontière.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/sfc.html",
+    "topics": [
+      "sfc"
+    ]
+  },
+  {
+    "id": 1196,
+    "type": "practical",
+    "question": "Que generic=\"T extends {id:number}\" sur script setup déclare-t-il ?",
+    "options": [
+      "Type CSS",
+      "Nom de slot",
+      "Paramètre de route",
+      "Paramètre de type générique T pour le typage des props/emits du composant"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'attribut generic déclare des variables de type génériques SFC contraintes pour le typage.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/sfc.html",
+    "topics": [
+      "sfc",
+      "composition-api"
+    ]
+  },
+  {
+    "id": 1197,
+    "type": "practical",
+    "question": "Scénario : simple\n\n```\n<style>p{color:red}</style>\n```\n\ndans un SFC enfant, le parent a aussi des éléments p. Couleur des p du parent ?",
+    "options": [
+      "Red globalement (fuite non scopée)",
+      "Non affecté scopé",
+      "Blue",
+      "Erreur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les styles SFC non scopés sont globaux une fois intégrés.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/sfc.html",
+    "topics": [
+      "sfc"
+    ]
+  },
+  {
+    "id": 1198,
+    "type": "practical",
+    "question": "Quelle classe avec un style :slotted(span) dans l'enfant scopé, le parent passe un <span> via slot ?",
+    "options": [
+      "Span parent non stylé",
+      "Stylé via le sélecteur :slotted",
+      "Erreur slotted",
+      "Racine enfant uniquement"
+    ],
+    "correctIndex": 1,
+    "explanation": ":slotted cible les éléments de slot fournis par le parent depuis les styles scopés.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/sfc.html",
+    "topics": [
+      "sfc",
+      "slots"
+    ]
+  },
+  {
+    "id": 1199,
+    "type": "practical",
+    "question": "Scénario : <style lang=\"scss\"> utilisé mais sass non installé dans un projet Vite Vue. Build ?",
+    "options": [
+      "Fonctionne intégré",
+      "Retire le style silencieusement",
+      "Erreur préprocesseur manquant",
+      "Repli runtime"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les préprocesseurs lang sont des dépendances externes, non bundlées.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/sfc.html",
+    "topics": [
+      "sfc",
+      "vite"
+    ]
+  },
+  {
+    "id": 1200,
+    "type": "practical",
+    "question": "SFC a à la fois <script> export default {name:\"Card\"} et une logique <script setup>. Nom Devtools ?",
+    "options": [
+      "undefined",
+      "Erreur deux scripts",
+      "Nom de fichier setup ignoré toujours",
+      "Card depuis le name du script simple"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un script simple coexistant peut fournir options/name pendant que setup contient la composition.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/sfc.html",
+    "topics": [
+      "sfc",
+      "composition-api"
+    ]
+  },
+  {
+    "id": 1201,
+    "type": "practical",
+    "question": "Scénario : useCart() retourne toRefs(state) pour que les templates utilisent les refs { total, count }. Le code définit\n\n```\ntotal.value = 50\n```\n\ndans une action promo. Que contient state.total ?",
+    "options": [
+      "50 (un ref toRefs écrit dans la source réactive)",
+      "0 (les refs sont des instantanés)",
+      "Erreur : impossible d'écrire des refs toRefs",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les refs issus de toRefs sont des liaisons bidirectionnelles vers les propriétés source, donc écrire total.value met à jour state.total et chaque consommateur le lisant.",
+    "docUrl": "https://vuejs.org/api/reactivity-utilities.html",
+    "topics": [
+      "toRefs"
+    ]
+  },
+  {
+    "id": 1202,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend après state.x=5 ? ``` import {reactive,toRefs} const state=reactive({x:1}) const {x}=toRefs(state) <template>{{x}}</template> ```",
+    "options": [
+      "1",
+      "5",
+      "x littéral",
+      "Erreur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le ref reste synchronisé lorsque la propriété source change.",
+    "docUrl": "https://vuejs.org/api/reactivity-utilities.html",
+    "topics": [
+      "toRefs"
+    ]
+  },
+  {
+    "id": 1203,
+    "type": "practical",
+    "question": "Quelle valeur via toRef(getter) ? ``` import {ref,toRef} const source=ref(2) const doubled=toRef(()=>source.value*2) source.value=3 console.log(doubled.value) ```",
+    "options": [
+      "4",
+      "undefined",
+      "6",
+      "Erreur getter toRef"
+    ],
+    "correctIndex": 2,
+    "explanation": "toRef avec getter crée un ref réactif suivant les calculs source.",
+    "docUrl": "https://vuejs.org/api/reactivity-utilities.html",
+    "topics": [
+      "toRefs"
+    ]
+  },
+  {
+    "id": 1204,
+    "type": "practical",
+    "question": "Scénario :\n\n```\nconst {a}=toRefs(reactive({a:1}));\n```\n\nune copie simple {...state} détachée a changée. toRef a se synchronise-t-il avec state.a ?",
+    "options": [
+      "Version copie",
+      "Les deux se synchronisent",
+      "Erreur",
+      "a lié à l'original (copie détachée)"
+    ],
+    "correctIndex": 3,
+    "explanation": "toRefs lie les emplacements réactifs originaux, contrairement aux instantanés spread.",
+    "docUrl": "https://vuejs.org/api/reactivity-utilities.html",
+    "topics": [
+      "toRefs",
+      "reactive"
+    ]
+  },
+  {
+    "id": 1205,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend ? ``` const state=reactive({n:1}) const {n}=toRefs(state) n.value=6 <template>{{state.n}}</template> ```",
+    "options": [
+      "6",
+      "1",
+      "n littéral",
+      "Erreur ref readonly"
+    ],
+    "correctIndex": 0,
+    "explanation": "Écrire un ref toRefs met à jour l'objet source de façon synchrone.",
+    "docUrl": "https://vuejs.org/api/reactivity-utilities.html",
+    "topics": [
+      "toRefs"
+    ]
+  },
+  {
+    "id": 1206,
+    "type": "practical",
+    "question": "Scénario : toRef(obj,\"missing\") lu avant que la clé existe template {{refVal}}. Montre ?",
+    "options": [
+      "Erreur",
+      "undefined/vide",
+      "missing littéral",
+      "Créer la valeur de clé 0"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un ref de propriété absente lit undefined jusqu'à définition.",
+    "docUrl": "https://vuejs.org/api/reactivity-utilities.html",
+    "topics": [
+      "toRefs"
+    ]
+  },
+  {
+    "id": 1207,
+    "type": "practical",
+    "question": "Que se passe-t-il en écrivant un ref toRefs(readonlyObj) ?",
+    "options": [
+      "Réussit",
+      "Crée du réactif",
+      "Bloqué/averti readonly comme la source",
+      "Erreur toRefs readonly"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les refs dérivés d'une source readonly restent des vues readonly.",
+    "docUrl": "https://vuejs.org/api/reactivity-utilities.html",
+    "topics": [
+      "toRefs",
+      "readonly"
+    ]
+  },
+  {
+    "id": 1208,
+    "type": "practical",
+    "question": "Scénario : toRefs(state) pris, puis state.newKey=1 ajouté. Le sac retourné a-t-il un ref newKey ?",
+    "options": [
+      "Oui auto",
+      "Uniquement les tableaux",
+      "Erreur à l'ajout",
+      "Non clés photographiées à l'appel"
+    ],
+    "correctIndex": 3,
+    "explanation": "toRefs énumère une fois les clés existantes.",
+    "docUrl": "https://vuejs.org/api/reactivity-utilities.html",
+    "topics": [
+      "toRefs",
+      "reactive"
+    ]
+  },
+  {
+    "id": 1209,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend via toRefs pour une prop ? ``` const {count}=toRefs(props) template {{count}} parent changes 1->2 ```",
+    "options": [
+      "2 ref prop lié",
+      "1 figé",
+      "count objet",
+      "Erreur props toRefs"
+    ],
+    "correctIndex": 0,
+    "explanation": "toRefs(props) préserve la réactivité par prop dans un setup classique.",
+    "docUrl": "https://vuejs.org/api/reactivity-utilities.html",
+    "topics": [
+      "toRefs",
+      "props"
+    ]
+  },
+  {
+    "id": 1210,
+    "type": "practical",
+    "question": "Que se journalise-t-il ? ``` import {reactive,toRefs} const s=reactive({a:1}) const refs=toRefs(s) refs.a.value=4 console.log(s.a) ```",
+    "options": [
+      "1",
+      "4",
+      "undefined",
+      "Erreur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un objet de refs écrit dans la source réactive.",
+    "docUrl": "https://vuejs.org/api/reactivity-utilities.html",
+    "topics": [
+      "toRefs"
+    ]
+  },
+  {
+    "id": 1211,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend ? ``` <script setup> import {readonly} from \"vue\" const r=readonly({n:1}) r.n=2 </script> <template><p>{{r.n}}</p></template> ```",
+    "options": [
+      "2",
+      "Erreur crash prod",
+      "1 écriture bloquée",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le proxy readonly bloque l'assignation (avertit en dev), la valeur demeure.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "readonly"
+    ]
+  },
+  {
+    "id": 1212,
+    "type": "practical",
+    "question": "Que vaut original.n après une tentative ro.n=9 ? ``` const original=reactive({n:1}) const ro=readonly(original) ro.n=9 console.log(original.n) ```",
+    "options": [
+      "9",
+      "undefined",
+      "Erreur",
+      "1 inchangé"
+    ],
+    "correctIndex": 3,
+    "explanation": "Écrire via la vue readonly n'atteint pas la cible.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "readonly"
+    ]
+  },
+  {
+    "id": 1213,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend après une tentative d'écriture imbriquée ? ``` const ro=readonly({nested:{n:1}}) ro.nested.n=2 <template>{{ro.nested.n}}</template> ```",
+    "options": [
+      "1 readonly profond bloqué",
+      "2 mutable profond",
+      "Erreur toujours",
+      "Vide"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le readonly profond enveloppe les lectures imbriquées donc des écritures imbriquées sont bloquées.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "readonly"
+    ]
+  },
+  {
+    "id": 1214,
+    "type": "practical",
+    "question": "Que se journalise-t-il ? ``` import {readonly,isReadonly} const ro=readonly({n:1}) console.log(isReadonly(ro), isReadonly({n:1})) ```",
+    "options": [
+      "true true",
+      "true false",
+      "false true",
+      "Erreur"
+    ],
+    "correctIndex": 1,
+    "explanation": "isReadonly identifie uniquement un objet enveloppé dans un proxy.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "readonly"
+    ]
+  },
+  {
+    "id": 1215,
+    "type": "practical",
+    "question": "Scénario :\n\n```\nshallowReadonly({nested:{n:1}})\n```\n\nécriture de haut bloquée, écriture imbriquée ?",
+    "options": [
+      "Les deux bloquées",
+      "Le haut réussit",
+      "L'imbriqué réussit (imbriqué simple)",
+      "Erreur shallow"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le readonly superficiel protège uniquement le niveau racine.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "readonly"
+    ]
+  },
+  {
+    "id": 1216,
+    "type": "practical",
+    "question": "Scénario : le fournisseur fournit readonly(state) ; state.n source change chez le fournisseur. Le template descendant montre ?",
+    "options": [
+      "Initial figé",
+      "Erreur inject readonly",
+      "undefined",
+      "Mis à jour vivant (les lectures suivent la source)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Une vue readonly d'une source réactive reste vivante pour les lectures.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "readonly",
+      "provide-inject"
+    ]
+  },
+  {
+    "id": 1217,
+    "type": "practical",
+    "question": "Que se passe-t-il via\n\n```\ntoRaw(readonlyObj).n=5\n```\n\npuis lecture de l'original ?",
+    "options": [
+      "Écriture brute contourne le proxy, lit 5",
+      "Bloqué toujours",
+      "Erreur toRaw readonly",
+      "Clone séparé"
+    ],
+    "correctIndex": 0,
+    "explanation": "toRaw retourne la cible ; la détenir contourne la garde (échappatoire).",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "readonly",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 1218,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend ? Le parent fournit un ref count readonly ; le template descendant le lit, le parent incrémente la source. Montre ?",
+    "options": [
+      "Initial uniquement",
+      "Count mis à jour",
+      "undefined",
+      "Erreur ref readonly"
+    ],
+    "correctIndex": 1,
+    "explanation": "readonly(ref) vue vivante met à jour les descendants tout en bloquant leurs écritures.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "readonly",
+      "ref"
+    ]
+  },
+  {
+    "id": 1219,
+    "type": "practical",
+    "question": "Scénario : l'enfant reçoit un objet prop readonly, tente une assignation imbriquée dans une méthode en dev. Comportement ?",
+    "options": [
+      "Le parent se met à jour",
+      "Lève en prod",
+      "Avertissement bloqué ; émettez à la place",
+      "Persiste silencieusement"
+    ],
+    "correctIndex": 2,
+    "explanation": "Readonly signale des écritures réservées au propriétaire via événements/actions.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "readonly",
+      "props"
+    ]
+  },
+  {
+    "id": 1220,
+    "type": "practical",
+    "question": "Que valent isProxy(readonly({})) versus isReactive ?",
+    "options": [
+      "Les deux false",
+      "Erreur",
+      "isReactive true",
+      "isProxy true, isReactive false (saveur readonly)"
+    ],
+    "correctIndex": 3,
+    "explanation": "isProxy parapluie détecte un proxy ; les vérifications de saveur distinguent readonly de reactive.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "readonly",
+      "reactive"
+    ]
+  },
+  {
+    "id": 1221,
+    "type": "practical",
+    "question": "Que se journalise-t-il ? ``` <script setup> import { ref, watchEffect } from \"vue\" const a = ref(1) const b = ref(10) watchEffect(() => console.log(a.value + b.value)) a.value = 2 </script> ```",
+    "options": [
+      "11 puis 12 (les deux lectures suivies ; somme recalculée)",
+      "3 puis 12",
+      "12 uniquement",
+      "Rien"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'effet a lu a et b tous deux, donc changer l'un ou l'autre le ré-exécute avec la nouvelle somme (initial 11, puis 12).",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "watchEffect"
+    ]
+  },
+  {
+    "id": 1222,
+    "type": "practical",
+    "question": "Que se journalise-t-il initialement ? ``` const n=ref(2) watchEffect(()=>console.log(n.value)) ``` aucun changement ultérieur",
+    "options": [
+      "Rien jusqu'au changement",
+      "2 immédiatement",
+      "undefined",
+      "Erreur"
+    ],
+    "correctIndex": 1,
+    "explanation": "watchEffect s'exécute une fois à la création.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "watchEffect"
+    ]
+  },
+  {
+    "id": 1223,
+    "type": "practical",
+    "question": "Que se journalise-t-il après réassignation de n dans le cas template watchEffect console n ? n 1->2",
+    "options": [
+      "2 uniquement d'abord",
+      "Rien",
+      "1 puis 2",
+      "Erreur post"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un changement de dépendance ré-exécute l'effet avec la nouvelle valeur.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "watchEffect"
+    ]
+  },
+  {
+    "id": 1224,
+    "type": "practical",
+    "question": "Ordre des journaux ? ``` watchEffect(onCleanup=>{onCleanup(()=>console.log(\"clean\")); console.log(n.value)}) n 0->1 ```",
+    "options": [
+      "Rien",
+      "clean 0 1",
+      "0 1 clean uniquement au démontage",
+      "0 clean 1"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le cleanup de l'exécution précédente précède la suivante.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "watchEffect"
+    ]
+  },
+  {
+    "id": 1225,
+    "type": "practical",
+    "question": "Scénario : flag true lit a, bascule false lit b, puis a change. L'effet se ré-exécute-t-il au changement de a ?",
+    "options": [
+      "Non a abandonné après le basculement de branche",
+      "Oui dépendance obsolète",
+      "Erreur conditionnel",
+      "Uniquement b et flag maintenant"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les dépendances sont recollectées à chaque exécution depuis les lectures réelles.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "watchEffect",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 1226,
+    "type": "practical",
+    "question": "Que se journalise-t-il avec flush post après flush DOM ? ``` watchEffect(()=>console.log(el.value.textContent),{flush:\"post\"}) msg changes ```",
+    "options": [
+      "Ancien texte",
+      "Nouveau texte après patch",
+      "Vide",
+      "Erreur el null post"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un effet post-flush s'exécute après les mises à jour DOM.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "watchEffect"
+    ]
+  },
+  {
+    "id": 1227,
+    "type": "practical",
+    "question": "Scénario : watchEffect lit et écrit le même ref n.value++ à l'intérieur. Comportement ?",
+    "options": [
+      "S'exécute une fois",
+      "Vue bloque les écritures",
+      "S'auto-déclenche répétitivement/risque de boucle infinie",
+      "S'arrête après 2"
+    ],
+    "correctIndex": 2,
+    "explanation": "Écrire une dépendance lue replanifie l'effet.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "watchEffect"
+    ]
+  },
+  {
+    "id": 1228,
+    "type": "practical",
+    "question": "Que se passe-t-il en appelant le handle stop depuis watchEffect puis en changeant une dépendance ?",
+    "options": [
+      "S'exécute toujours",
+      "Erreur stop indisponible",
+      "Pause un tick",
+      "Aucune ré-exécution, cleanups exécutés"
+    ],
+    "correctIndex": 3,
+    "explanation": "Stop détache l'effet et exécute les cleanups.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "watchEffect"
+    ]
+  },
+  {
+    "id": 1229,
+    "type": "practical",
+    "question": "Scénario : un watchEffect sync (watchSyncEffect) n change dans la même écriture. Timing de l'effet ?",
+    "options": [
+      "Synchroniquement pendant l'écriture déclenchante",
+      "Post DOM",
+      "Next tick uniquement",
+      "Côté serveur uniquement"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le flush sync se ré-exécute immédiatement au changement de dépendance.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "watchEffect"
+    ]
+  },
+  {
+    "id": 1230,
+    "type": "practical",
+    "question": "Que se journalise-t-il ? ``` const a=ref(1), b=ref(2) watchEffect(()=>console.log(a.value)) b.value=99 ```",
+    "options": [
+      "99",
+      "1 uniquement (b non lu)",
+      "1 et 99",
+      "Rien"
+    ],
+    "correctIndex": 1,
+    "explanation": "Seul a est suivi ; un changement de b est sans importance.",
+    "docUrl": "https://vuejs.org/api/reactivity-core.html",
+    "topics": [
+      "watchEffect"
+    ]
+  },
+  {
+    "id": 1231,
+    "type": "practical",
+    "question": "Scénario : add() pousse un élément dans une liste réactive puis attend nextTick() et compte les lignes <li> rendues. La liste avait 1 élément, après push le compte est ?",
+    "options": [
+      "1 (DOM obsolète)",
+      "0 jusqu'au montage",
+      "2 (le flush a rendu la nouvelle ligne avant le compte)",
+      "Erreur en comptant les lignes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Attendre nextTick laisse le rendu mis en file se flusher, donc la requête DOM voit les deux lignes.",
+    "docUrl": "https://vuejs.org/api/general.html",
+    "topics": [
+      "nextTick",
+      "v-for"
+    ]
+  },
+  {
+    "id": 1232,
+    "type": "practical",
+    "question": "Que se journalise-t-il après await ? ``` const msg=ref(\"a\") msg.value=\"b\" await nextTick() console.log(el.value.textContent) ``` el lié au paragraphe msg",
+    "options": [
+      "a obsolète",
+      "Erreur el",
+      "Vide",
+      "b DOM mis à jour"
+    ],
+    "correctIndex": 3,
+    "explanation": "Attendre nextTick laisse le flush patcher le DOM avant la lecture.",
+    "docUrl": "https://vuejs.org/api/general.html",
+    "topics": [
+      "nextTick"
+    ]
+  },
+  {
+    "id": 1233,
+    "type": "practical",
+    "question": "Scénario : show false->true v-if, un querySelector synchrone juste après le basculement trouve le nouvel élément ?",
+    "options": [
+      "Non jusqu'à ce que le flush nextTick le crée",
+      "Oui immédiatement",
+      "Uniquement l'ancien élément",
+      "Erreur query"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le patch est mis en file ; le nouveau nœud est absent jusqu'au flush.",
+    "docUrl": "https://vuejs.org/api/general.html",
+    "topics": [
+      "nextTick",
+      "v-if"
+    ]
+  },
+  {
+    "id": 1234,
+    "type": "practical",
+    "question": "Que se journalise-t-il après un clic go() définit show true, attend nextTick, journalise l'existence de el ? ``` async go(){show.value=true; await nextTick(); console.log(!!el.value)} ```",
+    "options": [
+      "false",
+      "true",
+      "undefined",
+      "Erreur ref"
+    ],
+    "correctIndex": 1,
+    "explanation": "Après le flush, le ref pointe vers l'élément nouvellement rendu.",
+    "docUrl": "https://vuejs.org/api/general.html",
+    "topics": [
+      "nextTick"
+    ]
+  },
+  {
+    "id": 1235,
+    "type": "practical",
+    "question": "Scénario : push dans une liste puis await nextTick mesure scrollHeight. La mesure reflète ?",
+    "options": [
+      "Ancienne hauteur",
+      "0",
+      "Nouvelle hauteur après patch DOM",
+      "Erreur mesure"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le checkpoint nextTick garantit un layout mis à jour avant la mesure.",
+    "docUrl": "https://vuejs.org/api/general.html",
+    "topics": [
+      "nextTick"
+    ]
+  },
+  {
+    "id": 1236,
+    "type": "practical",
+    "question": "Quel ordre ? Deux callbacks nextTick enregistrés cb1 puis cb2 après un changement d'état",
+    "options": [
+      "cb2 cb1",
+      "Ordre DOM uniquement",
+      "Aléatoire",
+      "cb1 cb2 FIFO"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les callbacks s'exécutent dans l'ordre d'enregistrement après le flush.",
+    "docUrl": "https://vuejs.org/api/general.html",
+    "topics": [
+      "nextTick"
+    ]
+  },
+  {
+    "id": 1237,
+    "type": "practical",
+    "question": "Scénario : le code boucle occupé while(!el.value) après un basculement au lieu d'attendre nextTick. Résultat ?",
+    "options": [
+      "Bloque la boucle affamant le flush en microtâche, se bloque",
+      "Le flush s'exécute quand même",
+      "Rend de façon synchrone",
+      "Erreur nextTick requis par le compilateur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bloquer le JS empêche le job de rendu mis en file de s'exécuter.",
+    "docUrl": "https://vuejs.org/api/general.html",
+    "topics": [
+      "nextTick",
+      "reactivity"
+    ]
+  },
+  {
+    "id": 1238,
+    "type": "practical",
+    "question": "Que await nextTick() retourne-t-il/se résout-il après ? Deux sets d'état rapides dans le même tick, le template montre une valeur intermédiaire ?",
+    "options": [
+      "Première intermédiaire garantie",
+      "Valeur finale du DOM flushé",
+      "Promesse jamais",
+      "Élément toujours"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le flush batch les sets synchrones ; await voit le DOM final pour ce cycle.",
+    "docUrl": "https://vuejs.org/api/general.html",
+    "topics": [
+      "nextTick"
+    ]
+  },
+  {
+    "id": 1239,
+    "type": "practical",
+    "question": "Scénario : un test trigger un clic puis asserte immédiatement le texte sans await. Probabilité ?",
+    "options": [
+      "Toujours mis à jour de façon synchrone",
+      "Erreur trigger async interdit",
+      "Peut asserter un DOM obsolète jusqu'au flush ; attendez trigger/nextTick",
+      "DOM retiré"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le rendu async de Vue exige d'attendre le flush dans les tests.",
+    "docUrl": "https://vuejs.org/api/general.html",
+    "topics": [
+      "nextTick",
+      "testing"
+    ]
+  },
+  {
+    "id": 1240,
+    "type": "practical",
+    "question": "Que journalise n après nextTick(cb journalise n) où n est défini à 1 de façon synchrone ? Le callback voit ?",
+    "options": [
+      "0",
+      "Erreur",
+      "undefined",
+      "1 (état déjà défini, flush DOM uniquement en attente)"
+    ],
+    "correctIndex": 3,
+    "explanation": "La valeur du ref se met à jour immédiatement ; nextTick concerne le timing du flush DOM, la lecture d'état est courante.",
+    "docUrl": "https://vuejs.org/api/general.html",
+    "topics": [
+      "nextTick",
+      "ref"
+    ]
+  },
+  {
+    "id": 1241,
+    "type": "practical",
+    "question": "Pour la route courante /search?q=vue&page=2, que rend route.fullPath ? ``` <script setup> import { useRoute } from \"vue-router\" const route = useRoute() </script> <template>{{ route.fullPath }}</template> ```",
+    "options": [
+      "/search?q=vue&page=2 (chemin plus chaîne de requête)",
+      "/search",
+      "q=vue",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "fullPath inclut le chemin et la requête sérialisée (et le hash si présent), contrairement à route.path qui s'arrête à la requête.",
+    "docUrl": "https://router.vuejs.org/guide/",
+    "topics": [
+      "vue-router"
+    ]
+  },
+  {
+    "id": 1242,
+    "type": "practical",
+    "question": "Pour la route /users/42, que rend route.params.id dans le template ?",
+    "options": [
+      "users",
+      "42 (paramètre chaîne)",
+      "undefined",
+      "42 nombre auto"
+    ],
+    "correctIndex": 1,
+    "explanation": "Paramètre de chemin capturé comme chaîne 42.",
+    "docUrl": "https://router.vuejs.org/guide/",
+    "topics": [
+      "vue-router"
+    ]
+  },
+  {
+    "id": 1243,
+    "type": "practical",
+    "question": "Scénario :\n\n```\nrouter.push(\"/about\")\n```\n\ndans un handler de clic setup. Effet ?",
+    "options": [
+      "Recharge la page",
+      "Définit uniquement la requête",
+      "Navigue SPA vers /about en ajoutant une entrée d'historique",
+      "Monte Home"
+    ],
+    "correctIndex": 2,
+    "explanation": "push effectue une navigation côté client.",
+    "docUrl": "https://router.vuejs.org/guide/",
+    "topics": [
+      "vue-router"
+    ]
+  },
+  {
+    "id": 1244,
+    "type": "practical",
+    "question": "Pour /posts/9/comments avec le paramètre postId, route.params.postId rend ?",
+    "options": [
+      "undefined",
+      "posts",
+      "comments",
+      "9"
+    ],
+    "correctIndex": 3,
+    "explanation": "Segment nommé capturé par le nom du motif.",
+    "docUrl": "https://router.vuejs.org/guide/",
+    "topics": [
+      "vue-router"
+    ]
+  },
+  {
+    "id": 1245,
+    "type": "practical",
+    "question": "Avec scrollBehavior retournant {top:0}, navigation vers une nouvelle page scroll ?",
+    "options": [
+      "Réinitialise en haut",
+      "Reste sauvegardé",
+      "Erreur scrollBehavior",
+      "Retour uniquement"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'objet de position retourné s'applique à la navigation.",
+    "docUrl": "https://router.vuejs.org/guide/",
+    "topics": [
+      "vue-router"
+    ]
+  },
+  {
+    "id": 1246,
+    "type": "practical",
+    "question": "Scénario : un guard beforeEach retourne {name:\"login\"} lorsque meta.requiresAuth et non authentifié. Navigation vers une page protégée ?",
+    "options": [
+      "Continue vers la protégée",
+      "Redirige vers la route login",
+      "Annule blanc",
+      "Recharge"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un retour de lieu du guard redirige la navigation.",
+    "docUrl": "https://router.vuejs.org/guide/",
+    "topics": [
+      "vue-router"
+    ]
+  },
+  {
+    "id": 1247,
+    "type": "practical",
+    "question": "Que rend la prop id d'un composant de route props:true /users/42 ?",
+    "options": [
+      "undefined exige useRoute",
+      "Objet route",
+      "\"42\" prop depuis les params",
+      "42 nombre"
+    ],
+    "correctIndex": 2,
+    "explanation": "props:true mappe les params vers les props du composant.",
+    "docUrl": "https://router.vuejs.org/guide/",
+    "topics": [
+      "vue-router",
+      "props"
+    ]
+  },
+  {
+    "id": 1248,
+    "type": "practical",
+    "question": "Scénario :\n\n```\nrouter.replace(\"/login\")\n```\n\ndepuis /protected puis Retour pressé. Va où ?",
+    "options": [
+      "Protected précédent",
+      "Erreur historique",
+      "Login encore boucle",
+      "Entrée avant protected (replace a écrasé)"
+    ],
+    "correctIndex": 3,
+    "explanation": "replace échange l'entrée d'historique courante plutôt que de pousser.",
+    "docUrl": "https://router.vuejs.org/guide/",
+    "topics": [
+      "vue-router"
+    ]
+  },
+  {
+    "id": 1249,
+    "type": "practical",
+    "question": "Une URL inconnue /nope avec un enregistrement catch-all NotFound rend ?",
+    "options": [
+      "Composant NotFound (catch-all)",
+      "Erreur blanche",
+      "Redirection Home toujours",
+      "Layout parent uniquement"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le motif catch-all capture les non-appariés et rend la route de repli.",
+    "docUrl": "https://router.vuejs.org/guide/",
+    "topics": [
+      "vue-router"
+    ]
+  },
+  {
+    "id": 1250,
+    "type": "practical",
+    "question": "Scénario : composant de route paresseux\n\n```\n() => import(\"./Settings.vue\")\n```\n\npremière navigation. Comportement ?",
+    "options": [
+      "Bundlé initialement toujours",
+      "Chunk chargé à la demande puis rendu",
+      "Erreur import dynamique de route",
+      "SSR uniquement"
+    ],
+    "correctIndex": 1,
+    "explanation": "Une route paresseuse divise le chunk et le charge lorsqu'elle est appariée.",
+    "docUrl": "https://router.vuejs.org/guide/",
+    "topics": [
+      "vue-router",
+      "performance"
+    ]
+  },
+  {
+    "id": 1251,
+    "type": "practical",
+    "question": "Que retourne double getter lorsque count vaut 1 ? Getters options Pinia\n\n```\ndouble: s=>s.count*2\n```",
+    "options": [
+      "1",
+      "undefined",
+      "2",
+      "Erreur syntaxe getter"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le getter dérive 2 depuis l'état count.",
+    "docUrl": "https://pinia.vuejs.org/introduction.html",
+    "topics": [
+      "pinia"
+    ]
+  },
+  {
+    "id": 1252,
+    "type": "practical",
+    "question": "Après un clic sur l'action increment, store.n démarre à 0. Le template {{store.n}} rend ?",
+    "options": [
+      "0 obsolète",
+      "undefined",
+      "store littéral",
+      "1"
+    ],
+    "correctIndex": 3,
+    "explanation": "La mutation d'action met à jour l'état réactif du store.",
+    "docUrl": "https://pinia.vuejs.org/introduction.html",
+    "topics": [
+      "pinia"
+    ]
+  },
+  {
+    "id": 1253,
+    "type": "practical",
+    "question": "Que retourne store.double pour count 3 getter s=>s.count*2 ?",
+    "options": [
+      "6",
+      "3",
+      "undefined",
+      "Source de fonction"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le getter computed depuis l'état retourne 6 accessible comme propriété.",
+    "docUrl": "https://pinia.vuejs.org/introduction.html",
+    "topics": [
+      "pinia"
+    ]
+  },
+  {
+    "id": 1254,
+    "type": "practical",
+    "question": "Que rend store.count après inc via count déstructuré storeToRefs ? Count démarre à 3 inc à 4",
+    "options": [
+      "3 déstructuré obsolète",
+      "4 réactif via storeToRefs",
+      "Erreur déstructuration d'action",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "storeToRefs maintient l'état réactif lorsqu'il est déstructuré.",
+    "docUrl": "https://pinia.vuejs.org/introduction.html",
+    "topics": [
+      "pinia"
+    ]
+  },
+  {
+    "id": 1255,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend après\n\n```\n$patch({count:5})\n```\n\ndépart 1 ?",
+    "options": [
+      "1",
+      "Erreur patch objet",
+      "5 patch fusionné",
+      "6"
+    ],
+    "correctIndex": 2,
+    "explanation": "$patch fusionne l'objet dans l'état.",
+    "docUrl": "https://pinia.vuejs.org/introduction.html",
+    "topics": [
+      "pinia"
+    ]
+  },
+  {
+    "id": 1256,
+    "type": "practical",
+    "question": "Scénario : deux composants useCounter() même id, A incrémente count. B rend ?",
+    "options": [
+      "0 copie propre",
+      "Réinitialisé",
+      "Erreur store dupliqué",
+      "Singleton partagé incrémenté"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'id d'un store Pinia est un singleton par application partagé par les consommateurs.",
+    "docUrl": "https://pinia.vuejs.org/introduction.html",
+    "topics": [
+      "pinia"
+    ]
+  },
+  {
+    "id": 1257,
+    "type": "practical",
+    "question": "Que fait $reset() sur un store options après que count passe à 9 (initial 0) ?",
+    "options": [
+      "Retour à l'état initial 0",
+      "Reste 9",
+      "Désenregistre le store",
+      "Vide les getters"
+    ],
+    "correctIndex": 0,
+    "explanation": "$reset réinitialise l'état depuis la fabrique state().",
+    "docUrl": "https://pinia.vuejs.org/introduction.html",
+    "topics": [
+      "pinia"
+    ]
+  },
+  {
+    "id": 1258,
+    "type": "practical",
+    "question": "Scénario : un store setup retourne {count ref(1), doubled computed, inc fn}. Doubled déstructuré dans le template se met-il à jour à inc ?",
+    "options": [
+      "Non computed détaché",
+      "Oui computed réactif depuis le store",
+      "Erreur retours store setup",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les computeds d'un store setup deviennent des getters réactifs chez les consommateurs.",
+    "docUrl": "https://pinia.vuejs.org/introduction.html",
+    "topics": [
+      "pinia",
+      "computed"
+    ]
+  },
+  {
+    "id": 1259,
+    "type": "practical",
+    "question": "Que se journalise-t-il sur $subscribe lorsqu'une action définit count ? Le callback reçoit mutation + state.",
+    "options": [
+      "Rien",
+      "Événement de route",
+      "Callback par changement d'état",
+      "Clic DOM"
+    ],
+    "correctIndex": 2,
+    "explanation": "$subscribe observe les mutations du store.",
+    "docUrl": "https://pinia.vuejs.org/introduction.html",
+    "topics": [
+      "pinia"
+    ]
+  },
+  {
+    "id": 1260,
+    "type": "practical",
+    "question": "Scénario : déstructuration\n\n```\nconst {count}=useStore()\n```\n\n(sans storeToRefs) puis le store incrémente ailleurs. Liaison count ?",
+    "options": [
+      "Réactive vivante",
+      "Ref auto",
+      "Erreur",
+      "Instantané obsolète (déstructuration simple)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Une déstructuration simple perd la réactivité ; utilisez storeToRefs pour état/getters.",
+    "docUrl": "https://pinia.vuejs.org/introduction.html",
+    "topics": [
+      "pinia"
+    ]
+  },
+  {
+    "id": 1261,
+    "type": "practical",
+    "question": "Scénario : dans Vue Devtools en développement, une action Pinia incrémente count et la timeline l'enregistre. Cliquer cette entrée de timeline montre ?",
+    "options": [
+      "La charge de mutation/diff d'état et le contexte d'action pour ce changement de store",
+      "Uniquement un horodatage sans détail",
+      "Le CSS construit",
+      "Une liste de routes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les entrées de timeline des mutations Pinia dans Devtools se développent vers les détails de mutation, permettant de tracer quelle action a changé l'état et comment.",
+    "docUrl": "https://devtools.vuejs.org/guide/installation",
+    "topics": [
+      "devtools",
+      "pinia"
+    ]
+  },
+  {
+    "id": 1262,
+    "type": "practical",
+    "question": "Quel état est montré pour un composant sélectionné count ref(2) ? Panneau d'état de l'inspecteur Devtools",
+    "options": [
+      "Rien en prod",
+      "count 2 éditable en dev",
+      "Source du template",
+      "Route uniquement"
+    ],
+    "correctIndex": 1,
+    "explanation": "Devtools lit l'état setup vivant du composant sélectionné.",
+    "docUrl": "https://devtools.vuejs.org/guide/installation",
+    "topics": [
+      "devtools"
+    ]
+  },
+  {
+    "id": 1263,
+    "type": "practical",
+    "question": "Scénario : le dev édite un ref de 2 à 7 dans le panneau d'état Devtools. L'application rend ?",
+    "options": [
+      "2 obsolète",
+      "Se recharge",
+      "7 immédiatement (écriture en retour vivante)",
+      "Erreur panneau readonly"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les éditions Devtools modifient l'état vivant de l'instance visible dans l'application.",
+    "docUrl": "https://devtools.vuejs.org/guide/installation",
+    "topics": [
+      "devtools",
+      "ref"
+    ]
+  },
+  {
+    "id": 1264,
+    "type": "practical",
+    "question": "Un développeur clique un événement de composant dans la timeline. Information supplémentaire montrée ?",
+    "options": [
+      "Uniquement l'horodatage",
+      "Corps réseau",
+      "CSS",
+      "Nom d'événement, charge et contexte composant/source"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les entrées d'événements de timeline se développent vers charge/détail pour les emits.",
+    "docUrl": "https://devtools.vuejs.org/guide/installation",
+    "topics": [
+      "devtools",
+      "emits"
+    ]
+  },
+  {
+    "id": 1265,
+    "type": "practical",
+    "question": "Scénario : survol d'un élément DOM avec le picker Devtools identifiant le composant. Résultat ?",
+    "options": [
+      "Met en surbrillance/sélectionne l'instance du composant détenteur dans l'arbre",
+      "Rien",
+      "Édite le fichier",
+      "Recharge"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le picker mappe le nœud DOM vers l'instance de composant.",
+    "docUrl": "https://devtools.vuejs.org/guide/installation",
+    "topics": [
+      "devtools"
+    ]
+  },
+  {
+    "id": 1266,
+    "type": "practical",
+    "question": "Scénario : une application de build de production ouverte avec l'extension Vue Devtools. Arbre de composants ?",
+    "options": [
+      "État vivant complet",
+      "Non attaché (le build prod manque l'instrumentation du hook dev)",
+      "CSS partiel",
+      "Arbre SSR"
+    ],
+    "correctIndex": 1,
+    "explanation": "Devtools a besoin du hook de build de développement ; la prod le retire.",
+    "docUrl": "https://devtools.vuejs.org/guide/installation",
+    "topics": [
+      "devtools"
+    ]
+  },
+  {
+    "id": 1267,
+    "type": "practical",
+    "question": "Que montrent les Devtools pour les props d'un enfant sélectionné title=\"Hi\" count setup ?",
+    "options": [
+      "Uniquement les attributs DOM",
+      "Les paramètres de route",
+      "Valeurs des props plus panneau d'état setup/inject",
+      "Source des slots uniquement"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les panneaux de l'inspecteur exposent props et données réactives séparément.",
+    "docUrl": "https://devtools.vuejs.org/guide/installation",
+    "topics": [
+      "devtools",
+      "props"
+    ]
+  },
+  {
+    "id": 1268,
+    "type": "practical",
+    "question": "Scénario : des mutations de store Pinia pendant l'utilisation de l'app en dev. Timeline Devtools ?",
+    "options": [
+      "Invisible",
+      "Journaux de build",
+      "Uniquement les erreurs",
+      "Événements de mutation de store enregistrés/inspectables"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'intégration Pinia surface actions/mutations de store dans Devtools.",
+    "docUrl": "https://devtools.vuejs.org/guide/installation",
+    "topics": [
+      "devtools",
+      "pinia"
+    ]
+  },
+  {
+    "id": 1269,
+    "type": "practical",
+    "question": "Que se passe-t-il en éditant une prop dans Devtools puis le parent re-rend une nouvelle valeur ?",
+    "options": [
+      "La nouvelle valeur du parent écrase l'édition d'inspection locale",
+      "L'édition écrase définitivement le parent",
+      "Le fichier source change",
+      "Erreur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les props restent propriété du parent ; une édition dev est une vue d'instance temporaire.",
+    "docUrl": "https://devtools.vuejs.org/guide/installation",
+    "topics": [
+      "devtools",
+      "props"
+    ]
+  },
+  {
+    "id": 1270,
+    "type": "practical",
+    "question": "Scénario : un enfant KeepAlive désactivé inspecté dans l'état de l'arbre Devtools. Montre ?",
+    "options": [
+      "Instance supprimée",
+      "État d'instance désactivée préservé",
+      "DOM body",
+      "Erreur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les instances mises en cache restent inspectables pendant leur parking.",
+    "docUrl": "https://devtools.vuejs.org/guide/installation",
+    "topics": [
+      "devtools",
+      "keep-alive"
+    ]
+  },
+  {
+    "id": 1271,
+    "type": "practical",
+    "question": "Que retourne wrapper.text() ?\n\n```\nmount({template:\"<p>Hello</p>\"}).text()\n```",
+    "options": [
+      "undefined",
+      "<p>Hello</p> balisage",
+      "Hello",
+      "Erreur mount"
+    ],
+    "correctIndex": 2,
+    "explanation": "text() retourne le contenu texte rendu délesté des balises.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/testing.html",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 1272,
+    "type": "practical",
+    "question": "Que vérifie ce test ? ``` await w.get(\"button\").trigger(\"click\"); expect(w.text()).toContain(\"1\") ``` Le compteur incrémente au clic",
+    "options": [
+      "Montage uniquement",
+      "Charge d'emit",
+      "Défaut de prop",
+      "Un clic incrémente l'affichage pour contenir 1"
+    ],
+    "correctIndex": 3,
+    "explanation": "Trigger clic puis assertion vérifie que la mise à jour d'état est rendue.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/testing.html",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 1273,
+    "type": "practical",
+    "question": "Que\n\n```\nfindAll(\"li\").length\n```\n\nretourne-t-il après un montage de template ul avec li a,b,c ?",
+    "options": [
+      "3",
+      "0",
+      "undefined",
+      "Erreur findAll"
+    ],
+    "correctIndex": 0,
+    "explanation": "Trois éléments li appariés.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/testing.html",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 1274,
+    "type": "practical",
+    "question": "Que\n\n```\nwrapper.find(\"input\").setValue(\"hi\")\n```\n\nfait-il sur un input texte à modèle lié ?",
+    "options": [
+      "Uniquement valeur DOM sans modèle",
+      "Définit la valeur, dispatche l'input, le modèle se met à jour (attendu)",
+      "Monte le composant",
+      "Émet un clic"
+    ],
+    "correctIndex": 1,
+    "explanation": "setValue simule un événement de saisie utilisateur mettant à jour v-model.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/testing.html",
+    "topics": [
+      "testing",
+      "forms"
+    ]
+  },
+  {
+    "id": 1275,
+    "type": "practical",
+    "question": "Scénario : shallowMount d'un parent avec un enfant Heavy. Child dans le DOM ?",
+    "options": [
+      "Vrai Heavy rendu",
+      "Erreur shallow",
+      "Placeholder stub (enfants remplacés)",
+      "Vrai et stub tous deux"
+    ],
+    "correctIndex": 2,
+    "explanation": "shallowMount remplace les composants enfants par des stubs par défaut.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/testing.html",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 1276,
+    "type": "practical",
+    "question": "Que contient emitted(\"save\") après un emit save(7) une fois ?",
+    "options": [
+      "undefined",
+      "true",
+      "7 nu",
+      "[[7]] tableau de tableaux d'arguments"
+    ],
+    "correctIndex": 3,
+    "explanation": "emitted retourne des tableaux d'arguments par emit.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/testing.html",
+    "topics": [
+      "testing",
+      "emits"
+    ]
+  },
+  {
+    "id": 1277,
+    "type": "practical",
+    "question": "Scénario : await wrapper.trigger(\"click\") puis expect texte mis à jour. Pourquoi await ?",
+    "options": [
+      "Flushe le rendu nextTick avant l'assertion",
+      "Trigger toujours DOM synchrone",
+      "Attend le réseau",
+      "Remplace les enfants par des stubs"
+    ],
+    "correctIndex": 0,
+    "explanation": "Attendre trigger s'aligne avec la mise à jour asynchrone de Vue.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/testing.html",
+    "topics": [
+      "testing",
+      "nextTick"
+    ]
+  },
+  {
+    "id": 1278,
+    "type": "practical",
+    "question": "Que permet un mount avec global.plugins [pinia] pour un composant utilisant un store ?",
+    "options": [
+      "Rien",
+      "L'injection de store fonctionne dans l'arbre de test",
+      "Réinitialisation CSS",
+      "Routeur uniquement"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les plugins de mount reproduisent le setup app.use.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/testing.html",
+    "topics": [
+      "testing",
+      "pinia"
+    ]
+  },
+  {
+    "id": 1279,
+    "type": "practical",
+    "question": "Scénario :\n\n```\nwrapper.find(\".missing\").exists()\n```\n\nlorsqu'absent ?",
+    "options": [
+      "Lève",
+      "true",
+      "false",
+      "undefined erreur de wrapper uniquement à l'accès"
+    ],
+    "correctIndex": 2,
+    "explanation": "exists() signale en sécurité une absence sans lever.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/testing.html",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 1280,
+    "type": "practical",
+    "question": "Que\n\n```\nsetProps({count:2})\n```\n\nfait-il au composant racine de test ?",
+    "options": [
+      "Clique le bouton",
+      "Monte une nouvelle app",
+      "Mute les données internes",
+      "Re-rend la racine avec la nouvelle prop count"
+    ],
+    "correctIndex": 3,
+    "explanation": "setProps simule une mise à jour de prop du parent.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/testing.html",
+    "topics": [
+      "testing",
+      "props"
+    ]
+  },
+  {
+    "id": 1281,
+    "type": "practical",
+    "question": "Quelle chaîne est assignée à html ? ``` createSSRApp({data:()=>({msg:\"hi\"}), template:\"<p>{{msg}}</p>\"}) renderToString ```",
+    "options": [
+      "<p>hi</p>",
+      "msg littéral",
+      "undefined",
+      "Objet app Vue"
+    ],
+    "correctIndex": 0,
+    "explanation": "renderToString sérialise le HTML rendu avec les données interpolées.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/ssr.html",
+    "topics": [
+      "ssr"
+    ]
+  },
+  {
+    "id": 1282,
+    "type": "practical",
+    "question": "Que renderToString retourne-t-il pour un paragraphe App côté serveur ?",
+    "options": [
+      "Promesse bundle client",
+      "Chaîne HTML (attendue)",
+      "Élément DOM",
+      "État JSON uniquement"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le renderer SSR produit une chaîne HTML pour la réponse.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/ssr.html",
+    "topics": [
+      "ssr"
+    ]
+  },
+  {
+    "id": 1283,
+    "type": "practical",
+    "question": "HTML serveur\n\n```\n<p>server</p>,\n```\n\nmsg client ref \"client\" template d'hydratation même p. Premier rendu client avant hydratation ?",
+    "options": [
+      "Le client remplace instantanément par client, serveur ignoré",
+      "Le texte serveur devient la valeur du ref",
+      "L'hydratation attend le texte serveur ; avertissement d'écart/re-rendu s'il diffère",
+      "Erreur toujours"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'hydratation adopte le DOM serveur ; une sortie client initiale différente s'écarte.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/ssr.html",
+    "topics": [
+      "ssr"
+    ]
+  },
+  {
+    "id": 1284,
+    "type": "practical",
+    "question": "Quelle chaîne html contient msg \"server\" data rendu serveur ?",
+    "options": [
+      "client",
+      "undefined",
+      "{{msg}}",
+      "server"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les données serveur se sérialisent dans le HTML.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/ssr.html",
+    "topics": [
+      "ssr"
+    ]
+  },
+  {
+    "id": 1285,
+    "type": "practical",
+    "question": "Scénario : le serveur récupère user, la page doit transférer quoi au client pour correspondre à l'hydratation ?",
+    "options": [
+      "Charge/état user récupéré intégré",
+      "Rien re-récupération flash",
+      "Route uniquement",
+      "Bundle CSS"
+    ],
+    "correctIndex": 0,
+    "explanation": "Une charge sérialisée laisse le client rendre une sortie initiale identique.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/ssr.html",
+    "topics": [
+      "ssr"
+    ]
+  },
+  {
+    "id": 1286,
+    "type": "practical",
+    "question": "Un horodatage serveur diffère de l'hydratation client Date.now() template. Vue fait ?",
+    "options": [
+      "Accepte silencieusement idéalement",
+      "Avertissement d'écart et le client re-rend le nœud concerné",
+      "Utilise le serveur pour toujours",
+      "Erreur prod toujours"
+    ],
+    "correctIndex": 1,
+    "explanation": "Une divergence temporelle est un écart d'hydratation classique.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/ssr.html",
+    "topics": [
+      "ssr"
+    ]
+  },
+  {
+    "id": 1287,
+    "type": "practical",
+    "question": "Scénario : onServerPrefetch attend une récupération définissant un ref, renderToString. HTML inclut ?",
+    "options": [
+      "Loading uniquement",
+      "Vide",
+      "Données récupérées rendues (prefetch attendu)",
+      "Re-récupération client nécessaire au premier paint"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les promesses de prefetch serveur se résolvent avant la sérialisation.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/ssr.html",
+    "topics": [
+      "ssr",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 1288,
+    "type": "practical",
+    "question": "Que devient le hook onMounted pendant un renderToString serveur ?",
+    "options": [
+      "S'exécute côté serveur",
+      "Erreur SSR",
+      "S'exécute deux fois",
+      "Ne s'exécute pas (hook DOM client uniquement)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Aucun DOM côté serveur ; mounted est réservé au client.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/ssr.html",
+    "topics": [
+      "ssr",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": 1289,
+    "type": "practical",
+    "question": "Scénario : deux requêtes SSR concurrentes partagent un objet store singleton de module muté par utilisateur. Risque ?",
+    "options": [
+      "Fuite inter-requêtes — utilisez une fabrique app/store par requête",
+      "Aucun",
+      "Plus rapide",
+      "L'hydratation corrige"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un serveur durable doit isoler l'état par requête.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/ssr.html",
+    "topics": [
+      "ssr",
+      "pinia"
+    ]
+  },
+  {
+    "id": 1290,
+    "type": "practical",
+    "question": "SSR en streaming avec une frontière Suspense lente : le premier chunk envoyé contient ?",
+    "options": [
+      "Toute la page bloquée",
+      "Sections prêtes/fallback diffusés progressivement",
+      "Uniquement une erreur",
+      "Rien jusqu'à résolution du lent"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les streams pipeable/readable flushent tôt les segments prêts.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/ssr.html",
+    "topics": [
+      "ssr",
+      "suspense"
+    ]
+  },
+  {
+    "id": 1291,
+    "type": "practical",
+    "question": "Étant donné pages/about.vue template <h1>About</h1>, quelle route Nuxt est générée ?",
+    "options": [
+      "about.vue",
+      "/pages/about",
+      "/about",
+      "Erreur route manuelle requise"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le chemin de fichier sous pages/ se mappe vers la route /about.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt"
+    ]
+  },
+  {
+    "id": 1292,
+    "type": "practical",
+    "question": "Quelle URL pages/users/[id].vue gère-t-il pour id 42 ?",
+    "options": [
+      "/users/[id] littéral",
+      "/pages/users/42",
+      "/users?id=42 requête",
+      "/users/42 dynamique"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le segment entre crochets devient un paramètre de route.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt",
+      "vue-router"
+    ]
+  },
+  {
+    "id": 1293,
+    "type": "practical",
+    "question": "Scénario : une page utilise useFetch pour un titre côté serveur. Le client hydraté fait ?",
+    "options": [
+      "Réutilise la charge transférée, aucune récupération initiale dupliquée",
+      "Récupère à nouveau en double toujours",
+      "Erreur useFetch SSR",
+      "Rend loading pour toujours"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le payload Nuxt transporte les données récupérées jusqu'à l'hydratation.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt",
+      "ssr"
+    ]
+  },
+  {
+    "id": 1294,
+    "type": "practical",
+    "question": "Quel fichier crée le motif de route /users/42 dans Nuxt3/4 ?",
+    "options": [
+      "pages/users/index.vue",
+      "pages/users/[id].vue",
+      "Config de route app.vue",
+      "router.ts manuel"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un fichier dynamique entre crochets génère une route paramétrée.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt"
+    ]
+  },
+  {
+    "id": 1295,
+    "type": "practical",
+    "question": "Scénario : layouts/default.vue avec en-tête + <slot/> NuxtLayout, les pages naviguent. En-tête ?",
+    "options": [
+      "Se remonte à chaque page",
+      "Erreur layout",
+      "Persiste à travers les pages",
+      "Uniquement home"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le layout enveloppe la page et persiste le shell.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt"
+    ]
+  },
+  {
+    "id": 1296,
+    "type": "practical",
+    "question": "Quel endpoint server/api/hello.get.ts crée-t-il ?",
+    "options": [
+      "Page /hello",
+      "Middleware",
+      "Composant",
+      "API Nitro GET /api/hello"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les fichiers server/api se mappent vers des routes API par suffixe de méthode.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt"
+    ]
+  },
+  {
+    "id": 1297,
+    "type": "practical",
+    "question": "Scénario :\n\n```\nuseState(\"count\",()=>0)\n```\n\nle serveur incrémente puis hydrate. Count initial client ?",
+    "options": [
+      "Valeur serveur depuis la charge",
+      "0 réinitialisé",
+      "undefined",
+      "Erreur useState SSR"
+    ],
+    "correctIndex": 0,
+    "explanation": "useState sérialise l'état serveur au client.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt",
+      "ssr"
+    ]
+  },
+  {
+    "id": 1298,
+    "type": "practical",
+    "question": "Que\n\n```\nnavigateTo(\"/login\",{replace:true})\n```\n\ndans un middleware fait-il ?",
+    "options": [
+      "Pousse dans l'historique",
+      "Redirige en remplaçant l'entrée courante vers login",
+      "Recharge le serveur",
+      "Définit uniquement un cookie"
+    ],
+    "correctIndex": 1,
+    "explanation": "navigateTo effectue une navigation/redirection universelle.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt",
+      "vue-router"
+    ]
+  },
+  {
+    "id": 1299,
+    "type": "practical",
+    "question": "Scénario : app.vue contient\n\n```\n<NuxtPage/>\n```\n\nsans router-view manuel. La page routée se rend ?",
+    "options": [
+      "Rien NuxtPage faux",
+      "Erreur routeur manquant",
+      "Page appariée dans le shell de l'app",
+      "Uniquement le layout"
+    ],
+    "correctIndex": 2,
+    "explanation": "NuxtPage est l'outlet routé dans la racine Nuxt.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt"
+    ]
+  },
+  {
+    "id": 1300,
+    "type": "practical",
+    "question": "Auto-import : utiliser ref/computed dans une page Nuxt sans imports fonctionne parce que ?",
+    "options": [
+      "Globaux fuités",
+      "Uniquement les tests",
+      "Le plugin Vue injecte",
+      "L'auto-import Nuxt enregistre les API du framework"
+    ],
+    "correctIndex": 3,
+    "explanation": "Nuxt auto-importe les composables/utilitaires connus.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt"
+    ]
+  },
+  {
+    "id": 1301,
+    "type": "practical",
+    "question": "Pendant le dev Vite, que journalise-t-il ? ``` <script> console.log(import.meta.env.MODE) </script> ``` exécuté via vite dev",
+    "options": [
+      "development",
+      "production",
+      "test",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le MODE du serveur dev est development.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/tooling.html",
+    "topics": [
+      "vite"
+    ]
+  },
+  {
+    "id": 1302,
+    "type": "practical",
+    "question": "Avec .env VITE_TITLE=Shop, que journalise en dev console.log(import.meta.env.VITE_TITLE) ?",
+    "options": [
+      "undefined secret bloqué",
+      "Shop variable préfixée exposée",
+      "Erreur env dans le navigateur",
+      "production"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les variables préfixées VITE_ sont exposées au client via import.meta.env.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/tooling.html",
+    "topics": [
+      "vite"
+    ]
+  },
+  {
+    "id": 1303,
+    "type": "practical",
+    "question": "Scénario : un développeur édite le template d'un SFC dans une page ouverte en dev Vite. HMR du plugin Vue ?",
+    "options": [
+      "Rechargement complet toujours perdant l'état",
+      "Reconstruit tout le bundle",
+      "Met à jour à chaud le template en préservant l'état lorsque possible",
+      "Erreur plugin manquant"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le HMR SFC Vue patche les blocs modifiés sur place.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/tooling.html",
+    "topics": [
+      "vite",
+      "sfc"
+    ]
+  },
+  {
+    "id": 1304,
+    "type": "practical",
+    "question": "Que fait Vite lorsque le script setup d'un SFC change en dev (frontière de mise à jour à chaud) ?",
+    "options": [
+      "Rien",
+      "Redémarrage serveur requis manuellement",
+      "Crash complet de la page",
+      "Met à jour le module/composant en préservant l'état lorsque possible via HMR"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le HMR applique des mises à jour de modules sans rechargement complet pour les changements compatibles.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/tooling.html",
+    "topics": [
+      "vite"
+    ]
+  },
+  {
+    "id": 1305,
+    "type": "practical",
+    "question": "Scénario : vite build base \"./\" projet déployé sous /game/. URL d'assets dans l'index dist ?",
+    "options": [
+      "./assets/... relatif résolu sous le sous-chemin",
+      "/assets/... racine absolue cassée",
+      "http://localhost assets",
+      "Aucun asset"
+    ],
+    "correctIndex": 0,
+    "explanation": "Une base relative émet des chemins d'assets portables pour des déploiements en sous-chemin.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/tooling.html",
+    "topics": [
+      "vite"
+    ]
+  },
+  {
+    "id": 1306,
+    "type": "practical",
+    "question": "Scénario : un composant de route importé dynamiquement chunk Settings. Le bundle initial inclut-il Settings ?",
+    "options": [
+      "Oui toujours",
+      "Non chunk séparé chargé à la navigation",
+      "Uniquement SSR",
+      "Erreur routes dynamiques"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le code splitting diffère le chunk paresseux.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/tooling.html",
+    "topics": [
+      "vite",
+      "vue-router"
+    ]
+  },
+  {
+    "id": 1307,
+    "type": "practical",
+    "question": "Que vaut import.meta.env.PROD dans un build de production vite ?",
+    "options": [
+      "false",
+      "chaîne development",
+      "true",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les flags de mode sont remplacés statiquement au build/dev.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/tooling.html",
+    "topics": [
+      "vite"
+    ]
+  },
+  {
+    "id": 1308,
+    "type": "practical",
+    "question": "Scénario : secret API_KEY dans .env (aucun préfixe), le client journalise import.meta.env.API_KEY. Résultat ?",
+    "options": [
+      "Valeur secrète exposée",
+      "Journalisé côté serveur uniquement",
+      "Erreur build",
+      "undefined (non préfixé VITE_, bloqué du client)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Seules les variables VITE_ atteignent le bundle navigateur, protégeant les secrets par défaut.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/tooling.html",
+    "topics": [
+      "vite"
+    ]
+  },
+  {
+    "id": 1309,
+    "type": "practical",
+    "question": "Que sert vite preview ?",
+    "options": [
+      "Build dist de production localement",
+      "Transformations dev src en direct",
+      "Les tests",
+      "SSR Node uniquement"
+    ],
+    "correctIndex": 0,
+    "explanation": "Preview héberge la sortie construite pour vérifier l'artefact de déploiement.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/tooling.html",
+    "topics": [
+      "vite"
+    ]
+  },
+  {
+    "id": 1310,
+    "type": "practical",
+    "question": "Scénario : config @vitejs/plugin-vue manquante, import d'un SFC .vue en dev Vite. Le navigateur reçoit ?",
+    "options": [
+      "Module compilé via le plugin Vue officiel attendu",
+      "Texte SFC brut que le navigateur ne peut pas exécuter",
+      "HTML uniquement",
+      "Erreur uniquement en prod"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le plugin Vue transforme les blocs SFC en modules JS pour le navigateur/dev et Rollup.",
+    "docUrl": "https://vuejs.org/guide/scaling-up/tooling.html",
+    "topics": [
+      "vite",
+      "sfc"
+    ]
+  },
+  {
+    "id": 1311,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend après la mutation imbriquée plus triggerRef ? ``` <script setup> import { shallowRef, triggerRef } from \"vue\" const s = shallowRef({ n: 1 }) s.value.n = 2; triggerRef(s) </script> <template><p>{{ s.n }}</p></template> ```",
+    "options": [
+      "1 (triggerRef ne peut pas forcer les mises à jour)",
+      "Erreur : triggerRef est réservé au ref",
+      "2 (le déclenchement manuel notifie les dépendants du changement sur place)",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "triggerRef notifie manuellement les dépendants d'un ref, ce qui est l'échappatoire pour annoncer des mutations sur place de valeurs superficielles.",
+    "docUrl": "https://vuejs.org/guide/best-practices/performance.html",
+    "topics": [
+      "performance",
+      "ref"
+    ]
+  },
+  {
+    "id": 1312,
+    "type": "practical",
+    "question": "Que s'affiche après un clic ? ``` <p v-once>{{n}}</p><button @click=\"n++\">+</button> ``` n démarre à 0",
+    "options": [
+      "1 mis à jour",
+      "Erreur v-once clic",
+      "n littéral",
+      "0 figé une fois"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un sous-arbre v-once ne se met jamais à jour après le premier rendu.",
+    "docUrl": "https://vuejs.org/guide/best-practices/performance.html",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 1313,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend ? ``` const s=reactive({obj:markRaw({n:1})}) <template>{{s.obj.n}}</template> ``` puis s.obj.n=2 externe",
+    "options": [
+      "Lit 2 comme mutation simple mais aucune notification suivie depuis obj lui-même",
+      "Mise à jour suivie garantie",
+      "Erreur rendu markRaw",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un objet markRaw reste non proxifié ; les lectures voient la mutation, les effets à l'intérieur ne sont pas suivis.",
+    "docUrl": "https://vuejs.org/guide/best-practices/performance.html",
+    "topics": [
+      "performance",
+      "reactive"
+    ]
+  },
+  {
+    "id": 1314,
+    "type": "practical",
+    "question": "Quelle mutation shallowReactive suit-il ? ``` const s=shallowReactive({nested:{n:1},top:1}) ``` s.top=2 versus s.nested.n=2",
+    "options": [
+      "Les deux en profondeur",
+      "Uniquement top de premier niveau",
+      "Uniquement nested",
+      "Aucune des deux"
+    ],
+    "correctIndex": 1,
+    "explanation": "Shallow reactive proxifie uniquement la racine.",
+    "docUrl": "https://vuejs.org/guide/best-practices/performance.html",
+    "topics": [
+      "performance",
+      "reactive"
+    ]
+  },
+  {
+    "id": 1315,
+    "type": "practical",
+    "question": "Qu'est-ce qui se rend après le remplacement de .value ? ``` const list=shallowRef([{id:1},{id:2}]) list.value=[{id:9}] <template>{{list[0].id}}</template> ```",
+    "options": [
+      "1 obsolète",
+      "Erreur tableaux shallow",
+      "9 le remplacement déclenche",
+      "list littéral"
+    ],
+    "correctIndex": 2,
+    "explanation": "Remplacer la valeur d'un shallowRef est un déclenchement suivi.",
+    "docUrl": "https://vuejs.org/guide/best-practices/performance.html",
+    "topics": [
+      "performance",
+      "ref"
+    ]
+  },
+  {
+    "id": 1316,
+    "type": "practical",
+    "question": "Scénario : un bloc d'en-tête statique dans une page fréquemment re-rendue avec hoisting du compilateur. Vnodes d'en-tête par rendu ?",
+    "options": [
+      "Recréés à chaque fois",
+      "Retiré",
+      "Serveur uniquement",
+      "Créé une fois hissé et réutilisé"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le hoisting statique évite de recréer des sous-arbres vnode inchangés.",
+    "docUrl": "https://vuejs.org/guide/best-practices/performance.html",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 1317,
+    "type": "practical",
+    "question": "Que fait v-memo ici ? ``` <div v-memo=\"[user.id]\">{{ expensive(user) }}</div> ``` le parent re-rend user même id nouvelle référence",
+    "options": [
+      "Saute le patch du sous-arbre tant que les dépendances memo sont inchangées",
+      "Recalcule toujours",
+      "Supprime le sous-arbre",
+      "Erreur v-memo exige une key"
+    ],
+    "correctIndex": 0,
+    "explanation": "Des dépendances memo inchangées réutilisent le sous-arbre précédent malgré le rendu du parent.",
+    "docUrl": "https://vuejs.org/guide/best-practices/performance.html",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 1318,
+    "type": "practical",
+    "question": "Scénario : 10k lignes toutes rendues v-for causant un scroll saccadé. Meilleur correctif perf ?",
+    "options": [
+      "v-once partout",
+      "Virtualiser uniquement les lignes visibles",
+      "Désactiver la réactivité",
+      "CSS uniquement"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le windowing borne les lignes DOM montées pour les énormes listes.",
+    "docUrl": "https://vuejs.org/guide/best-practices/performance.html",
+    "topics": [
+      "performance",
+      "v-for"
+    ]
+  },
+  {
+    "id": 1319,
+    "type": "practical",
+    "question": "Scénario : une route Settings lourde importée statiquement dans le bundle principal, chargement initial lent. Correctif ?",
+    "options": [
+      "markRaw route",
+      "v-once bundle",
+      "Diviser le composant de route par import dynamique paresseux",
+      "Désactiver HMR"
+    ],
+    "correctIndex": 2,
+    "explanation": "Des chunks paresseux diffèrent le code lourd de route jusqu'à la navigation.",
+    "docUrl": "https://vuejs.org/guide/best-practices/performance.html",
+    "topics": [
+      "performance",
+      "vite"
+    ]
+  },
+  {
+    "id": 1320,
+    "type": "practical",
+    "question": "Scénario : un template appelle inline une méthode de filtre coûteuse à chaque rendu avec des changements d'état sans rapport. Mieux ?",
+    "options": [
+      "Garder la méthode",
+      "Teleport",
+      "v-html",
+      "Liste filtrée mise en cache par computed"
+    ],
+    "correctIndex": 3,
+    "explanation": "Computed met en cache la dérivation jusqu'au changement des dépendances versus une méthode par rendu.",
+    "docUrl": "https://vuejs.org/guide/best-practices/performance.html",
+    "topics": [
+      "performance",
+      "computed"
+    ]
   }
 ];
